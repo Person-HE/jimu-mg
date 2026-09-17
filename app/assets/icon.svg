@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- full paper background (whiteboard tile) -->
+  <rect x="0" y="0" width="512" height="512" fill="#F7F3E9"/>
+  <!-- hand-drawn wobbly border -->
+  <path d="M104 36 Q256 22 408 36 Q478 70 476 256 Q480 446 256 476 Q34 470 36 256 Q34 70 104 36 Z"
+        fill="none" stroke="#2A2620" stroke-width="14" stroke-linejoin="round"/>
+  <!-- bottom-left block -->
+  <g transform="rotate(-3 160 364)">
+    <rect x="100" y="316" width="128" height="104" rx="16" fill="#EFE7D6" stroke="#2A2620" stroke-width="12" stroke-linejoin="round"/>
+    <rect x="112" y="328" width="104" height="80" rx="10" fill="none" stroke="#2A2620" stroke-width="4" opacity="0.22"/>
+  </g>
+  <!-- bottom-right block -->
+  <g transform="rotate(2 352 364)">
+    <rect x="284" y="316" width="128" height="104" rx="16" fill="#EFE7D6" stroke="#2A2620" stroke-width="12" stroke-linejoin="round"/>
+    <rect x="296" y="328" width="104" height="80" rx="10" fill="none" stroke="#2A2620" stroke-width="4" opacity="0.22"/>
+  </g>
+  <!-- top amber block with play triangle (motion = MG) -->
+  <g transform="rotate(-1 256 242)">
+    <rect x="188" y="190" width="136" height="104" rx="16" fill="#F8E3BE" stroke="#E8963C" stroke-width="12" stroke-linejoin="round"/>
+    <rect x="200" y="202" width="112" height="80" rx="10" fill="none" stroke="#E8963C" stroke-width="4" opacity="0.3"/>
+    <path d="M242 212 L242 270 L296 241 Z" fill="#2A2620"/>
+  </g>
+</svg>

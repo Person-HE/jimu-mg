@@ -1,0 +1,66 @@
+{
+  "name": "jimu-mg",
+  "productName": "积木 MG",
+  "version": "0.1.0",
+  "description": "AI 驱动的技术科普 MG 动画生成器（手绘白板风）",
+  "main": "dist/main/main.js",
+  "private": true,
+  "bin": {
+    "mg": "./bin/mg.mjs"
+  },
+  "scripts": {
+    "build:main": "esbuild src/main/main.ts --bundle --platform=node --external:electron --outfile=dist/main/main.js",
+    "build:preload": "esbuild src/main/preload.ts --bundle --platform=node --external:electron --outfile=dist/main/preload.js",
+    "build:renderer": "esbuild src/renderer/index.tsx --bundle --platform=browser --jsx=automatic --outfile=dist/renderer/renderer.js",
+    "build:fonts": "node scripts/copy-fonts.mjs",
+    "build:copy-icon": "node scripts/copy-icon.mjs",
+    "build:html": "node scripts/copy-html.mjs",
+    "build:cli": "node scripts/build-cli.mjs",
+    "build": "npm run build:main && npm run build:preload && npm run build:renderer && npm run build:fonts && npm run build:copy-icon && npm run build:html && npm run build:cli",
+    "mg": "node bin/mg.mjs",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "pack": "electron-builder --dir --win",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.mg.jimu-mg",
+    "productName": "积木 MG",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.0.8",
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.162.0",
+    "electron": "^30.0.0",
+    "electron-builder": "^26.15.3",
+    "electron-packager": "^17.1.2",
+    "esbuild": "^0.21.0",
+    "sharp": "^0.35.4",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/ma-shan-zheng": "^5.3.1",
+    "@fontsource/zhi-mang-xing": "^5.3.0",
+    "perfect-freehand": "^1.2.3",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "roughjs": "^4.6.6",
+    "three": "^0.162.0",
+    "zustand": "^4.5.0"
+  }
+}

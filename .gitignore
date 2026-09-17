@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build / release
+dist/
+release/
+prototype/_bundle/
+prototype/_render/
+prototype/output/
+prototype/node_modules/
+
+# AI local
+.workbuddy/
+
+# Logs / large reports
+*.log
+*验证报告.html
+*审计报告*.html
+
+# Secrets
+.env
+.env.*
+local_secrets.py
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

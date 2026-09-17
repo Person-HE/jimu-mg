@@ -1,0 +1,67 @@
+{
+  "input": "2 点直线 (0,0)->(400,0)",
+  "old_buggy_scale1080": {
+    "sampleCount": 2,
+    "straightness": 0,
+    "rms": 4103.471,
+    "note": "旧版：归一化 u 抖动 + scale=1080 → 幅值爆量但 2 点无中间采样=直线"
+  },
+  "old_buggy_scale1": {
+    "sampleCount": 2,
+    "straightness": 0,
+    "rms": 3.8
+  },
+  "fixed": {
+    "sampleCount": 268,
+    "straightness": 10.382,
+    "rms": 2.785,
+    "jitterFloorRequired": 1.296,
+    "pass_floor": true,
+    "pass_notStraight": true,
+    "wavelength_low": {
+      "mean": 25.99998754436866,
+      "min": 25.998729782400787,
+      "max": 26.001532679297156,
+      "count": 14
+    },
+    "wavelength_mid": {
+      "mean": 5.50024572424417,
+      "min": 5.464699497055847,
+      "max": 5.527343257031305,
+      "count": 72
+    },
+    "wavelength_high": {
+      "mean": 1.4981352402578367,
+      "min": 1.498133102178322,
+      "max": 1.4981427976057944,
+      "count": 266
+    }
+  },
+  "checks": [
+    {
+      "name": "修复后线非直线 (straightness>2px)",
+      "pass": true
+    },
+    {
+      "name": "修复后抖动 RMS ≥ FXV-10b 下限 1.3px",
+      "pass": true
+    },
+    {
+      "name": "低频波长≈52px",
+      "pass": true
+    },
+    {
+      "name": "中频波长≈11px",
+      "pass": true
+    },
+    {
+      "name": "高频波长≈3px",
+      "pass": true
+    },
+    {
+      "name": "旧版 2 点输入确为直线 (straightness≈0)",
+      "pass": true
+    }
+  ],
+  "allPass": true
+}

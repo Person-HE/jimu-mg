@@ -1,0 +1,143 @@
+{
+  "pass": 34,
+  "fail": 0,
+  "results": [
+    {
+      "name": "A11_TrimPaths",
+      "ok": true
+    },
+    {
+      "name": "C1_PuckerBloat",
+      "ok": true
+    },
+    {
+      "name": "C2_OffsetPaths",
+      "ok": true
+    },
+    {
+      "name": "C3_Twist",
+      "ok": true
+    },
+    {
+      "name": "C4_ZigZag",
+      "ok": true
+    },
+    {
+      "name": "C5_WigglePaths",
+      "ok": true
+    },
+    {
+      "name": "C6_WiggleTransform",
+      "ok": true
+    },
+    {
+      "name": "C7_Repeater",
+      "ok": true
+    },
+    {
+      "name": "C8_Gradient",
+      "ok": true
+    },
+    {
+      "name": "T2_PerCharFly",
+      "ok": true
+    },
+    {
+      "name": "T3_Typewriter",
+      "ok": true
+    },
+    {
+      "name": "T4_SpringText",
+      "ok": true
+    },
+    {
+      "name": "T7_Flip3D",
+      "ok": true
+    },
+    {
+      "name": "TR1_Wipe",
+      "ok": true
+    },
+    {
+      "name": "TR4_Iris",
+      "ok": true
+    },
+    {
+      "name": "TR6_Glitch",
+      "ok": true
+    },
+    {
+      "name": "TR7_BrushWipe",
+      "ok": true
+    },
+    {
+      "name": "P1_Flame",
+      "ok": true
+    },
+    {
+      "name": "P2_Smoke",
+      "ok": true
+    },
+    {
+      "name": "P3_Lightning",
+      "ok": true
+    },
+    {
+      "name": "P6_Snow",
+      "ok": true
+    },
+    {
+      "name": "D1_Bulge",
+      "ok": true
+    },
+    {
+      "name": "D2_WaveWarp",
+      "ok": true
+    },
+    {
+      "name": "D4_Twirl",
+      "ok": true
+    },
+    {
+      "name": "D5_BendIt",
+      "ok": true
+    },
+    {
+      "name": "DC1_Spiral",
+      "ok": true
+    },
+    {
+      "name": "DC2_Firework",
+      "ok": true
+    },
+    {
+      "name": "DC3_Bubbles",
+      "ok": true
+    },
+    {
+      "name": "DC4_LongShadow",
+      "ok": true
+    },
+    {
+      "name": "Rough0_Smooth",
+      "ok": true
+    },
+    {
+      "name": "StrokeDashed",
+      "ok": true
+    },
+    {
+      "name": "CrossHatch",
+      "ok": true
+    },
+    {
+      "name": "FreeDraw",
+      "ok": true
+    },
+    {
+      "name": "TM1_Echo",
+      "ok": true
+    }
+  ],
+  "effectCount": 74
+}
