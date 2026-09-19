@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-09-19T11:11:01.573Z",
+  "environment": {
+    "platform": "Windows_NT 10.0.26200 (x64)",
+    "node": "v24.12.0",
+    "cpus": 16,
+    "cpuModel": "AMD Ryzen 7 7735H with Radeon Graphics",
+    "memoryGB": 15.2
+  },
+  "command": "node scripts/mg-metrics.mjs",
+  "render": {
+    "fixture": "mg preset (generated, not committed)",
+    "resolution": "1920x1080",
+    "runsPerTimestamp": 3,
+    "frames": [
+      {
+        "atSecond": 1.5,
+        "runs": 3,
+        "distinctDigests": 1,
+        "identical": true,
+        "sha256": "ea793a7fc3614bbe8b5e4b4181436af7d9e1781f93023095bf659ebd2b2952b1",
+        "bytes": 68468,
+        "avgFrameMs": 304
+      },
+      {
+        "atSecond": 30,
+        "runs": 3,
+        "distinctDigests": 1,
+        "identical": true,
+        "sha256": "8623dade252801ce4979a418f6ff5f645179f2643d6f99110fb9a986d05b922a",
+        "bytes": 145433,
+        "avgFrameMs": 315
+      }
+    ],
+    "deterministic": true
+  },
+  "validation": {
+    "ok": true,
+    "warnings": 5
+  },
+  "catalog": {
+    "effects": 74,
+    "nodeTypes": 17,
+    "effectKinds": 5,
+    "colors": 11,
+    "fonts": 4
+  },
+  "handline": {
+    "samples": 268,
+    "rmsFixed": 2.785,
+    "rmsLegacyScale1080": 4103.471,
+    "straightnessFixed": 10.382,
+    "passesJitterFloor": true
+  },
+  "browserBundle": [
+    {
+      "file": "renderer.js",
+      "rawBytes": 2295340,
+      "rawMB": 2.19,
+      "gzipMB": 0.37
+    },
+    {
+      "file": "renderer.css",
+      "rawBytes": 10964,
+      "rawMB": 0.01,
+      "gzipMB": 0
+    },
+    {
+      "file": "fonts.css",
+      "rawBytes": 195547,
+      "rawMB": 0.19,
+      "gzipMB": 0.06
+    }
+  ]
+}

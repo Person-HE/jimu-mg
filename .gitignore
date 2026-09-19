@@ -28,3 +28,9 @@ local_secrets.py
 Thumbs.db
 .vscode/
 .idea/
+
+# stray build artifact / vendor junk
+app/renderer.js
+NVIDIA Corporation/
+
+mg-catalog.json
