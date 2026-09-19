@@ -13,6 +13,13 @@ The point of that split is reproducibility. A prompt-based video tool cannot be 
 
 **No cloud service. This is a CLI and a desktop app you run locally.**
 
+Rendered by the engine from generated project JSON — no image editing, all in `scripts/_render/`:
+
+| | | |
+| --- | --- | --- |
+| ![Composite](scripts/_render/composite.png) | ![Spring dependency](scripts/_render/spring.png) | ![Hand styles](scripts/_render/hand_style_compare.png) |
+| Multi-effect composite | Spring / loop-dependency motion | Hand-drawn style variants |
+
 ## Why it is built this way
 
 | Naïve approach | This project |
