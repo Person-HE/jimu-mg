@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-GLOW-PULSE",
+  "name": "辉光脉冲",
+  "type": "em",
+  "kind": "appearance",
+  "implTier": "filter-real",
+  "dur": {
+    "min": 6,
+    "max": 30
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "亮度真变化脉冲（HDR 感）",
+  "skeleton": "b=1+(peak-1)*sin(pi*p); filter=brightness(b)",
+  "impl": "fx-kit/impl/R-GLOW-PULSE",
+  "requiredParams": [
+    {
+      "name": "peak",
+      "range": {
+        "lo": 1.1,
+        "hi": 2.5,
+        "absSign": true
+      },
+      "spec": "亮度峰值倍率"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "peak": 1.2
+    },
+    "standard": {
+      "peak": 1.6
+    },
+    "heavy": {
+      "peak": 2.2
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

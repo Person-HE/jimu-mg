@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-BLUR-IN",
+  "name": "模糊聚焦",
+  "type": "enter",
+  "kind": "appearance",
+  "implTier": "filter-real",
+  "dur": {
+    "min": 10,
+    "max": 36
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "从模糊聚焦清晰（真滤波衰减）",
+  "skeleton": "b=blurPx*(1-easeOutCubic(p)); filter=blur(b)",
+  "impl": "fx-kit/impl/R-BLUR-IN",
+  "requiredParams": [
+    {
+      "name": "blurPx",
+      "range": {
+        "lo": 4,
+        "hi": 30,
+        "absSign": true
+      },
+      "spec": "初始模糊半径 px"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "blurPx": 6
+    },
+    "standard": {
+      "blurPx": 12
+    },
+    "heavy": {
+      "blurPx": 24
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

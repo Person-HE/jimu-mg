@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-SLIDE-OUT",
+  "name": "方向滑出",
+  "type": "exit",
+  "kind": "motion",
+  "implTier": "patch-spring",
+  "dur": {
+    "min": 10,
+    "max": 40
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "加速滑出画外",
+  "skeleton": "d=dir*distPx*easeInQuart(p); 末端淡出",
+  "impl": "fx-kit/impl/R-SLIDE-OUT",
+  "requiredParams": [
+    {
+      "name": "distPx",
+      "range": {
+        "lo": 40,
+        "hi": 600,
+        "absSign": true
+      },
+      "spec": "滑出距离 px"
+    },
+    {
+      "name": "dir",
+      "enum": [
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "spec": "方向"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "standard": {
+      "distPx": 240,
+      "dir": "right"
+    },
+    "far": {
+      "distPx": 480,
+      "dir": "right"
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

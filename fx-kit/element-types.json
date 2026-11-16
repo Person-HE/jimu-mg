@@ -1,0 +1,732 @@
+{
+  "schemaVersion": "element-types/1",
+  "types": [
+    {
+      "type": "text",
+      "name": "文本",
+      "defaults": {
+        "content": {
+          "text": "新文本",
+          "fontSize": 120,
+          "color": "#ffffff",
+          "fontWeight": 700
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "text",
+            "label": "文本",
+            "kind": "text"
+          },
+          {
+            "key": "fontSize",
+            "label": "字号",
+            "kind": "number",
+            "min": 12,
+            "max": 400,
+            "step": 2
+          },
+          {
+            "key": "color",
+            "label": "颜色",
+            "kind": "color"
+          },
+          {
+            "key": "fontWeight",
+            "label": "字重",
+            "kind": "number",
+            "min": 100,
+            "max": 900,
+            "step": 100
+          },
+          {
+            "key": "letterSpacing",
+            "label": "字距",
+            "kind": "number",
+            "min": -10,
+            "max": 40,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GROW-IN"
+      }
+    },
+    {
+      "type": "shape",
+      "name": "形状",
+      "defaults": {
+        "content": {
+          "shape": "rect",
+          "fill": "#4f7cff",
+          "w": 600,
+          "h": 400,
+          "radius": 16
+        },
+        "layout": {
+          "layer": "mid"
+        },
+        "fields": [
+          {
+            "key": "shape",
+            "label": "形状",
+            "kind": "text"
+          },
+          {
+            "key": "fill",
+            "label": "填充",
+            "kind": "color"
+          },
+          {
+            "key": "w",
+            "label": "宽",
+            "kind": "number",
+            "min": 10,
+            "max": 1920,
+            "step": 10
+          },
+          {
+            "key": "h",
+            "label": "高",
+            "kind": "number",
+            "min": 10,
+            "max": 1080,
+            "step": 10
+          },
+          {
+            "key": "radius",
+            "label": "圆角",
+            "kind": "number",
+            "min": 0,
+            "max": 200,
+            "step": 2
+          }
+        ],
+        "suggestEffect": "R-GROW-IN"
+      }
+    },
+    {
+      "type": "image",
+      "name": "图片",
+      "defaults": {
+        "content": {
+          "src": "",
+          "w": 800,
+          "radius": 8,
+          "fit": "contain"
+        },
+        "layout": {
+          "layer": "mid"
+        },
+        "fields": [
+          {
+            "key": "src",
+            "label": "资产路径",
+            "kind": "text"
+          },
+          {
+            "key": "w",
+            "label": "最大宽",
+            "kind": "number",
+            "min": 40,
+            "max": 1920,
+            "step": 20
+          },
+          {
+            "key": "h",
+            "label": "最大高",
+            "kind": "number",
+            "min": 40,
+            "max": 1080,
+            "step": 20
+          },
+          {
+            "key": "radius",
+            "label": "圆角",
+            "kind": "number",
+            "min": 0,
+            "max": 200,
+            "step": 2
+          }
+        ],
+        "suggestEffect": "R-BLUR-IN"
+      }
+    },
+    {
+      "type": "prompt-card",
+      "name": "提示词卡",
+      "defaults": {
+        "content": {
+          "title": "提示词卡",
+          "lines": [
+            "① 定角色",
+            "② 给约束",
+            "③ 留验收"
+          ],
+          "fillStart": 126,
+          "fillDur": 34,
+          "w": 504,
+          "h": 624
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "title",
+            "label": "卡题",
+            "kind": "text"
+          },
+          {
+            "key": "fillStart",
+            "label": "填实起始帧",
+            "kind": "number",
+            "min": 0,
+            "max": 2000,
+            "step": 1
+          },
+          {
+            "key": "fillDur",
+            "label": "填实时长",
+            "kind": "number",
+            "min": 8,
+            "max": 300,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GRAVITY-SLAM-IN"
+      }
+    },
+    {
+      "type": "step-bars",
+      "name": "三步横条",
+      "defaults": {
+        "content": {
+          "items": [
+            "定角色",
+            "给约束",
+            "留验收"
+          ],
+          "lightStart": 126,
+          "lightDur": 48,
+          "w": 432,
+          "h": 240
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "lightStart",
+            "label": "点亮起始帧",
+            "kind": "number",
+            "min": 0,
+            "max": 2000,
+            "step": 1
+          },
+          {
+            "key": "lightDur",
+            "label": "逐条点亮时长",
+            "kind": "number",
+            "min": 12,
+            "max": 300,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-BREATHE"
+      }
+    },
+    {
+      "type": "pass-stamp",
+      "name": "过稿印章",
+      "defaults": {
+        "content": {
+          "text": "过稿",
+          "landAt": 282,
+          "w": 144,
+          "h": 144
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "text",
+            "label": "章文",
+            "kind": "text"
+          },
+          {
+            "key": "landAt",
+            "label": "盖章帧",
+            "kind": "number",
+            "min": 0,
+            "max": 2000,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GRAVITY-SLAM-IN"
+      }
+    },
+    {
+      "type": "caption-track",
+      "name": "词帧字幕条",
+      "defaults": {
+        "content": {
+          "captions": [],
+          "fontSize": 58,
+          "w": 720,
+          "h": 1280
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "fontSize",
+            "label": "字号",
+            "kind": "number",
+            "min": 24,
+            "max": 120,
+            "step": 2
+          }
+        ],
+        "suggestEffect": "R-TYPE-IN"
+      }
+    },
+    {
+      "type": "audio-mix",
+      "name": "音频装配件",
+      "defaults": {
+        "content": {
+          "voice": [],
+          "sfx": []
+        },
+        "layout": {},
+        "fields": []
+      }
+    },
+    {
+      "type": "obj_rule-scroll",
+      "name": "规则长纸",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 1180,
+          "h": 620,
+          "elementId": "el_rule"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-SLIDE-IN"
+      }
+    },
+    {
+      "type": "obj_cost-ruler",
+      "name": "橙色刻度纸尺",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 560,
+          "h": 760,
+          "elementId": "el_cost"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GROW-IN"
+      }
+    },
+    {
+      "type": "obj_code-glyph",
+      "name": "纸码行",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 900,
+          "h": 260,
+          "elementId": "el_code"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-TYPE-IN"
+      }
+    },
+    {
+      "type": "obj_transformer-block",
+      "name": "底座方块",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 620,
+          "h": 520,
+          "elementId": "el_base"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GRAVITY-SLAM-IN"
+      }
+    },
+    {
+      "type": "obj_openlock-gear",
+      "name": "开源齿轮锁",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 560,
+          "h": 560,
+          "elementId": "el_gear"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-SLIDE-IN"
+      }
+    },
+    {
+      "type": "obj_time-gate",
+      "name": "时间纸门",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 1100,
+          "h": 760,
+          "elementId": "el_gate"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-FADE-UP-IN"
+      }
+    },
+    {
+      "type": "obj_process-belt",
+      "name": "工序纸带",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 1500,
+          "h": 420,
+          "elementId": "el_belt"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-SLIDE-IN"
+      }
+    },
+    {
+      "type": "obj_review-lens",
+      "name": "验收放大镜",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 520,
+          "h": 520,
+          "elementId": "el_lens"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GROW-IN"
+      }
+    },
+    {
+      "type": "obj_role-chain",
+      "name": "岗位卡链",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 1260,
+          "h": 420,
+          "elementId": "el_roles"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-BREATHE"
+      }
+    },
+    {
+      "type": "obj_value-column",
+      "name": "升值橙柱",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 700,
+          "h": 620,
+          "elementId": "el_value"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GROW-IN"
+      }
+    },
+    {
+      "type": "obj_head-gear",
+      "name": "手脑纸影",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 760,
+          "h": 700,
+          "elementId": "el_head"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-FADE-UP-IN"
+      }
+    },
+    {
+      "type": "obj_team-cluster",
+      "name": "小队节点",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 1150,
+          "h": 620,
+          "elementId": "el_team"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GROW-IN"
+      }
+    },
+    {
+      "type": "obj_answer-bubble",
+      "name": "自信气泡",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 800,
+          "h": 800,
+          "elementId": "el_bubble"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GROW-IN"
+      }
+    },
+    {
+      "type": "obj_answer-stack",
+      "name": "标准答案卡堆",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 560,
+          "h": 600,
+          "elementId": "el_stack"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-SLIDE-IN"
+      }
+    },
+    {
+      "type": "obj_duty-stamp",
+      "name": "责任印章",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 420,
+          "h": 460,
+          "elementId": "el_stamp"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GRAVITY-SLAM-IN"
+      }
+    },
+    {
+      "type": "obj_three-pillar",
+      "name": "三根纸柱",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 1100,
+          "h": 700,
+          "elementId": "el_pillars"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GROW-IN"
+      }
+    },
+    {
+      "type": "obj_judge-compass",
+      "name": "判断罗盘",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 520,
+          "h": 520,
+          "elementId": "el_compass"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-GROW-IN"
+      }
+    },
+    {
+      "type": "obj_map-fold",
+      "name": "折页判断地图",
+      "defaults": {
+        "content": {
+          "state": 1,
+          "w": 1380,
+          "h": 880,
+          "elementId": "el_map"
+        },
+        "layout": {},
+        "fields": [
+          {
+            "key": "state",
+            "label": "状态",
+            "kind": "number",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          }
+        ],
+        "suggestEffect": "R-FADE-UP-IN"
+      }
+    }
+  ]
+}

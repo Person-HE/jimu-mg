@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "mg-project/1",
+  "revision": 1,
+  "meta": {
+    "name": "s-rule-scroll",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationInFrames": 30,
+    "audio": []
+  },
+  "assets": [],
+  "scenes": [
+    {
+      "id": "sc-01",
+      "durationInFrames": 30,
+      "camera": {
+        "uses": [],
+        "keyframes": [],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "camera",
+        "params": {},
+        "reason": ""
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "el_rule",
+          "type": "obj_rule-scroll",
+          "content": {
+            "state": 1,
+            "w": 1180,
+            "h": 620,
+            "elementId": "el_rule"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": []
+          }
+        }
+      ],
+      "beats": [],
+      "staging": {
+        "phases": []
+      }
+    }
+  ],
+  "bakes": {}
+}

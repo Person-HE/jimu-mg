@@ -1,0 +1,754 @@
+{
+  "schemaVersion": "mg-project/1",
+  "revision": 10,
+  "meta": {
+    "name": "prompt-3steps",
+    "width": 720,
+    "height": 1280,
+    "fps": 60,
+    "durationInFrames": 750,
+    "audio": []
+  },
+  "assets": [],
+  "scenes": [
+    {
+      "id": "sc-01",
+      "durationInFrames": 468,
+      "camera": {
+        "uses": [
+          {
+            "recipeId": "C-DOLLY",
+            "params": {
+              "distance": 18
+            },
+            "startAnchor": 316,
+            "durFrames": 120,
+            "reason": "闸驱动：镜级必填档；砸落收势后一记呼吸微推，幅度最小化"
+          }
+        ],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          },
+          {
+            "frame": 316,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          },
+          {
+            "frame": 436,
+            "x": 0,
+            "y": 0,
+            "zoom": 1.02,
+            "rot": 0
+          },
+          {
+            "frame": 467,
+            "x": 0,
+            "y": 0,
+            "zoom": 1.02,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "camera",
+        "params": {},
+        "reason": ""
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "bg_sc-01",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#F5F1E2",
+            "w": 720,
+            "h": 1280,
+            "radius": 0
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "bg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 2,
+                "reason": "L0 纸底，随镜淡入（纹理豁免语义）"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el_bars_a",
+          "type": "step-bars",
+          "content": {
+            "items": [
+              "定角色",
+              "给约束",
+              "留验收"
+            ],
+            "lightStart": 252,
+            "lightDur": 96,
+            "w": 432,
+            "h": 320
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 336,
+            "z": 0,
+            "layer": "bg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 48,
+                "reason": "横条先于主角淡入上浮就位"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 252,
+                "durFrames": 168,
+                "reason": "『定角色』重音起横条呼吸盖满 B2 到镜尾"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el_card_a",
+          "type": "prompt-card",
+          "content": {
+            "title": "提示词卡",
+            "lines": [
+              "① 定角色",
+              "② 给约束",
+              "③ 留验收"
+            ],
+            "fillStart": 94,
+            "fillDur": 68,
+            "w": 504,
+            "h": 624
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": -144,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GRAVITY-SLAM-IN",
+                "preset": "standard",
+                "params": {
+                  "dropHeightPx": 180,
+                  "restitution": 0.3,
+                  "squash": 0.12
+                },
+                "startAnchor": 158,
+                "durFrames": 40,
+                "reason": "hook『十倍』重音帧卡片砸落，冲击感直接演数量级差距"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 172,
+                "durFrames": 16,
+                "reason": "落定后单拍脉冲收势，压住砸落余波"
+              }
+            ]
+          }
+        },
+        {
+          "id": "caption_a",
+          "type": "caption-track",
+          "content": {
+            "captions": [
+              {
+                "sentenceId": "c01",
+                "chars": [
+                  {
+                    "ch": "提",
+                    "f0": 22,
+                    "f1": 34
+                  },
+                  {
+                    "ch": "示",
+                    "f0": 34,
+                    "f1": 44
+                  },
+                  {
+                    "ch": "词",
+                    "f0": 44,
+                    "f1": 60
+                  },
+                  {
+                    "ch": "写",
+                    "f0": 60,
+                    "f1": 70
+                  },
+                  {
+                    "ch": "得",
+                    "f0": 70,
+                    "f1": 76
+                  },
+                  {
+                    "ch": "好",
+                    "f0": 76,
+                    "f1": 108
+                  },
+                  {
+                    "ch": "产",
+                    "f0": 108,
+                    "f1": 120
+                  },
+                  {
+                    "ch": "出",
+                    "f0": 120,
+                    "f1": 140
+                  },
+                  {
+                    "ch": "差",
+                    "f0": 140,
+                    "f1": 158
+                  },
+                  {
+                    "ch": "十",
+                    "f0": 158,
+                    "f1": 168
+                  },
+                  {
+                    "ch": "倍",
+                    "f0": 168,
+                    "f1": 172
+                  }
+                ]
+              },
+              {
+                "sentenceId": "c02",
+                "chars": [
+                  {
+                    "ch": "定",
+                    "f0": 252,
+                    "f1": 264
+                  },
+                  {
+                    "ch": "角",
+                    "f0": 264,
+                    "f1": 276
+                  },
+                  {
+                    "ch": "色",
+                    "f0": 276,
+                    "f1": 306
+                  },
+                  {
+                    "ch": "给",
+                    "f0": 306,
+                    "f1": 320
+                  },
+                  {
+                    "ch": "约",
+                    "f0": 320,
+                    "f1": 332
+                  },
+                  {
+                    "ch": "束",
+                    "f0": 332,
+                    "f1": 366
+                  },
+                  {
+                    "ch": "留",
+                    "f0": 366,
+                    "f1": 380
+                  },
+                  {
+                    "ch": "验",
+                    "f0": 380,
+                    "f1": 392
+                  },
+                  {
+                    "ch": "收",
+                    "f0": 392,
+                    "f1": 394
+                  }
+                ]
+              }
+            ],
+            "fontSize": 58,
+            "w": 720,
+            "h": 1280
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-OUT",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 452,
+                "durFrames": 16,
+                "reason": "闸驱动：镜尾淡出收束（工具件非叙事元素）"
+              }
+            ]
+          }
+        },
+        {
+          "id": "audio_a",
+          "type": "audio-mix",
+          "content": {
+            "voice": [
+              {
+                "src": "assets/c01.wav",
+                "from": 22
+              },
+              {
+                "src": "assets/c02.wav",
+                "from": 252
+              }
+            ],
+            "sfx": [
+              {
+                "src": "assets/imp_001.mp3",
+                "frame": 158,
+                "volume": 0.7
+              }
+            ]
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "bg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-OUT",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 452,
+                "durFrames": 16,
+                "reason": "闸驱动：镜尾淡出收束（工具件非叙事元素）"
+              }
+            ]
+          }
+        }
+      ],
+      "beats": [],
+      "staging": {
+        "phases": []
+      }
+    },
+    {
+      "id": "sc-02",
+      "durationInFrames": 282,
+      "camera": {
+        "uses": [
+          {
+            "recipeId": "C-DOLLY",
+            "params": {
+              "distance": 40
+            },
+            "startAnchor": 0,
+            "durFrames": 280,
+            "reason": "design cameraIntent=dolly：CTA『现在就改』缓推把行动感压给观众"
+          }
+        ],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          },
+          {
+            "frame": 280,
+            "x": 0,
+            "y": 0,
+            "zoom": 1.03,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "cut",
+        "params": {},
+        "reason": "片尾"
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "bg_sc-02",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#F5F1E2",
+            "w": 720,
+            "h": 1280,
+            "radius": 0
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "bg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 2,
+                "reason": "L0 纸底，随镜淡入（纹理豁免语义）"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el_card_b",
+          "type": "prompt-card",
+          "content": {
+            "title": "提示词卡",
+            "lines": [
+              "① 定角色",
+              "② 给约束",
+              "③ 留验收"
+            ],
+            "fillStart": 0,
+            "fillDur": 1,
+            "w": 504,
+            "h": 624
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": -144,
+            "z": 0,
+            "layer": "bg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 48,
+                "reason": "卡在新幕布淡入就位承接跨镜"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 198,
+                "durFrames": 16,
+                "reason": "CTA『现在』重音帧卡片单拍脉冲，与推镜同帧"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el_bars_b",
+          "type": "step-bars",
+          "content": {
+            "items": [
+              "定角色",
+              "给约束",
+              "留验收"
+            ],
+            "lightStart": 0,
+            "lightDur": 1,
+            "w": 432,
+            "h": 320
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 320,
+            "z": 0,
+            "layer": "mid"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 48,
+                "reason": "fly 落定新幕布，横条淡入上浮接力出场"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 72,
+                "durFrames": 210,
+                "reason": "三步完成态呼吸盖满到片尾"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el_stamp",
+          "type": "pass-stamp",
+          "content": {
+            "text": "过稿",
+            "landAt": 24,
+            "w": 144,
+            "h": 144
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 192,
+            "y": -360,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GRAVITY-SLAM-IN",
+                "preset": "standard",
+                "params": {
+                  "dropHeightPx": 140,
+                  "restitution": 0.25,
+                  "squash": 0.1
+                },
+                "startAnchor": 72,
+                "durFrames": 40,
+                "reason": "『一遍』重音帧印章砸落盖章，验收动作演出来"
+              },
+              {
+                "recipeId": "R-WOBBLE",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 112,
+                "durFrames": 48,
+                "reason": "盖章受力后阻尼回稳"
+              }
+            ]
+          }
+        },
+        {
+          "id": "caption_b",
+          "type": "caption-track",
+          "content": {
+            "captions": [
+              {
+                "sentenceId": "c03",
+                "chars": [
+                  {
+                    "ch": "三",
+                    "f0": 16,
+                    "f1": 28
+                  },
+                  {
+                    "ch": "步",
+                    "f0": 28,
+                    "f1": 40
+                  },
+                  {
+                    "ch": "写",
+                    "f0": 40,
+                    "f1": 50
+                  },
+                  {
+                    "ch": "法",
+                    "f0": 50,
+                    "f1": 72
+                  },
+                  {
+                    "ch": "一",
+                    "f0": 72,
+                    "f1": 82
+                  },
+                  {
+                    "ch": "遍",
+                    "f0": 82,
+                    "f1": 96
+                  },
+                  {
+                    "ch": "过",
+                    "f0": 96,
+                    "f1": 108
+                  },
+                  {
+                    "ch": "稿",
+                    "f0": 108,
+                    "f1": 110
+                  }
+                ]
+              },
+              {
+                "sentenceId": "c04",
+                "chars": [
+                  {
+                    "ch": "现",
+                    "f0": 198,
+                    "f1": 210
+                  },
+                  {
+                    "ch": "在",
+                    "f0": 210,
+                    "f1": 222
+                  },
+                  {
+                    "ch": "就",
+                    "f0": 222,
+                    "f1": 232
+                  },
+                  {
+                    "ch": "改",
+                    "f0": 232,
+                    "f1": 244
+                  },
+                  {
+                    "ch": "你",
+                    "f0": 244,
+                    "f1": 250
+                  },
+                  {
+                    "ch": "的",
+                    "f0": 250,
+                    "f1": 258
+                  },
+                  {
+                    "ch": "提",
+                    "f0": 258,
+                    "f1": 268
+                  },
+                  {
+                    "ch": "示",
+                    "f0": 268,
+                    "f1": 278
+                  },
+                  {
+                    "ch": "词",
+                    "f0": 278,
+                    "f1": 282
+                  }
+                ]
+              }
+            ],
+            "fontSize": 58,
+            "w": 720,
+            "h": 1280
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-OUT",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 266,
+                "durFrames": 16,
+                "reason": "闸驱动：镜尾淡出收束（工具件非叙事元素）"
+              }
+            ]
+          }
+        },
+        {
+          "id": "audio_b",
+          "type": "audio-mix",
+          "content": {
+            "voice": [
+              {
+                "src": "assets/c03.wav",
+                "from": 16
+              },
+              {
+                "src": "assets/c04.wav",
+                "from": 198
+              }
+            ],
+            "sfx": [
+              {
+                "src": "assets/imp_002.mp3",
+                "frame": 72,
+                "volume": 0.7
+              }
+            ]
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "bg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-OUT",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 266,
+                "durFrames": 16,
+                "reason": "闸驱动：镜尾淡出收束（工具件非叙事元素）"
+              }
+            ]
+          }
+        }
+      ],
+      "beats": [],
+      "staging": {
+        "phases": []
+      }
+    }
+  ],
+  "bakes": {}
+}

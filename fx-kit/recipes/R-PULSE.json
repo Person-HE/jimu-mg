@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-PULSE",
+  "name": "节拍脉冲",
+  "type": "em",
+  "kind": "motion",
+  "implTier": "patch-spring",
+  "dur": {
+    "min": 6,
+    "max": 24
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "单拍缩放脉冲强调",
+  "skeleton": "s=1+amp*sin(pi*p)",
+  "impl": "fx-kit/impl/R-PULSE",
+  "requiredParams": [
+    {
+      "name": "amp",
+      "range": {
+        "lo": 0.02,
+        "hi": 0.3,
+        "absSign": true
+      },
+      "spec": "脉冲幅度（scale 增量）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "amp": 0.04
+    },
+    "standard": {
+      "amp": 0.08
+    },
+    "heavy": {
+      "amp": 0.18
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

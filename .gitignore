@@ -1,0 +1,17 @@
+node_modules/
+projects/*/out/
+projects/*/preview/
+projects/*/bake/
+projects/*/audio/
+projects/*/ops.log
+*.log
+.DS_Store
+
+# WebManager 自动补充：防止把依赖产物和本机密钥提交进仓库
+dist/
+release/
+.env
+*.vault
+credentials*.json
+.venv/
+__pycache__/

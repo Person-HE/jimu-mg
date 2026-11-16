@@ -1,0 +1,5 @@
+{
+  "schemaVersion": "fx-registry/1",
+  "recipes": {},
+  "note": "P0 空注册表：P1 效果三件套入库后由 mg fx check / coverage 消费。"
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "mg-project/1",
+  "revision": 4,
+  "meta": {
+    "name": "calib3",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationInFrames": 5,
+    "audio": []
+  },
+  "assets": [],
+  "scenes": [
+    {
+      "id": "sc-01",
+      "durationInFrames": 5,
+      "camera": {
+        "uses": [],
+        "keyframes": [],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "camera",
+        "params": {},
+        "reason": ""
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "bg",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#F2EEE1",
+            "w": 1920,
+            "h": 1080,
+            "radius": 16
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "mid"
+          },
+          "recipe": {
+            "uses": []
+          }
+        },
+        {
+          "id": "mA",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#ff0000",
+            "w": 100,
+            "h": 100,
+            "radius": 16
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -300,
+            "y": -200,
+            "z": 0,
+            "layer": "mid"
+          },
+          "recipe": {
+            "uses": []
+          }
+        },
+        {
+          "id": "mB",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#00aa00",
+            "w": 100,
+            "h": 100,
+            "radius": 16
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "mid"
+          },
+          "recipe": {
+            "uses": []
+          }
+        },
+        {
+          "id": "mC",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#0000ff",
+            "w": 100,
+            "h": 100,
+            "radius": 16
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 300,
+            "y": 200,
+            "z": 0,
+            "layer": "mid"
+          },
+          "recipe": {
+            "uses": []
+          }
+        }
+      ],
+      "beats": [],
+      "staging": {
+        "phases": []
+      }
+    }
+  ],
+  "bakes": {}
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-BREATHE",
+  "name": "呼吸",
+  "type": "em",
+  "kind": "motion",
+  "implTier": "patch-spring",
+  "dur": {
+    "min": 60,
+    "max": 300
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "缓慢起伏维持在场感",
+  "skeleton": "s=1+amp*sin(2pi*t/period)",
+  "impl": "fx-kit/impl/R-BREATHE",
+  "requiredParams": [
+    {
+      "name": "amp",
+      "range": {
+        "lo": 0.005,
+        "hi": 0.05,
+        "absSign": true
+      },
+      "spec": "呼吸幅度"
+    },
+    {
+      "name": "periodFrames",
+      "range": {
+        "lo": 60,
+        "hi": 240,
+        "absSign": true
+      },
+      "spec": "周期帧数"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "subtle": {
+      "amp": 0.008,
+      "periodFrames": 120
+    },
+    "standard": {
+      "amp": 0.015,
+      "periodFrames": 90
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

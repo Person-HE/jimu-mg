@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-TYPE-IN",
+  "name": "打字机",
+  "type": "enter",
+  "kind": "typography",
+  "implTier": "char-level",
+  "dur": {
+    "min": 20,
+    "max": 90
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": false,
+  "meaning": "逐字显现 + 光标闪烁",
+  "skeleton": "reveal=round(linear(p)*totalChars)",
+  "impl": "fx-kit/impl/R-TYPE-IN",
+  "requiredParams": [
+    {
+      "name": "caret",
+      "range": {
+        "lo": 0,
+        "hi": 1,
+        "absSign": true
+      },
+      "spec": "是否显示光标（0/1）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "standard": {
+      "caret": 1
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

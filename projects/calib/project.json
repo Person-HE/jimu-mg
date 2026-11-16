@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "mg-project/1",
+  "revision": 2,
+  "meta": {
+    "name": "calib",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationInFrames": 10,
+    "audio": []
+  },
+  "assets": [],
+  "scenes": [
+    {
+      "id": "sc-01",
+      "durationInFrames": 10,
+      "camera": {
+        "uses": [],
+        "keyframes": [],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "camera",
+        "params": {},
+        "reason": ""
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "m1",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#ff0000",
+            "w": 400,
+            "h": 400,
+            "radius": 16
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "mid"
+          },
+          "recipe": {
+            "uses": []
+          }
+        },
+        {
+          "id": "m2",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#00ff00",
+            "w": 400,
+            "h": 400,
+            "radius": 16
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 960,
+            "y": 540,
+            "z": 0,
+            "layer": "mid"
+          },
+          "recipe": {
+            "uses": []
+          }
+        }
+      ],
+      "beats": [],
+      "staging": {
+        "phases": []
+      }
+    }
+  ],
+  "bakes": {}
+}

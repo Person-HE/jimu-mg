@@ -1,0 +1,75 @@
+{
+  "recipe": "R-BREATHE",
+  "dur": 40,
+  "params": {
+    "amp": 0.015,
+    "periodFrames": 90
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    10,
+    24,
+    39
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 50%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.009641814145298,
+      "scaleY": 1.009641814145298,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 50%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.014917828430524,
+      "scaleY": 1.014917828430524,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 50%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.0061010496461371,
+      "scaleY": 1.0061010496461371,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 50%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null
+    }
+  ]
+}

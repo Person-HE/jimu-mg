@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "C-DOLLY",
+  "name": "推镜",
+  "type": "camera",
+  "kind": "motion",
+  "implTier": "patch-spring",
+  "dur": { "min": 20, "max": 300 },
+  "durPolicy": "",
+  "caps": { "perFilm": 999, "perShot": 2 },
+  "silenceAllowed": true,
+  "meaning": "镜级推近/拉远运镜（位移量由 camera.keyframes 表达）",
+  "skeleton": "相机 z 轴推近；keyframes 插值在 render-engine/camera 执行",
+  "impl": "fx-kit/impl/camera",
+  "requiredParams": [
+    { "name": "distance", "range": { "lo": 40, "hi": 800, "absSign": true }, "spec": "推近距离（zoom 幅度基准）" }
+  ],
+  "optionalParams": {},
+  "presets": { "light": { "distance": 120 }, "standard": { "distance": 220 }, "heavy": { "distance": 400 } },
+  "quality": { "antiAlias": "browser-msaa", "motionBlur": "subsampling-8 (export)", "notes": "运镜曲线必须 C1 连续（keyframes 线性显式声明）" },
+  "mutex": ["C-PAN", "C-TILT"],
+  "revision": 1
+}

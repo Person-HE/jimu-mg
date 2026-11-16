@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-GRAVITY-SLAM-IN",
+  "name": "重力砸落",
+  "type": "enter",
+  "kind": "physics",
+  "implTier": "patch-spring",
+  "dur": {
+    "min": 14,
+    "max": 36
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "受重力平方加速砸落，触地压扁并一次回弹",
+  "skeleton": "下落段 k=(t/fall)^2*g; 压扁 sin(pi*bt/sqDur); 回弹 sin 衰减",
+  "impl": "fx-kit/impl/R-GRAVITY-SLAM-IN",
+  "requiredParams": [
+    {
+      "name": "dropHeightPx",
+      "range": {
+        "lo": 40,
+        "hi": 400,
+        "absSign": true
+      },
+      "spec": "下落高度 px"
+    },
+    {
+      "name": "gravityScale",
+      "range": {
+        "lo": 0.5,
+        "hi": 2,
+        "absSign": true
+      },
+      "spec": "重力倍率"
+    },
+    {
+      "name": "restitution",
+      "range": {
+        "lo": 0,
+        "hi": 0.7,
+        "absSign": true
+      },
+      "spec": "回弹系数"
+    },
+    {
+      "name": "squash",
+      "range": {
+        "lo": 0,
+        "hi": 0.3,
+        "absSign": true
+      },
+      "spec": "触地压扁幅度"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "dropHeightPx": 80,
+      "gravityScale": 1,
+      "restitution": 0.2,
+      "squash": 0.08
+    },
+    "standard": {
+      "dropHeightPx": 130,
+      "gravityScale": 1,
+      "restitution": 0.3,
+      "squash": 0.12
+    },
+    "heavy": {
+      "dropHeightPx": 280,
+      "gravityScale": 1.4,
+      "restitution": 0.45,
+      "squash": 0.2
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

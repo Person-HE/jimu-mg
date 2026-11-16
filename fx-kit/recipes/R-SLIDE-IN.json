@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-SLIDE-IN",
+  "name": "方向滑入",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-spring",
+  "dur": {
+    "min": 12,
+    "max": 40
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "元素从指定方向弹簧滑入",
+  "skeleton": "s=spring(p); d=dir向量*distPx*(1-s); opacity=min(1,4p)",
+  "impl": "fx-kit/impl/R-SLIDE-IN",
+  "requiredParams": [
+    {
+      "name": "distPx",
+      "range": {
+        "lo": 40,
+        "hi": 600,
+        "absSign": true
+      },
+      "spec": "滑入距离 px"
+    },
+    {
+      "name": "dir",
+      "enum": [
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "spec": "方向"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "distPx": 120,
+      "dir": "left"
+    },
+    "standard": {
+      "distPx": 200,
+      "dir": "left"
+    },
+    "heavy": {
+      "distPx": 420,
+      "dir": "left"
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

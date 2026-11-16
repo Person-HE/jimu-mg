@@ -1,0 +1,21 @@
+{
+  "recipe": "R-ROPE-SWING",
+  "dur": 40,
+  "params": {
+    "nodes": 12,
+    "lengthPx": 320,
+    "swingDeg": 28,
+    "periodFrames": 60
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "sim": true,
+  "frames": [],
+  "expected": [
+    {
+      "deterministic": true,
+      "firstFrameHash": "ff913917"
+    }
+  ]
+}

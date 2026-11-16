@@ -1,0 +1,2142 @@
+{
+  "schemaVersion": "mg-project/1",
+  "revision": 0,
+  "meta": {
+    "name": "ai-era-development-film",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationInFrames": 2851,
+    "audio": []
+  },
+  "assets": [],
+  "scenes": [
+    {
+      "id": "sc-s01",
+      "durationInFrames": 166,
+      "camera": {
+        "uses": [],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "cut",
+        "fromState": "wide",
+        "toState": "close",
+        "params": {},
+        "reason": "开场直接进内容，硬切到纸面，不留过场"
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "sc-s01_el-paper",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#F2EEE1",
+            "w": 1920,
+            "h": 1080
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 16,
+                "reason": "纸桌进场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s01_el_rule",
+          "type": "obj_rule-scroll",
+          "content": {
+            "state": 2,
+            "w": 1300,
+            "h": 682,
+            "elementId": "el_rule"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -170,
+            "y": 90,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-SLIDE-IN",
+                "params": {
+                  "distPx": 200,
+                  "dir": "left"
+                },
+                "startAnchor": 0,
+                "durFrames": 30,
+                "reason": "开场把规则纸推上桌，观众第一眼看到被改写的东西"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.08
+                },
+                "startAnchor": 64,
+                "durFrames": 18,
+                "reason": "重音落在规则二字上，纸面跟着一跳"
+              },
+              {
+                "recipeId": "R-SHRINK-OUT",
+                "params": {},
+                "startAnchor": 140,
+                "durFrames": 24,
+                "reason": "规则纸收走，把桌面让给下一镜的纸码"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s01_el_cost",
+          "type": "obj_cost-ruler",
+          "content": {
+            "state": 2,
+            "w": 420,
+            "h": 571,
+            "elementId": "el_cost"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 620,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GROW-IN",
+                "params": {
+                  "overshoot": 1.2
+                },
+                "startAnchor": 90,
+                "durFrames": 30,
+                "reason": "成本尺从桌面长起来，紧接着就要被压下去"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "params": {
+                  "amp": 0.012,
+                  "periodFrames": 100
+                },
+                "startAnchor": 120,
+                "durFrames": 46,
+                "reason": "尺子在场但不能死板，轻微起伏维持在场感"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s01_kicker",
+          "type": "text",
+          "content": {
+            "text": "01 / 规则被改写",
+            "fontSize": 38,
+            "color": "#B4562E",
+            "fontWeight": 700
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -700,
+            "y": -430,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 2,
+                "durFrames": 18,
+                "reason": "章号入场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s01_statement",
+          "type": "text",
+          "content": {
+            "text": "变的不是工具，是成本",
+            "fontSize": 68,
+            "color": "#2B2B2B",
+            "fontWeight": 800
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -470,
+            "y": -300,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-TYPE-IN",
+                "params": {},
+                "startAnchor": 10,
+                "durFrames": 34,
+                "reason": "主张打字入场"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.02
+                },
+                "startAnchor": 60,
+                "durFrames": 14,
+                "reason": "主张重音"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sc-s02",
+      "durationInFrames": 452,
+      "camera": {
+        "uses": [],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "cut",
+        "fromState": "wide",
+        "toState": "close",
+        "params": {},
+        "reason": "从上一镜桌边飞到纸门这一块幕布，保持同一张桌子的连续感"
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "sc-s02_el-paper",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#F2EEE1",
+            "w": 1920,
+            "h": 1080
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 16,
+                "reason": "纸桌进场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s02_el_cost",
+          "type": "obj_cost-ruler",
+          "content": {
+            "state": 2,
+            "w": 380,
+            "h": 516,
+            "elementId": "el_cost"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -660,
+            "y": 160,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 20,
+                "reason": "进场保底"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.05
+                },
+                "startAnchor": 242,
+                "durFrames": 18,
+                "reason": "成本被压到零这一拍，尺子抖一次"
+              },
+              {
+                "recipeId": "R-FADE-OUT",
+                "params": {},
+                "startAnchor": 450,
+                "durFrames": 4,
+                "reason": "成本话题讲完，尺子淡出把视线交给纸门"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s02_el_code",
+          "type": "obj_code-glyph",
+          "content": {
+            "state": 2,
+            "w": 922,
+            "h": 267,
+            "elementId": "el_code"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -200,
+            "y": -70,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-TYPE-IN",
+                "params": {
+                  "caret": 1
+                },
+                "startAnchor": 209,
+                "durFrames": 60,
+                "reason": "一行代码被逐字敲出来，正好对上这句的复述"
+              },
+              {
+                "recipeId": "R-GLOW-PULSE",
+                "params": {
+                  "peak": 1.6
+                },
+                "startAnchor": 242,
+                "durFrames": 24,
+                "reason": "成本落零这一拍，纸码亮一下做音画同步点"
+              },
+              {
+                "recipeId": "R-SHRINK-OUT",
+                "params": {},
+                "startAnchor": 300,
+                "durFrames": 24,
+                "reason": "纸码被收进底座，退出不再占位"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s02_el_base",
+          "type": "obj_transformer-block",
+          "content": {
+            "state": 2,
+            "w": 480,
+            "h": 402,
+            "elementId": "el_base"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 220,
+            "y": 300,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GRAVITY-SLAM-IN",
+                "params": {
+                  "dropHeightPx": 130,
+                  "gravityScale": 1,
+                  "restitution": 0.3,
+                  "squash": 0.12
+                },
+                "startAnchor": 327,
+                "durFrames": 36,
+                "reason": "论文打下底座是砸下来的重量感，必须落地有压痕"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.06
+                },
+                "startAnchor": 340,
+                "durFrames": 20,
+                "reason": "底座站稳后跟一次脉动，强调它是承托关系"
+              },
+              {
+                "recipeId": "R-FADE-OUT",
+                "params": {},
+                "startAnchor": 400,
+                "durFrames": 19,
+                "reason": "底座退出，让齿轮接手分发"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s02_el_gear",
+          "type": "obj_openlock-gear",
+          "content": {
+            "state": 2,
+            "w": 420,
+            "h": 420,
+            "elementId": "el_gear"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 600,
+            "y": 260,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-SLIDE-IN",
+                "params": {
+                  "distPx": 200,
+                  "dir": "right"
+                },
+                "startAnchor": 420,
+                "durFrames": 30,
+                "reason": "齿轮从右侧滑入，像被开源推到台前"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.07
+                },
+                "startAnchor": 450,
+                "durFrames": 4,
+                "reason": "开源二字落音，齿轮咬合跟着抖一下"
+              },
+              {
+                "recipeId": "R-SHRINK-OUT",
+                "params": {},
+                "startAnchor": 450,
+                "durFrames": 4,
+                "reason": "齿轮滚进门里，缩小离场表示它已过去"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s02_el_gate",
+          "type": "obj_time-gate",
+          "content": {
+            "state": 2,
+            "w": 700,
+            "h": 484,
+            "elementId": "el_gate"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 560,
+            "y": -210,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {
+                  "distPx": 40
+                },
+                "startAnchor": 450,
+                "durFrames": 4,
+                "reason": "时间门从桌面浮起，是时间这个抽象概念的进场"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "params": {
+                  "amp": 0.01,
+                  "periodFrames": 120
+                },
+                "startAnchor": 450,
+                "durFrames": 4,
+                "reason": "门缝的光需要呼吸感，避免门看起来像贴图"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s02_kicker",
+          "type": "text",
+          "content": {
+            "text": "02 / 成本趋近于零",
+            "fontSize": 38,
+            "color": "#B4562E",
+            "fontWeight": 700
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -700,
+            "y": -430,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 2,
+                "durFrames": 18,
+                "reason": "章号入场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s02_statement",
+          "type": "text",
+          "content": {
+            "text": "从一篇论文，到人人可用",
+            "fontSize": 68,
+            "color": "#2B2B2B",
+            "fontWeight": 800
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -470,
+            "y": -300,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-TYPE-IN",
+                "params": {},
+                "startAnchor": 10,
+                "durFrames": 34,
+                "reason": "主张打字入场"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.02
+                },
+                "startAnchor": 60,
+                "durFrames": 14,
+                "reason": "主张重音"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sc-s03",
+      "durationInFrames": 428,
+      "camera": {
+        "uses": [],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "cut",
+        "fromState": "wide",
+        "toState": "close",
+        "params": {},
+        "reason": "从纸门飞到长桌带子的一端，让门后世界直接接上工序"
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "sc-s03_el-paper",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#F2EEE1",
+            "w": 1920,
+            "h": 1080
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 16,
+                "reason": "纸桌进场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s03_el_belt",
+          "type": "obj_process-belt",
+          "content": {
+            "state": 2,
+            "w": 1100,
+            "h": 307,
+            "elementId": "el_belt"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 100,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-SLIDE-IN",
+                "params": {
+                  "distPx": 240,
+                  "dir": "bottom"
+                },
+                "startAnchor": 426,
+                "durFrames": 4,
+                "reason": "工序带从桌面下方推上来，直接进入生产方式这一层"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "params": {
+                  "amp": 0.008,
+                  "periodFrames": 110
+                },
+                "startAnchor": 426,
+                "durFrames": 4,
+                "reason": "带子全程在场，用呼吸微动盖住静态段"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s03_el_lens",
+          "type": "obj_review-lens",
+          "content": {
+            "state": 2,
+            "w": 380,
+            "h": 380,
+            "elementId": "el_lens"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 600,
+            "y": 320,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GROW-IN",
+                "params": {
+                  "overshoot": 1.1
+                },
+                "startAnchor": 426,
+                "durFrames": 4,
+                "reason": "验收这一动作需要工具先长出来，人才好接手"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.06
+                },
+                "startAnchor": 426,
+                "durFrames": 4,
+                "reason": "自己审是重音，放大镜跟着压一下"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s03_el_roles",
+          "type": "obj_role-chain",
+          "content": {
+            "state": 2,
+            "w": 1000,
+            "h": 333,
+            "elementId": "el_roles"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -600,
+            "y": 320,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-SLIDE-IN",
+                "params": {
+                  "distPx": 220,
+                  "dir": "left"
+                },
+                "startAnchor": 426,
+                "durFrames": 4,
+                "reason": "三张岗位卡滑到带面上，让观众看见摘的是哪三个行业"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "params": {
+                  "amp": 0.01,
+                  "periodFrames": 120
+                },
+                "startAnchor": 426,
+                "durFrames": 4,
+                "reason": "卡链在场时保持轻动，避免像一张静止截图"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s03_kicker",
+          "type": "text",
+          "content": {
+            "text": "03 / 生产方式重排",
+            "fontSize": 38,
+            "color": "#B4562E",
+            "fontWeight": 700
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -700,
+            "y": -430,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 2,
+                "durFrames": 18,
+                "reason": "章号入场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s03_statement",
+          "type": "text",
+          "content": {
+            "text": "从自己做，变成自己审",
+            "fontSize": 68,
+            "color": "#2B2B2B",
+            "fontWeight": 800
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -470,
+            "y": -300,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-TYPE-IN",
+                "params": {},
+                "startAnchor": 10,
+                "durFrames": 34,
+                "reason": "主张打字入场"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.02
+                },
+                "startAnchor": 60,
+                "durFrames": 14,
+                "reason": "主张重音"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s03_quote",
+          "type": "text",
+          "content": {
+            "text": "一个人，等于一条流水线",
+            "fontSize": 58,
+            "color": "#B4562E",
+            "fontWeight": 600
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -60,
+            "y": 250,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 40,
+                "durFrames": 26,
+                "reason": "引文入场"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "params": {
+                  "amp": 0.008,
+                  "periodFrames": 120
+                },
+                "startAnchor": 80,
+                "durFrames": 120,
+                "reason": "引文呼吸"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sc-s04",
+      "durationInFrames": 381,
+      "camera": {
+        "uses": [],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "cut",
+        "fromState": "wide",
+        "toState": "close",
+        "params": {},
+        "reason": "从带尾飞到整条卡链上方，接上产业链的视角"
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "sc-s04_el-paper",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#F2EEE1",
+            "w": 1920,
+            "h": 1080
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 16,
+                "reason": "纸桌进场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s04_el_roles",
+          "type": "obj_role-chain",
+          "content": {
+            "state": 2,
+            "w": 320,
+            "h": 107,
+            "elementId": "el_roles"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 20,
+                "reason": "进场保底"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "params": {
+                  "amp": 0.01,
+                  "periodFrames": 120
+                },
+                "startAnchor": 379,
+                "durFrames": 4,
+                "reason": "卡链在场时保持轻动，避免像一张静止截图"
+              },
+              {
+                "recipeId": "R-FADE-OUT",
+                "params": {},
+                "startAnchor": 379,
+                "durFrames": 4,
+                "reason": "整链被切开重排后淡出，把桌面交给橙柱"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s04_el_value",
+          "type": "obj_value-column",
+          "content": {
+            "state": 2,
+            "w": 520,
+            "h": 455,
+            "elementId": "el_value"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 460,
+            "y": 160,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GROW-IN",
+                "params": {
+                  "overshoot": 1.2
+                },
+                "startAnchor": 379,
+                "durFrames": 4,
+                "reason": "升值柱从桌面长起来，是这句在涨的正解"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.09
+                },
+                "startAnchor": 379,
+                "durFrames": 4,
+                "reason": "重音落在涨字上，柱子跟着跳一次做峰值"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s04_kicker",
+          "type": "text",
+          "content": {
+            "text": "04 / 环节被切分",
+            "fontSize": 38,
+            "color": "#B4562E",
+            "fontWeight": 700
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -700,
+            "y": -430,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 2,
+                "durFrames": 18,
+                "reason": "章号入场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s04_statement",
+          "type": "text",
+          "content": {
+            "text": "被换掉的不是岗位，是环节",
+            "fontSize": 68,
+            "color": "#2B2B2B",
+            "fontWeight": 800
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -470,
+            "y": -300,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-TYPE-IN",
+                "params": {},
+                "startAnchor": 10,
+                "durFrames": 34,
+                "reason": "主张打字入场"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.02
+                },
+                "startAnchor": 60,
+                "durFrames": 14,
+                "reason": "主张重音"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sc-s05",
+      "durationInFrames": 405,
+      "camera": {
+        "uses": [],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "cut",
+        "fromState": "wide",
+        "toState": "close",
+        "params": {},
+        "reason": "从两排卡片飞到橙柱前，接上升值与个体的比较"
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "sc-s05_el-paper",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#F2EEE1",
+            "w": 1920,
+            "h": 1080
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 16,
+                "reason": "纸桌进场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s05_el_value",
+          "type": "obj_value-column",
+          "content": {
+            "state": 2,
+            "w": 320,
+            "h": 280,
+            "elementId": "el_value"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 20,
+                "reason": "进场保底"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.06
+                },
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "验收重音落帧，升值柱跟着跳一次"
+              },
+              {
+                "recipeId": "R-SHRINK-OUT",
+                "params": {},
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "升值柱讲完随厂房收场，缩小退出"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s05_el_belt",
+          "type": "obj_process-belt",
+          "content": {
+            "state": 2,
+            "w": 320,
+            "h": 89,
+            "elementId": "el_belt"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 20,
+                "reason": "进场保底"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "params": {
+                  "amp": 0.007,
+                  "periodFrames": 110
+                },
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "纸带在背景里保持微动，不让比较区变成静帧"
+              },
+              {
+                "recipeId": "R-SLIDE-OUT",
+                "params": {},
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "纸带被卷进厂房后滑出画面，工序叙事收尾"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s05_el_lens",
+          "type": "obj_review-lens",
+          "content": {
+            "state": 2,
+            "w": 320,
+            "h": 320,
+            "elementId": "el_lens"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -660,
+            "y": 330,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 20,
+                "reason": "进场保底"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.05
+                },
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "盖章落下时放大镜轻轻跟一下"
+              },
+              {
+                "recipeId": "R-FADE-OUT",
+                "params": {},
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "验收工具随工序一带离场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s05_el_head",
+          "type": "obj_head-gear",
+          "content": {
+            "state": 2,
+            "w": 620,
+            "h": 570,
+            "elementId": "el_head"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -280,
+            "y": 60,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {
+                  "distPx": 50
+                },
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "手脑纸影浮上桌面，把卡点从手换到脑这一拍立住"
+              },
+              {
+                "recipeId": "R-GLOW-PULSE",
+                "params": {
+                  "peak": 1.5
+                },
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "瓶颈是重音，脑齿轮亮一下把注意力钉过去"
+              },
+              {
+                "recipeId": "R-FADE-OUT",
+                "params": {},
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "人物叙事转成小队叙事，纸影淡出"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s05_el_team",
+          "type": "obj_team-cluster",
+          "content": {
+            "state": 2,
+            "w": 900,
+            "h": 485,
+            "elementId": "el_team"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 370,
+            "y": 220,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GROW-IN",
+                "params": {
+                  "overshoot": 1.3
+                },
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "小队是从一个人生长出来的，用生长入场最贴切"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "params": {
+                  "amp": 0.012,
+                  "periodFrames": 90
+                },
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "节点网络在场时要有呼吸，否则像静态图"
+              },
+              {
+                "recipeId": "R-FADE-OUT",
+                "params": {},
+                "startAnchor": 403,
+                "durFrames": 4,
+                "reason": "推门进厂后小队淡出，视线转到气泡"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s05_kicker",
+          "type": "text",
+          "content": {
+            "text": "05 / 超级个体",
+            "fontSize": 38,
+            "color": "#B4562E",
+            "fontWeight": 700
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -700,
+            "y": -430,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 2,
+                "durFrames": 18,
+                "reason": "章号入场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s05_statement",
+          "type": "text",
+          "content": {
+            "text": "瓶颈从手，变成脑",
+            "fontSize": 68,
+            "color": "#2B2B2B",
+            "fontWeight": 800
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -470,
+            "y": -300,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-TYPE-IN",
+                "params": {},
+                "startAnchor": 10,
+                "durFrames": 34,
+                "reason": "主张打字入场"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.02
+                },
+                "startAnchor": 60,
+                "durFrames": 14,
+                "reason": "主张重音"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sc-s06",
+      "durationInFrames": 378,
+      "camera": {
+        "uses": [],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "cut",
+        "fromState": "wide",
+        "toState": "close",
+        "params": {},
+        "reason": "从厂门飞到桌面中心的气泡前，把宏大叙事收回到一次判断"
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "sc-s06_el-paper",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#F2EEE1",
+            "w": 1920,
+            "h": 1080
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 16,
+                "reason": "纸桌进场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s06_el_bubble",
+          "type": "obj_answer-bubble",
+          "content": {
+            "state": 2,
+            "w": 640,
+            "h": 640,
+            "elementId": "el_bubble"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -100,
+            "y": 60,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GROW-IN",
+                "params": {
+                  "overshoot": 1.5
+                },
+                "startAnchor": 376,
+                "durFrames": 4,
+                "reason": "气泡从拳头大小被吹起来，过冲越大越像被神化"
+              },
+              {
+                "recipeId": "R-GLOW-PULSE",
+                "params": {
+                  "peak": 1.9
+                },
+                "startAnchor": 376,
+                "durFrames": 4,
+                "reason": "神化是重音，气泡发亮到刺眼才演得出过度相信"
+              },
+              {
+                "recipeId": "R-SHRINK-OUT",
+                "params": {},
+                "startAnchor": 376,
+                "durFrames": 4,
+                "reason": "戳破后收缩离场，比淡出更像破掉"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s06_el_stack",
+          "type": "obj_answer-stack",
+          "content": {
+            "state": 2,
+            "w": 460,
+            "h": 496,
+            "elementId": "el_stack"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 520,
+            "y": 240,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-SLIDE-IN",
+                "params": {
+                  "distPx": 160,
+                  "dir": "left"
+                },
+                "startAnchor": 376,
+                "durFrames": 4,
+                "reason": "答案卡堆滑入，接住标准答案这个词的分量"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.05
+                },
+                "startAnchor": 376,
+                "durFrames": 4,
+                "reason": "卡被撕走时给卡堆一次抽动"
+              },
+              {
+                "recipeId": "R-FADE-OUT",
+                "params": {},
+                "startAnchor": 376,
+                "durFrames": 4,
+                "reason": "空卡夹淡出，把桌面让给责任章"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s06_kicker",
+          "type": "text",
+          "content": {
+            "text": "06 / 别神化 AI",
+            "fontSize": 38,
+            "color": "#B4562E",
+            "fontWeight": 700
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -700,
+            "y": -430,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 2,
+                "durFrames": 18,
+                "reason": "章号入场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s06_statement",
+          "type": "text",
+          "content": {
+            "text": "答案免费，责任不免费",
+            "fontSize": 68,
+            "color": "#2B2B2B",
+            "fontWeight": 800
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -470,
+            "y": -300,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-TYPE-IN",
+                "params": {},
+                "startAnchor": 10,
+                "durFrames": 34,
+                "reason": "主张打字入场"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.02
+                },
+                "startAnchor": 60,
+                "durFrames": 14,
+                "reason": "主张重音"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s06_quote",
+          "type": "text",
+          "content": {
+            "text": "它会一本正经地编答案",
+            "fontSize": 58,
+            "color": "#B4562E",
+            "fontWeight": 600
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -60,
+            "y": 250,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 40,
+                "durFrames": 26,
+                "reason": "引文入场"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "params": {
+                  "amp": 0.008,
+                  "periodFrames": 120
+                },
+                "startAnchor": 80,
+                "durFrames": 120,
+                "reason": "引文呼吸"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sc-s07",
+      "durationInFrames": 210,
+      "camera": {
+        "uses": [],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "cut",
+        "fromState": "wide",
+        "toState": "close",
+        "params": {},
+        "reason": "从空卡夹飞到三根柱子前，把责任接成一套规矩"
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "sc-s07_el-paper",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#F2EEE1",
+            "w": 1920,
+            "h": 1080
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 16,
+                "reason": "纸桌进场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s07_el_pillars",
+          "type": "obj_three-pillar",
+          "content": {
+            "state": 2,
+            "w": 900,
+            "h": 575,
+            "elementId": "el_pillars"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 110,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GROW-IN",
+                "params": {
+                  "overshoot": 1.1
+                },
+                "startAnchor": 208,
+                "durFrames": 4,
+                "reason": "三根柱子从桌面立起，生长入场自带立起来的过程"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "params": {
+                  "amp": 0.01,
+                  "periodFrames": 90
+                },
+                "startAnchor": 208,
+                "durFrames": 4,
+                "reason": "三柱站定但不能僵住，用呼吸维持在场"
+              },
+              {
+                "recipeId": "R-SHRINK-OUT",
+                "params": {},
+                "startAnchor": 208,
+                "durFrames": 4,
+                "reason": "三柱收成一组退出，把画面交给时间门"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s07_kicker",
+          "type": "text",
+          "content": {
+            "text": "07 / 守住三件事",
+            "fontSize": 38,
+            "color": "#B4562E",
+            "fontWeight": 700
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -700,
+            "y": -430,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 2,
+                "durFrames": 18,
+                "reason": "章号入场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s07_statement",
+          "type": "text",
+          "content": {
+            "text": "定义问题 · 判断对错 · 担后果",
+            "fontSize": 68,
+            "color": "#2B2B2B",
+            "fontWeight": 800
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -470,
+            "y": -300,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-TYPE-IN",
+                "params": {},
+                "startAnchor": 10,
+                "durFrames": 34,
+                "reason": "主张打字入场"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.02
+                },
+                "startAnchor": 60,
+                "durFrames": 14,
+                "reason": "主张重音"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s07_quote",
+          "type": "text",
+          "content": {
+            "text": "三件事，都落在人身上",
+            "fontSize": 58,
+            "color": "#B4562E",
+            "fontWeight": 600
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -60,
+            "y": 250,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 40,
+                "durFrames": 26,
+                "reason": "引文入场"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "params": {
+                  "amp": 0.008,
+                  "periodFrames": 120
+                },
+                "startAnchor": 80,
+                "durFrames": 120,
+                "reason": "引文呼吸"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sc-s08",
+      "durationInFrames": 431,
+      "camera": {
+        "uses": [],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "cut",
+        "fromState": "wide",
+        "toState": "close",
+        "params": {},
+        "reason": "从三根柱子飞到时间门前，把规矩推到未来再落到地图上"
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "sc-s08_el-paper",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#F2EEE1",
+            "w": 1920,
+            "h": 1080
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 16,
+                "reason": "纸桌进场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s08_el_gate",
+          "type": "obj_time-gate",
+          "content": {
+            "state": 2,
+            "w": 300,
+            "h": 207,
+            "elementId": "el_gate"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -720,
+            "y": -160,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 20,
+                "reason": "进场保底"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.05
+                },
+                "startAnchor": 429,
+                "durFrames": 4,
+                "reason": "两年重音落帧，门框刻度抖一下"
+              },
+              {
+                "recipeId": "R-FADE-OUT",
+                "params": {},
+                "startAnchor": 429,
+                "durFrames": 4,
+                "reason": "结尾地图接管画面，门淡出收掉时间线"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s08_el_compass",
+          "type": "obj_judge-compass",
+          "content": {
+            "state": 2,
+            "w": 420,
+            "h": 420,
+            "elementId": "el_compass"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -260,
+            "y": 20,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GROW-IN",
+                "params": {
+                  "overshoot": 1.1
+                },
+                "startAnchor": 429,
+                "durFrames": 4,
+                "reason": "罗盘长出来，紧接着指针就要定住"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.07
+                },
+                "startAnchor": 429,
+                "durFrames": 4,
+                "reason": "用得准是重音，指针停住那一下给一次脉动"
+              },
+              {
+                "recipeId": "R-FADE-OUT",
+                "params": {},
+                "startAnchor": 429,
+                "durFrames": 4,
+                "reason": "地图摊开后罗盘被压在图心，先淡出边框"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s08_el_map",
+          "type": "obj_map-fold",
+          "content": {
+            "state": 2,
+            "w": 1000,
+            "h": 637,
+            "elementId": "el_map"
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 340,
+            "y": 160,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {
+                  "distPx": 60
+                },
+                "startAnchor": 429,
+                "durFrames": 4,
+                "reason": "地图从桌面浮起等待摊开，先给观众一个要打开的预感"
+              },
+              {
+                "recipeId": "R-GLOW-PULSE",
+                "params": {
+                  "peak": 1.4
+                },
+                "startAnchor": 429,
+                "durFrames": 4,
+                "reason": "结尾交付时地图亮一下，把注意力锁在路线"
+              },
+              {
+                "recipeId": "R-FADE-OUT",
+                "params": {},
+                "startAnchor": 429,
+                "durFrames": 4,
+                "reason": "片尾收束，地图淡出留纸墙"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s08_kicker",
+          "type": "text",
+          "content": {
+            "text": "08 / 判断力",
+            "fontSize": 38,
+            "color": "#B4562E",
+            "fontWeight": 700
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -700,
+            "y": -430,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "params": {},
+                "startAnchor": 2,
+                "durFrames": 18,
+                "reason": "章号入场"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sc-s08_statement",
+          "type": "text",
+          "content": {
+            "text": "拼的是判断力",
+            "fontSize": 68,
+            "color": "#2B2B2B",
+            "fontWeight": 800
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": -470,
+            "y": -300,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-TYPE-IN",
+                "params": {},
+                "startAnchor": 10,
+                "durFrames": 34,
+                "reason": "主张打字入场"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "params": {
+                  "amp": 0.02
+                },
+                "startAnchor": 60,
+                "durFrames": 14,
+                "reason": "主张重音"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bakes": {}
+}

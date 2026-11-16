@@ -1,0 +1,23 @@
+{
+  "runtime": {
+    "strategy": "registry-pin",
+    "version": "4.0.541",
+    "reason": "renderer/bundler 依赖声明使用 workspace:* 协议，npm file: 无法解析；P0 以 registry 锁定与本地源码完全相同的版本 4.0.541。"
+  },
+  "source": {
+    "strategy": "file-link (pending)",
+    "repoPath": "D:/projects/remotion",
+    "packagesBuilt": ["packages/core/dist", "packages/renderer/dist"],
+    "switchPlan": "需要改动 Remotion 内部时：在源码仓库 bun pack 出 tarball（workspace 依赖解析后）再以 file:/tarball 安装替换 registry 版本。"
+  },
+  "packages": [
+    "remotion",
+    "@remotion/bundler",
+    "@remotion/renderer"
+  ],
+  "browser": {
+    "preferred": "system-edge",
+    "path": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "fallback": "remotion ensureBrowser 下载 headless shell"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-ROPE-SWING",
+  "name": "绳摆",
+  "type": "fx",
+  "kind": "physics",
+  "implTier": "sim-rope",
+  "dur": {
+    "min": 60,
+    "max": 180
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "verlet 绳索摆动（重力+锚点驱动）",
+  "skeleton": "anchorPath=sin 摆 → verlet 约束迭代 → bake rope",
+  "impl": "fx-kit/impl/R-ROPE-SWING",
+  "requiredParams": [
+    {
+      "name": "nodes",
+      "range": {
+        "lo": 6,
+        "hi": 24,
+        "absSign": true
+      },
+      "spec": "绳节点数"
+    },
+    {
+      "name": "lengthPx",
+      "range": {
+        "lo": 120,
+        "hi": 600,
+        "absSign": true
+      },
+      "spec": "绳长 px"
+    },
+    {
+      "name": "swingDeg",
+      "range": {
+        "lo": 5,
+        "hi": 60,
+        "absSign": true
+      },
+      "spec": "锚点摆幅 deg"
+    },
+    {
+      "name": "periodFrames",
+      "range": {
+        "lo": 30,
+        "hi": 150,
+        "absSign": true
+      },
+      "spec": "摆动周期帧"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "standard": {
+      "nodes": 12,
+      "lengthPx": 320,
+      "swingDeg": 28,
+      "periodFrames": 60
+    },
+    "slow": {
+      "nodes": 16,
+      "lengthPx": 480,
+      "swingDeg": 16,
+      "periodFrames": 110
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

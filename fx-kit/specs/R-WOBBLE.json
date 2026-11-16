@@ -1,0 +1,74 @@
+{
+  "recipe": "R-WOBBLE",
+  "dur": 40,
+  "params": {
+    "ampDeg": 8
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    10,
+    24,
+    39
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 16,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 80%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": -2.7452153619801933,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 80%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0.8913158672756634,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 80%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": -0.21684036025740383,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 80%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null
+    }
+  ]
+}

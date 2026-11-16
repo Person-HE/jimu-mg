@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-FADE-OUT",
+  "name": "淡出",
+  "type": "exit",
+  "kind": "motion",
+  "implTier": "patch-spring",
+  "dur": {
+    "min": 8,
+    "max": 36
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "透明度渐隐离场",
+  "skeleton": "opacity=1-easeInCubic(p)",
+  "impl": "fx-kit/impl/R-FADE-OUT",
+  "requiredParams": [],
+  "optionalParams": {},
+  "presets": {
+    "standard": {}
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

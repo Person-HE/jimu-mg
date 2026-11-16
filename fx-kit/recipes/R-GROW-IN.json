@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-GROW-IN",
+  "name": "生长入场",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-spring",
+  "dur": {
+    "min": 10,
+    "max": 36
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "元素从 0 生长到位，弹簧过冲一次",
+  "skeleton": "s=spring(p,damp=14*overshoot); scale=max(.001,s)",
+  "impl": "fx-kit/impl/R-GROW-IN",
+  "requiredParams": [
+    {
+      "name": "overshoot",
+      "range": {
+        "lo": 0.8,
+        "hi": 2,
+        "absSign": true
+      },
+      "spec": "过冲系数（越大回弹越明显）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "overshoot": 0.9
+    },
+    "standard": {
+      "overshoot": 1.2
+    },
+    "heavy": {
+      "overshoot": 1.8
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

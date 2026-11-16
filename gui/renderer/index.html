@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>积木MG · 效果编辑器</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="topbar">
+    <span id="logo"><span class="lg-mark">▣</span> 积木MG</span>
+    <div id="proj-ctl">
+      <select id="proj-select" title="切换项目"></select>
+      <button id="btn-proj-new" class="ghost" title="新建项目">＋</button>
+    </div>
+    <span id="projname">加载中…</span>
+    <div id="gate-dots">
+      <span class="chip" id="dot-check" title="project check：结构+完整性">结构 ◐</span>
+      <span class="chip" id="dot-cov" title="fx check：顶格契约">契约 ◐</span>
+      <span class="chip" id="sync-dot" title="实时同步通道">同步 ◌</span>
+    </div>
+    <span class="spacer"></span>
+    <span id="toast"></span>
+    <button id="btn-check" class="ghost">质量闸</button>
+    <button id="btn-render" class="primary">出片</button>
+  </header>
+
+  <main id="layout">
+    <!-- ===== 左栏：元素 + 效果库 ===== -->
+    <aside id="left">
+      <section class="panel">
+        <div class="panel-head">
+          <h3>元素</h3>
+          <span class="head-actions">
+            <span class="count" id="el-count">0</span>
+            <button id="btn-el-add" class="mini" title="添加元素（Remotion 组件类型）">＋</button>
+            <button id="btn-import" class="mini" title="导入图片素材并创建图片元素">🖼</button>
+          </span>
+        </div>
+        <div id="el-add-form" class="popover hidden">
+          <div class="prow"><label>类型</label><select id="new-el-type"></select></div>
+          <div class="prow"><label>ID</label><input id="new-el-id" type="text" placeholder="el-xxx"></div>
+          <div class="prow hint" id="new-el-default"></div>
+          <button id="btn-el-create" class="primary wide">创建元素</button>
+        </div>
+        <ul id="el-list"></ul>
+      </section>
+      <section class="panel grow">
+        <div class="panel-head"><h3>效果库</h3><span class="count" id="fx-count">0</span></div>
+        <input id="fx-search" type="search" placeholder="搜索：名称 / kind / 时机 / 含义…">
+        <div id="fx-filters"></div>
+        <ul id="fx-list"></ul>
+      </section>
+    </aside>
+
+    <!-- ===== 中栏：视口 + 走带 + 时间轴 ===== -->
+    <section id="center">
+      <div id="viewport">
+        <div id="canvas-wrap">
+          <iframe id="player-frame" src="about:blank" title="实时预览"></iframe>
+          <img id="canvas" alt="frame preview" draggable="false" class="hidden">
+          <div id="view-toggle">
+            <button id="btn-mode-player" class="on" title="@remotion/player 实时预览（秒级）">实时</button>
+            <button id="btn-mode-still" title="精确逐帧渲染（像素级 QC）">精确帧</button>
+          </div>
+          <div id="frame-badge">f0</div>
+          <div id="rendering"><div class="spin"></div><span>渲染中…</span></div>
+        </div>
+      </div>
+      <div id="transport">
+        <button id="btn-start" title="回到起点（Home）">⏮</button>
+        <button id="btn-prev" title="上一帧（←）">◀</button>
+        <button id="btn-play" class="play" title="播放/暂停（空格）">▶ 播放</button>
+        <button id="btn-next" title="下一帧（→）">▶</button>
+        <span id="frame-label">f0</span>
+        <input id="frame-slider" type="range" min="0" max="119" value="0">
+      </div>
+      <div id="timeline-wrap">
+        <div id="timeline">
+          <div id="tl-ruler"><div id="tl-beats"></div></div>
+          <div id="tl-rows"></div>
+          <div id="tl-playhead"><div id="ph-head"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 右栏：检查器 + 效果槽 ===== -->
+    <aside id="right">
+      <section class="panel">
+        <div class="panel-head"><h3>检查器</h3><span class="count" id="prop-el">未选中</span></div>
+        <div id="prop-body"></div>
+      </section>
+      <section class="panel grow">
+        <div class="panel-head"><h3>效果槽</h3><span class="count" id="use-count">0</span></div>
+        <div id="use-list"></div>
+        <div id="apply-box">
+          <div id="apply-card">← 在效果库选择一个效果</div>
+          <button id="btn-apply" disabled>应用到选中元素</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="proj-new-form" class="popover modal hidden">
+    <h4>新建项目</h4>
+    <div class="prow"><label>名称</label><input id="np-name" type="text" placeholder="my-film"></div>
+    <div class="prow"><label>尺寸</label>
+      <select id="np-size">
+        <option value="1920x1080" selected>1920 × 1080（横）</option>
+        <option value="1080x1920">1080 × 1920（竖）</option>
+        <option value="1080x1080">1080 × 1080（方）</option>
+      </select>
+    </div>
+    <div class="prow"><label>帧率</label><select id="np-fps"><option value="60" selected>60</option><option value="120">120</option></select></div>
+    <div class="prow"><label>时长</label><input id="np-dur" type="number" value="120" min="10" max="18000"></div>
+    <button id="btn-np-create" class="primary wide">创建</button>
+  </div>
+  <input id="file-input" type="file" accept="image/*" style="display:none">
+  <script src="app.js"></script>
+</body>
+</html>

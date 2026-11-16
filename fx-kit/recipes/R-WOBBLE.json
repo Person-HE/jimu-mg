@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-WOBBLE",
+  "name": "阻尼摇摆",
+  "type": "em",
+  "kind": "physics",
+  "implTier": "patch-spring",
+  "dur": {
+    "min": 12,
+    "max": 40
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "受力后阻尼振荡回稳",
+  "skeleton": "rot=(1-spring(p,k=120,c=9))*ampDeg*2",
+  "impl": "fx-kit/impl/R-WOBBLE",
+  "requiredParams": [
+    {
+      "name": "ampDeg",
+      "range": {
+        "lo": 2,
+        "hi": 20,
+        "absSign": true
+      },
+      "spec": "初始摆角 deg"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "ampDeg": 4
+    },
+    "standard": {
+      "ampDeg": 8
+    },
+    "heavy": {
+      "ampDeg": 16
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

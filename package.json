@@ -1,0 +1,75 @@
+{
+  "name": "jimu-mg",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "积木MG — 效果编辑器（AI CLI + GUI 双通道，Remotion 渲染）",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist-server/gui/main/main.js",
+  "scripts": {
+    "build": "npm run gen:elements && npm run build:player && tsc -p tsconfig.build.json",
+    "gen:elements": "node --import tsx render-engine/tools/gen-element-manifest.ts",
+    "build:player": "node gui/tools/build-player.mjs",
+    "mg": "node --import tsx cli/mg.ts",
+    "server": "node --import tsx server/src/main.ts",
+    "gui": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.avaxy.jimu-mg",
+    "productName": "JiMuMG-Studio",
+    "directories": {
+      "output": "D:/temp/jimu-release"
+    },
+    "asar": false,
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "dist-server/**/*",
+      "render-engine/**/*",
+      "fx-kit/**/*",
+      "schema/**/*",
+      "physics-core/**/*",
+      "gui/renderer/**/*",
+      "projects/demo/project.json",
+      "projects/demo/assets/**/*",
+      "projects/demo/audio/**/*",
+      "projects/demo/bake/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "dir"
+      ],
+      "artifactName": "JiMuMG-Studio-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false
+    }
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.541",
+    "@remotion/player": "4.0.541",
+    "@remotion/renderer": "4.0.541",
+    "commander": "^12.1.0",
+    "esbuild": "^0.28.1",
+    "express": "^4.21.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.541",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "electron": "^45.3.1",
+    "electron-builder": "^26.18.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

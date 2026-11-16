@@ -1,0 +1,20 @@
+{
+  "recipe": "R-DEBRIS-BURST",
+  "dur": 40,
+  "params": {
+    "shardCount": 32,
+    "impactForce": 15,
+    "spreadDeg": 360
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "sim": true,
+  "frames": [],
+  "expected": [
+    {
+      "deterministic": true,
+      "firstFrameHash": "bd0ed918"
+    }
+  ]
+}

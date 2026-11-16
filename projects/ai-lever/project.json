@@ -1,0 +1,783 @@
+{
+  "schemaVersion": "mg-project/1",
+  "revision": 1,
+  "meta": {
+    "name": "ai-lever",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationInFrames": 553,
+    "audio": []
+  },
+  "assets": [],
+  "scenes": [
+    {
+      "id": "sc-01",
+      "durationInFrames": 230,
+      "camera": {
+        "uses": [
+          {
+            "recipeId": "C-DOLLY",
+            "preset": "standard",
+            "params": {
+              "distance": 40
+            },
+            "startAnchor": 0,
+            "durFrames": 230,
+            "reason": "闸驱动：镜级必填档；S01 静止机位（distance 最小档≈零位移）"
+          }
+        ],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1.0,
+            "rot": 0
+          },
+          {
+            "frame": 229,
+            "x": 0,
+            "y": 0,
+            "zoom": 1.0,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "camera",
+        "params": {},
+        "reason": "镜间硬切落旁白静默段"
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "el_bars_a",
+          "type": "step-bars",
+          "content": {
+            "items": [
+              "导航",
+              "修图",
+              "写周报"
+            ],
+            "lightStart": 196,
+            "lightDur": 33,
+            "w": 702,
+            "h": 390
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 960,
+            "y": 810,
+            "z": 0,
+            "layer": "bg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 24,
+                "reason": "横条先于主角淡入上浮就位"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 120,
+                "durFrames": 30,
+                "reason": "句间呼吸段横条轻呼吸，维持画面生命感"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el_day_card",
+          "type": "prompt-card",
+          "content": {
+            "title": "AI 在身边",
+            "lines": [
+              "① 导航",
+              "② 修图",
+              "③ 写周报"
+            ],
+            "fillStart": 43,
+            "fillDur": 149,
+            "w": 462,
+            "h": 570
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 960,
+            "y": 330,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GRAVITY-SLAM-IN",
+                "preset": "standard",
+                "params": {
+                  "dropHeightPx": 180,
+                  "restitution": 0.3,
+                  "squash": 0.12
+                },
+                "startAnchor": 12,
+                "durFrames": 20,
+                "reason": "hook 句起卡片砸落，把『天天在用』演成落定在场"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 83,
+                "durFrames": 8,
+                "reason": "c01 说完单拍脉冲收势，压住砸落余波"
+              }
+            ]
+          }
+        },
+        {
+          "id": "caption_a",
+          "type": "caption-track",
+          "content": {
+            "captions": [
+              {
+                "sentenceId": "c01",
+                "chars": [
+                  {
+                    "ch": "你",
+                    "f0": 12,
+                    "f1": 17
+                  },
+                  {
+                    "ch": "没",
+                    "f0": 17,
+                    "f1": 23
+                  },
+                  {
+                    "ch": "学",
+                    "f0": 23,
+                    "f1": 28
+                  },
+                  {
+                    "ch": "过",
+                    "f0": 28,
+                    "f1": 32
+                  },
+                  {
+                    "ch": "A",
+                    "f0": 32,
+                    "f1": 38
+                  },
+                  {
+                    "ch": "I",
+                    "f0": 38,
+                    "f1": 48
+                  },
+                  {
+                    "ch": "却",
+                    "f0": 48,
+                    "f1": 55
+                  },
+                  {
+                    "ch": "天",
+                    "f0": 55,
+                    "f1": 61
+                  },
+                  {
+                    "ch": "天",
+                    "f0": 61,
+                    "f1": 70
+                  },
+                  {
+                    "ch": "在",
+                    "f0": 70,
+                    "f1": 76
+                  },
+                  {
+                    "ch": "用",
+                    "f0": 76,
+                    "f1": 82
+                  },
+                  {
+                    "ch": "它",
+                    "f0": 82,
+                    "f1": 83
+                  }
+                ]
+              },
+              {
+                "sentenceId": "c02",
+                "chars": [
+                  {
+                    "ch": "导",
+                    "f0": 128,
+                    "f1": 132
+                  },
+                  {
+                    "ch": "航",
+                    "f0": 132,
+                    "f1": 138
+                  },
+                  {
+                    "ch": "修",
+                    "f0": 138,
+                    "f1": 144
+                  },
+                  {
+                    "ch": "图",
+                    "f0": 144,
+                    "f1": 151
+                  },
+                  {
+                    "ch": "写",
+                    "f0": 151,
+                    "f1": 157
+                  },
+                  {
+                    "ch": "周",
+                    "f0": 157,
+                    "f1": 162
+                  },
+                  {
+                    "ch": "报",
+                    "f0": 162,
+                    "f1": 176
+                  },
+                  {
+                    "ch": "A",
+                    "f0": 176,
+                    "f1": 181
+                  },
+                  {
+                    "ch": "I",
+                    "f0": 181,
+                    "f1": 189
+                  },
+                  {
+                    "ch": "替",
+                    "f0": 189,
+                    "f1": 190
+                  },
+                  {
+                    "ch": "你",
+                    "f0": 190,
+                    "f1": 196
+                  },
+                  {
+                    "ch": "打",
+                    "f0": 196,
+                    "f1": 202
+                  },
+                  {
+                    "ch": "工",
+                    "f0": 202,
+                    "f1": 204
+                  }
+                ]
+              }
+            ],
+            "fontSize": 80,
+            "w": 1920,
+            "h": 1080
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 960,
+            "y": 540,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": []
+          }
+        },
+        {
+          "id": "audio_a",
+          "type": "audio-mix",
+          "content": {
+            "voice": [
+              {
+                "src": "assets/c01.wav",
+                "from": 12
+              },
+              {
+                "src": "assets/c02.wav",
+                "from": 128
+              }
+            ],
+            "sfx": [
+              {
+                "src": "assets/imp_001.mp3",
+                "frame": 12,
+                "volume": 0.7
+              }
+            ]
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 960,
+            "y": 540,
+            "z": 0,
+            "layer": "bg"
+          },
+          "recipe": {
+            "uses": []
+          }
+        }
+      ],
+      "beats": [],
+      "staging": {
+        "phases": []
+      }
+    },
+    {
+      "id": "sc-02",
+      "durationInFrames": 323,
+      "camera": {
+        "uses": [
+          {
+            "recipeId": "C-DOLLY",
+            "preset": "standard",
+            "params": {
+              "distance": 220
+            },
+            "startAnchor": 0,
+            "durFrames": 300,
+            "reason": "三步逐条落定配缓推，把注意力压进卡面细节"
+          }
+        ],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 0.95,
+            "rot": 0
+          },
+          {
+            "frame": 300,
+            "x": 0,
+            "y": 0,
+            "zoom": 1.03,
+            "rot": 0
+          },
+          {
+            "frame": 322,
+            "x": 0,
+            "y": 0,
+            "zoom": 1.03,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "camera",
+        "params": {},
+        "reason": "片尾"
+      },
+      "materials": {},
+      "elements": [
+        {
+          "id": "el_ai_card",
+          "type": "prompt-card",
+          "content": {
+            "title": "三步上手",
+            "lines": [
+              "① 说需求",
+              "② 给背景",
+              "③ 验收结果"
+            ],
+            "fillStart": 20,
+            "fillDur": 96,
+            "w": 462,
+            "h": 570
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 960,
+            "y": 330,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-SLIDE-IN",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 13,
+                "durFrames": 20,
+                "reason": "三步卡随 c03 起点滑入，与『当新同事』同步在场"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 90,
+                "durFrames": 8,
+                "reason": "c03 说完脉冲收势"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el_bars_b",
+          "type": "step-bars",
+          "content": {
+            "items": [
+              "说需求",
+              "给背景",
+              "验收结果"
+            ],
+            "lightStart": 129,
+            "lightDur": 193,
+            "w": 702,
+            "h": 390
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 960,
+            "y": 810,
+            "z": 0,
+            "layer": "bg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 0,
+                "durFrames": 24,
+                "reason": "横条随镜切入淡入就位"
+              },
+              {
+                "recipeId": "R-BREATHE",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 170,
+                "durFrames": 30,
+                "reason": "c04 间隙横条轻呼吸"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el_stamp",
+          "type": "pass-stamp",
+          "content": {
+            "text": "就用",
+            "landAt": 12,
+            "w": 210,
+            "h": 210
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 1128,
+            "y": 150,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GROW-IN",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 248,
+                "durFrames": 10,
+                "reason": "『今天』重音印章放大盖下"
+              },
+              {
+                "recipeId": "R-WOBBLE",
+                "preset": "standard",
+                "params": {},
+                "startAnchor": 258,
+                "durFrames": 10,
+                "reason": "盖章后纸面晃一下，强化落印手感"
+              }
+            ]
+          }
+        },
+        {
+          "id": "caption_b",
+          "type": "caption-track",
+          "content": {
+            "captions": [
+              {
+                "sentenceId": "c03",
+                "chars": [
+                  {
+                    "ch": "把",
+                    "f0": 13,
+                    "f1": 19
+                  },
+                  {
+                    "ch": "A",
+                    "f0": 19,
+                    "f1": 22
+                  },
+                  {
+                    "ch": "I",
+                    "f0": 22,
+                    "f1": 27
+                  },
+                  {
+                    "ch": "当",
+                    "f0": 27,
+                    "f1": 33
+                  },
+                  {
+                    "ch": "新",
+                    "f0": 33,
+                    "f1": 38
+                  },
+                  {
+                    "ch": "同",
+                    "f0": 38,
+                    "f1": 44
+                  },
+                  {
+                    "ch": "事",
+                    "f0": 44,
+                    "f1": 56
+                  },
+                  {
+                    "ch": "交",
+                    "f0": 56,
+                    "f1": 62
+                  },
+                  {
+                    "ch": "代",
+                    "f0": 62,
+                    "f1": 67
+                  },
+                  {
+                    "ch": "清",
+                    "f0": 67,
+                    "f1": 72
+                  },
+                  {
+                    "ch": "楚",
+                    "f0": 72,
+                    "f1": 80
+                  },
+                  {
+                    "ch": "就",
+                    "f0": 80,
+                    "f1": 84
+                  },
+                  {
+                    "ch": "能",
+                    "f0": 84,
+                    "f1": 88
+                  },
+                  {
+                    "ch": "干",
+                    "f0": 88,
+                    "f1": 90
+                  }
+                ]
+              },
+              {
+                "sentenceId": "c04",
+                "chars": [
+                  {
+                    "ch": "三",
+                    "f0": 129,
+                    "f1": 135
+                  },
+                  {
+                    "ch": "步",
+                    "f0": 135,
+                    "f1": 149
+                  },
+                  {
+                    "ch": "说",
+                    "f0": 149,
+                    "f1": 157
+                  },
+                  {
+                    "ch": "需",
+                    "f0": 157,
+                    "f1": 163
+                  },
+                  {
+                    "ch": "求",
+                    "f0": 163,
+                    "f1": 176
+                  },
+                  {
+                    "ch": "给",
+                    "f0": 176,
+                    "f1": 182
+                  },
+                  {
+                    "ch": "背",
+                    "f0": 182,
+                    "f1": 188
+                  },
+                  {
+                    "ch": "景",
+                    "f0": 188,
+                    "f1": 198
+                  },
+                  {
+                    "ch": "验",
+                    "f0": 198,
+                    "f1": 204
+                  },
+                  {
+                    "ch": "收",
+                    "f0": 204,
+                    "f1": 210
+                  },
+                  {
+                    "ch": "结",
+                    "f0": 210,
+                    "f1": 215
+                  },
+                  {
+                    "ch": "果",
+                    "f0": 215,
+                    "f1": 217
+                  }
+                ]
+              },
+              {
+                "sentenceId": "c05",
+                "chars": [
+                  {
+                    "ch": "今",
+                    "f0": 248,
+                    "f1": 252
+                  },
+                  {
+                    "ch": "天",
+                    "f0": 252,
+                    "f1": 261
+                  },
+                  {
+                    "ch": "就",
+                    "f0": 261,
+                    "f1": 271
+                  },
+                  {
+                    "ch": "挑",
+                    "f0": 271,
+                    "f1": 278
+                  },
+                  {
+                    "ch": "一",
+                    "f0": 278,
+                    "f1": 282
+                  },
+                  {
+                    "ch": "件",
+                    "f0": 282,
+                    "f1": 288
+                  },
+                  {
+                    "ch": "事",
+                    "f0": 288,
+                    "f1": 306
+                  },
+                  {
+                    "ch": "交",
+                    "f0": 306,
+                    "f1": 311
+                  },
+                  {
+                    "ch": "给",
+                    "f0": 311,
+                    "f1": 317
+                  },
+                  {
+                    "ch": "A",
+                    "f0": 317,
+                    "f1": 321
+                  },
+                  {
+                    "ch": "I",
+                    "f0": 321,
+                    "f1": 323
+                  }
+                ]
+              }
+            ],
+            "fontSize": 80,
+            "w": 1920,
+            "h": 1080
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 960,
+            "y": 540,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": []
+          }
+        },
+        {
+          "id": "audio_b",
+          "type": "audio-mix",
+          "content": {
+            "voice": [
+              {
+                "src": "assets/c03.wav",
+                "from": 13
+              },
+              {
+                "src": "assets/c04.wav",
+                "from": 129
+              },
+              {
+                "src": "assets/c05.wav",
+                "from": 248
+              }
+            ],
+            "sfx": [
+              {
+                "src": "assets/imp_002.mp3",
+                "frame": 248,
+                "volume": 0.7
+              }
+            ]
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 960,
+            "y": 540,
+            "z": 0,
+            "layer": "bg"
+          },
+          "recipe": {
+            "uses": []
+          }
+        }
+      ],
+      "beats": [],
+      "staging": {
+        "phases": []
+      }
+    }
+  ],
+  "bakes": {}
+}

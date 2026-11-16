@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-SHRINK-OUT",
+  "name": "收缩离场",
+  "type": "exit",
+  "kind": "motion",
+  "implTier": "patch-spring",
+  "dur": {
+    "min": 8,
+    "max": 30
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "缩至消失",
+  "skeleton": "scale=1-easeInCubic(p); opacity 同步",
+  "impl": "fx-kit/impl/R-SHRINK-OUT",
+  "requiredParams": [],
+  "optionalParams": {},
+  "presets": {
+    "standard": {}
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

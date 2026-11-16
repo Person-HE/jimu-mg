@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-DEBRIS-BURST",
+  "name": "碎屑爆散",
+  "type": "fx",
+  "kind": "physics",
+  "implTier": "sim-rigid-2d",
+  "dur": {
+    "min": 40,
+    "max": 120
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "真刚体碎屑：重力+地面反弹+体间碰撞",
+  "skeleton": "seeded radial v0 → rigid-2d solveFrames → bake shards",
+  "impl": "fx-kit/impl/R-DEBRIS-BURST",
+  "requiredParams": [
+    {
+      "name": "shardCount",
+      "range": {
+        "lo": 8,
+        "hi": 120,
+        "absSign": true
+      },
+      "spec": "碎片数"
+    },
+    {
+      "name": "impactForce",
+      "range": {
+        "lo": 2,
+        "hi": 40,
+        "absSign": true
+      },
+      "spec": "冲击力（初速量级）"
+    },
+    {
+      "name": "spreadDeg",
+      "range": {
+        "lo": 60,
+        "hi": 360,
+        "absSign": true
+      },
+      "spec": "散射角范围"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "shardCount": 16,
+      "impactForce": 8,
+      "spreadDeg": 180
+    },
+    "standard": {
+      "shardCount": 32,
+      "impactForce": 15,
+      "spreadDeg": 360
+    },
+    "heavy": {
+      "shardCount": 72,
+      "impactForce": 26,
+      "spreadDeg": 360
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

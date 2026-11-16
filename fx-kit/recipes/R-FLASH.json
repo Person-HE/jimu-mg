@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-FLASH",
+  "name": "闪帧",
+  "type": "fx",
+  "kind": "appearance",
+  "implTier": "filter-real",
+  "dur": {
+    "min": 4,
+    "max": 16
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "指数衰减亮度尖峰（音画重音）",
+  "skeleton": "b=1+(peak-1)*exp(-6p)",
+  "impl": "fx-kit/impl/R-FLASH",
+  "requiredParams": [
+    {
+      "name": "peak",
+      "range": {
+        "lo": 1.3,
+        "hi": 3.5,
+        "absSign": true
+      },
+      "spec": "亮度尖峰倍率"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "peak": 1.5
+    },
+    "standard": {
+      "peak": 2.2
+    },
+    "heavy": {
+      "peak": 3.2
+    }
+  },
+  "quality": {
+    "antiAlias": "browser-msaa",
+    "motionBlur": "subsampling-8 (export)",
+    "notes": "确定性：seed 由 效果ID+参数+元素ID 派生；禁 Math.random/Date.now"
+  },
+  "mutex": [],
+  "revision": 1
+}

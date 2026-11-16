@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "mg-project/1",
+  "revision": 40,
+  "meta": {
+    "name": "积木MG演示",
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "durationInFrames": 120,
+    "audio": [
+      {
+        "id": "au-bgm",
+        "src": "assets/bgm.wav",
+        "analysis": {
+          "bpm": 120,
+          "beatOffsetFrame": 29,
+          "file": "audio/au-bgm-4112c223f8.json"
+        }
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "as-c01-mwfvz6rb",
+      "type": "audio",
+      "src": "assets/c01.wav"
+    },
+    {
+      "id": "as-c02-mwfvz79g",
+      "type": "audio",
+      "src": "assets/c02.wav"
+    },
+    {
+      "id": "as-c03-mwfvz7s7",
+      "type": "audio",
+      "src": "assets/c03.wav"
+    },
+    {
+      "id": "as-c04-mwfvz8c5",
+      "type": "audio",
+      "src": "assets/c04.wav"
+    },
+    {
+      "id": "as-imp_001-mwfvz8ty",
+      "type": "audio",
+      "src": "assets/imp_001.mp3"
+    },
+    {
+      "id": "as-imp_002-mwfvz9b5",
+      "type": "audio",
+      "src": "assets/imp_002.mp3"
+    },
+    {
+      "id": "as-c01-mwfwfuzd",
+      "type": "audio",
+      "src": "assets/c01.wav"
+    },
+    {
+      "id": "as-c02-mwfwfvf5",
+      "type": "audio",
+      "src": "assets/c02.wav"
+    },
+    {
+      "id": "as-c03-mwfwfvv8",
+      "type": "audio",
+      "src": "assets/c03.wav"
+    },
+    {
+      "id": "as-c04-mwfwfwat",
+      "type": "audio",
+      "src": "assets/c04.wav"
+    },
+    {
+      "id": "as-imp_001-mwfwfwqj",
+      "type": "audio",
+      "src": "assets/imp_001.mp3"
+    },
+    {
+      "id": "as-imp_002-mwfwfx7g",
+      "type": "audio",
+      "src": "assets/imp_002.mp3"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc-01",
+      "durationInFrames": 120,
+      "camera": {
+        "uses": [
+          {
+            "recipeId": "C-DOLLY",
+            "params": {
+              "distance": 220
+            },
+            "startAnchor": 0,
+            "durFrames": 90,
+            "reason": "开场推近主体"
+          }
+        ],
+        "keyframes": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          },
+          {
+            "frame": 90,
+            "x": 0,
+            "y": -20,
+            "zoom": 1.15,
+            "rot": 0
+          }
+        ],
+        "depthLayers": [
+          "bg",
+          "mid",
+          "fg"
+        ]
+      },
+      "bridge": {
+        "mode": "camera",
+        "fromState": "wide",
+        "toState": "close",
+        "params": {},
+        "reason": "开场推近"
+      },
+      "materials": {
+        "mat-title": {
+          "preset": "glass",
+          "params": {
+            "blur": 4,
+            "specular": 1,
+            "ior": 1.45
+          }
+        },
+        "mat-sub": {
+          "preset": "neon",
+          "params": {
+            "color": "#8fa0ff",
+            "intensity": 1.2
+          }
+        }
+      },
+      "elements": [
+        {
+          "id": "el-bg",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#12141c",
+            "w": 2200,
+            "h": 1300
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "bg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-BREATHE",
+                "preset": "subtle",
+                "params": {
+                  "amp": 0.008,
+                  "periodFrames": 120
+                },
+                "startAnchor": 0,
+                "durFrames": 120,
+                "reason": "背景呼吸维持在场感"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el-accent",
+          "type": "shape",
+          "content": {
+            "shape": "circle",
+            "fill": "#2b3bd6",
+            "r": 260
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 430,
+            "y": 60,
+            "z": 0,
+            "layer": "mid"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GROW-IN",
+                "preset": "standard",
+                "params": {
+                  "overshoot": 1.2
+                },
+                "startAnchor": 6,
+                "durFrames": 24,
+                "reason": "强调圆生长入场"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "preset": "standard",
+                "params": {
+                  "amp": 0.08
+                },
+                "startAnchor": 60,
+                "durFrames": 10,
+                "reason": "强调圆节拍脉冲"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el-title",
+          "type": "text",
+          "content": {
+            "text": "积木MG",
+            "fontSize": 180,
+            "color": "#ffffff",
+            "fontWeight": 800
+          },
+          "material": "mat-title",
+          "layout": {
+            "anchorZone": "center",
+            "x": -60,
+            "y": 0,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-GRAVITY-SLAM-IN",
+                "preset": "standard",
+                "params": {
+                  "dropHeightPx": 130,
+                  "gravityScale": 1,
+                  "restitution": 0.3,
+                  "squash": 0.12
+                },
+                "startAnchor": 12,
+                "durFrames": 26,
+                "reason": "标题砸落入场配重物感"
+              },
+              {
+                "recipeId": "R-GLOW-PULSE",
+                "preset": "standard",
+                "params": {
+                  "peak": 1.6
+                },
+                "startAnchor": 48,
+                "durFrames": 12,
+                "reason": "标题辉光重音"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el-sub",
+          "type": "text",
+          "content": {
+            "text": "效果编辑器 P0",
+            "fontSize": 56,
+            "color": "#8fa0ff",
+            "fontWeight": 500
+          },
+          "material": "mat-sub",
+          "layout": {
+            "anchorZone": "center",
+            "x": -60,
+            "y": 170,
+            "z": 0,
+            "layer": "fg"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-FADE-UP-IN",
+                "preset": "standard",
+                "params": {
+                  "distPx": 40
+                },
+                "startAnchor": 30,
+                "durFrames": 24,
+                "reason": "副标题淡入上浮"
+              },
+              {
+                "recipeId": "R-PULSE",
+                "preset": "light",
+                "params": {
+                  "amp": 0.04
+                },
+                "startAnchor": 70,
+                "durFrames": 10,
+                "reason": "副标题节拍呼应"
+              }
+            ]
+          }
+        },
+        {
+          "id": "el-debris",
+          "type": "shape",
+          "content": {
+            "shape": "rect",
+            "fill": "#3d4fd6",
+            "w": 30,
+            "h": 30
+          },
+          "layout": {
+            "anchorZone": "center",
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "layer": "mid"
+          },
+          "recipe": {
+            "uses": [
+              {
+                "recipeId": "R-DEBRIS-BURST",
+                "preset": "standard",
+                "params": {
+                  "shardCount": 32,
+                  "impactForce": 15,
+                  "spreadDeg": 360
+                },
+                "startAnchor": 48,
+                "durFrames": 70,
+                "reason": "标题落定碎屑爆散（真刚体）"
+              },
+              {
+                "recipeId": "R-GROW-IN",
+                "preset": "standard",
+                "params": {
+                  "overshoot": 1.2
+                },
+                "startAnchor": 48,
+                "durFrames": 12,
+                "reason": "碎屑载体入场（fx 为修饰档）"
+              }
+            ]
+          }
+        }
+      ],
+      "beats": [
+        {
+          "at": 30,
+          "effects": [],
+          "rhythm": {
+            "recipeId": "R-BEAT-CUT",
+            "params": {
+              "bpm": 96
+            }
+          }
+        }
+      ],
+      "staging": {
+        "phases": []
+      }
+    }
+  ],
+  "bakes": {
+    "el-debris@sc-01": {
+      "inputHash": "c56935ee02817b6e571e060d5198f6d5117c95d3",
+      "file": "bake/el-debris@sc-01-c56935ee02.json"
+    }
+  }
+}
