@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLI 手册 · 积木MG</title>
 <meta name="description" content="积木MG CLI 全量命令：project / scene / element / fx / template / preview / export / batch，--json 机器协议与四道质量闸。">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=0.5.0">
 </head>
 <body data-page="cli">
 <div id="site-header"></div>
@@ -88,7 +88,7 @@ jimu-mg --version</code></pre></div>
 
 <div id="site-footer"></div>
 <script type="module">
-import { fetchJSON, $, escapeHtml } from "./assets/site.js";
+import { fetchJSON, $, escapeHtml } from "./assets/site.js?v=0.5.0";
 
 try {
   const cli = await fetchJSON("data/cli.json");

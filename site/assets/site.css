@@ -337,6 +337,7 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: i
   .template-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .hero-grid { grid-template-columns: 1fr; gap: 34px; }
   .detail-grid { grid-template-columns: 1fr; }
+  .detail-side { order: -1; }
   .player-shell { position: static; }
   .docs-layout { grid-template-columns: 1fr; }
   .toc { position: static; border-left: 0; border-top: 1px solid var(--line); padding: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }

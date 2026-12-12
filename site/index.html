@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>积木MG · 面向 AI Agent 的动效视频编辑器</title>
 <meta name="description" content="积木MG 是一个面向 AI Agent 的确定性动效视频编辑器：244 套可参数化模板、44 个效果、CLI + GUI 双通道、四道质量闸、可导出 Remotion 组件与独立工程。">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=0.5.0">
 </head>
 <body data-page="home">
 <div id="site-header"></div>
@@ -198,7 +198,7 @@ node --import tsx cli/mg.ts export video \
 
 <div id="site-footer"></div>
 <script type="module">
-import { fetchJSON, fmtNum, templateCard, $ } from "./assets/site.js";
+import { fetchJSON, fmtNum, templateCard, $ } from "./assets/site.js?v=0.5.0";
 
 try {
   const stats = await fetchJSON("data/stats.json");

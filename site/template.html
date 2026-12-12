@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>模板详情 · 积木MG</title>
 <meta name="description" content="查看积木MG 模板的真实预览、全量参数、CLI 用法与结构。">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=0.5.0">
 </head>
 <body data-page="templates">
 <div id="site-header"></div>
@@ -25,30 +25,6 @@
               <span id="player-status">载入播放器…</span>
               <span style="flex:1"></span>
               <a id="fullscreen-link" href="#" target="_blank" rel="noreferrer">独立播放 ↗</a>
-            </div>
-          </div>
-
-          <div class="detail-cols">
-            <div class="card">
-              <h3 style="font-size:15px">这套模板是什么</h3>
-              <p id="description" style="font-size:13px;margin:0">—</p>
-              <div class="meta-list" style="margin-bottom:0">
-                <dt>作者</dt><dd id="author">—</dd>
-                <dt>授权</dt><dd id="license">—</dd>
-                <dt>版本</dt><dd id="version">—</dd>
-                <dt>文件</dt><dd id="filesize">—</dd>
-              </div>
-            </div>
-            <div class="card">
-              <h3 style="font-size:15px">参数覆盖范围</h3>
-              <div class="meta-list" style="margin:0">
-                <dt>参数</dt><dd id="param-count">—</dd>
-                <dt>镜头</dt><dd id="scene-count">—</dd>
-                <dt>元素</dt><dd id="el-count">—</dd>
-                <dt>时长</dt><dd id="duration">—</dd>
-                <dt>画布</dt><dd id="canvas">—</dd>
-                <dt>ID</dt><dd id="tpl-id" class="mono" style="font-size:12px">—</dd>
-              </div>
             </div>
           </div>
         </div>
@@ -76,6 +52,30 @@
             <code>--set "path=value"</code>。值是 JSON 标量：数字、字符串、true/false。
           </div>
         </aside>
+      </div>
+
+      <div class="detail-cols">
+        <div class="card">
+          <h3 style="font-size:15px">这套模板是什么</h3>
+          <p id="description" style="font-size:13px;margin:0">—</p>
+          <div class="meta-list" style="margin-bottom:0">
+            <dt>作者</dt><dd id="author">—</dd>
+            <dt>授权</dt><dd id="license">—</dd>
+            <dt>版本</dt><dd id="version">—</dd>
+            <dt>文件</dt><dd id="filesize">—</dd>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px">参数覆盖范围</h3>
+          <div class="meta-list" style="margin:0">
+            <dt>参数</dt><dd id="param-count">—</dd>
+            <dt>镜头</dt><dd id="scene-count">—</dd>
+            <dt>元素</dt><dd id="el-count">—</dd>
+            <dt>时长</dt><dd id="duration">—</dd>
+            <dt>画布</dt><dd id="canvas">—</dd>
+            <dt>ID</dt><dd id="tpl-id" class="mono" style="font-size:12px">—</dd>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -139,7 +139,7 @@ node --import tsx cli/mg.ts export video --project projects/&lt;你的项目&gt;
 
 <div id="site-footer"></div>
 <script type="module">
-import { fetchJSON, templateCard, $, fmtNum, fmtDur, typeLabel, escapeHtml, copyText, REPO } from "./assets/site.js";
+import { fetchJSON, templateCard, $, fmtNum, fmtDur, typeLabel, escapeHtml, copyText, REPO } from "./assets/site.js?v=0.5.0";
 
 const id = new URLSearchParams(location.search).get("id");
 const count = { shown: 300, filtered: [], all: [] };
