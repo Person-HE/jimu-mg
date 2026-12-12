@@ -42,8 +42,8 @@ site/data/cli.json
 site/data/stats.json
 site/data/build.json
 
-# 内部一次性生成脚本（模板生成器源码不随仓库发布）
-tools/
+# 内部一次性生成脚本（仅忽略仓库根目录的临时工具；源码生成器仍要提交）
+/tools/
 
 # 编辑器
 .idea/
