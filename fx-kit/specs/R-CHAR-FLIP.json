@@ -1,0 +1,83 @@
+{
+  "recipe": "R-CHAR-FLIP",
+  "dur": 40,
+  "params": {
+    "amount": 105,
+    "stagger": 0.5
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    10,
+    24,
+    39
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "flip",
+        "progress": 0,
+        "stagger": 0.5,
+        "amount": 105,
+        "seed": 9
+      }
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "flip",
+        "progress": 0.68359375,
+        "stagger": 0.5,
+        "amount": 105,
+        "seed": 9
+      }
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "flip",
+        "progress": 0.9744,
+        "stagger": 0.5,
+        "amount": 105,
+        "seed": 9
+      }
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "flip",
+        "progress": 0.999999609375,
+        "stagger": 0.5,
+        "amount": 105,
+        "seed": 9
+      }
+    }
+  ]
+}

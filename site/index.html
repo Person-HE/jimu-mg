@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>积木MG · 面向 AI Agent 的动效视频编辑器</title>
+<meta name="description" content="积木MG 是一个面向 AI Agent 的确定性动效视频编辑器：244 套可参数化模板、44 个效果、CLI + GUI 双通道、四道质量闸、可导出 Remotion 组件与独立工程。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Deterministic motion editor · v0.5.0</div>
+        <h1>把一句话变成一条片子，<br><span>把动效变成积木。</span></h1>
+        <p class="hero-sub">
+          CLI 是 AI 的手，GUI 是人的眼。选一套模板，改几个参数，过四道质量闸，出片。
+          每一帧都是 <code>frame</code> 的纯函数，预览、抽帧、成片共用同一棵 Remotion 渲染树。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="templates.html">浏览 244 套模板 →</a>
+          <a class="btn" href="cli.html">看 CLI 手册</a>
+          <a class="btn btn-ghost" href="agent.html">让 AI 来用</a>
+        </div>
+        <div class="hero-note">Node ≥ 20 · MIT · Windows 已验证 · 模板全部真实渲染</div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="terminal-title">jimu-mg — bash</span></div>
+        <pre><span class="p">$</span> <span class="c">mg template list</span>
+<span class="o">tpl-产品发布-33s-zbhi     project   2937 参数   产品发布 33s</span>
+<span class="o">tpl-高冲击片头-e9tf       project    190 参数   高冲击片头</span>
+<span class="o">tpl-a01-冲击大字砸落-5tny project   1242 参数   A01 冲击大字砸落</span>
+
+<span class="p">$</span> <span class="c">mg template apply --id tpl-高冲击片头-e9tf --name 我的片头</span>
+<span class="a">[ok]</span> 项目已从模板生成：projects/我的片头
+
+<span class="p">$</span> <span class="c">mg project check --project projects/我的片头</span>
+<span class="a">[ok]</span> 结构 + 资源 + 引用完整性 PASS
+
+<span class="p">$</span> <span class="c">mg export video --project projects/我的片头</span>
+<span class="a">[ok]</span> 成片已输出：projects/我的片头/out/我的片头.mp4</pre>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b data-stat="templates">244</b><span>Templates</span></div>
+      <div class="stat"><b data-stat="effects">44</b><span>Effects</span></div>
+      <div class="stat"><b data-stat="transitions">27</b><span>Transitions</span></div>
+      <div class="stat"><b data-stat="params">—</b><span>Parameters</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Three ways in</div>
+    <div class="spread" style="margin-bottom:24px">
+      <h2 style="margin:0">同一个真源，三种打开方式</h2>
+      <span class="muted mono" style="font-size:12px">project.json = single source of truth</span>
+    </div>
+    <div class="grid g3">
+      <article class="card reveal">
+        <div class="card-icon">AI</div>
+        <h3>给 Agent 的 CLI</h3>
+        <p>所有命令支持 <code>--json</code>，stdout 只有一条 <code>{ok, code, data, errors}</code>。选模板、改参数、过闸、出片，全程可脚本化。</p>
+        <p class="mono" style="font-size:12px;color:var(--accent)">mg template apply → project check → export video</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">GUI</div>
+        <h3>给人的 Electron 工作台</h3>
+        <p>三栏效果工作台 + 时间轴 + <code>@remotion/player</code> 实时预览。拖元素、调参数、拖效果块，写入仍走同一套事务与质量闸。</p>
+        <p class="mono" style="font-size:12px;color:var(--accent)">npm run gui</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">TPL</div>
+        <h3>给所有人的模板</h3>
+        <p>244 套模板就是 244 个 <code>template.json</code>。参数全量展开，文案、颜色、尺寸、时序都能覆盖；导出模板包即可跨机器复用。</p>
+        <p class="mono" style="font-size:12px;color:var(--accent)">mg template export / import</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="spread" style="margin-bottom:20px">
+      <div>
+        <div class="eyebrow">Selected templates</div>
+        <h2 style="margin:0">先看几条真的能出片的</h2>
+      </div>
+      <a class="btn btn-sm" href="templates.html">全部 244 套 →</a>
+    </div>
+    <div class="template-grid" id="featured"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:center;gap:48px">
+      <div>
+        <div class="eyebrow">Agent loop</div>
+        <h2>AI 不需要看画面，<br>也能把片子做对</h2>
+        <p class="lead">因为它有一组确定性的反馈信号：结构闸、覆盖率闸、效果契约闸、快照回归闸。每一步都有结构化错误，失败就修，修完重跑。</p>
+        <div class="flow" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+          <div class="flow-node"><b>读模板</b><span>template get</span></div>
+          <div class="flow-node"><b>改参数</b><span>template apply</span></div>
+          <div class="flow-node"><b>过四闸</b><span>check / coverage</span></div>
+          <div class="flow-node"><b>抽帧自检</b><span>preview strip</span></div>
+        </div>
+        <div class="row" style="margin-top:20px">
+          <a class="btn btn-primary" href="agent.html">看接入方式 →</a>
+          <a class="btn" href="cli.html">CLI 全命令</a>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="terminal-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="terminal-title">agent transcript</span></div>
+        <pre style="border:0;border-radius:0;background:#070b12;font-size:12.5px"><span class="o">用户：</span>把这套产品模板改成 30 秒新品发布，
+标题换成 NEW PRODUCT，价格改成 299。
+
+<span class="o">Agent：</span>先读参数清单…
+<span class="p">→</span> template get --id tpl-产品发布-33s-zbhi --json
+<span class="p">←</span> ok=true · params=2937
+
+<span class="p">→</span> template apply --id tpl-产品发布-33s-zbhi \
+    --name 新品发布 --set "scenes.2.elements.0.content.text=NEW PRODUCT" \
+    --set "scenes.7.elements.1.content.text=¥299"
+<span class="p">←</span> ok=true · dir=projects/新品发布
+
+<span class="p">→</span> project check && project coverage
+<span class="p">←</span> ok=true · 0 error · coverage PASS
+
+<span class="p">→</span> preview strip --frames 0,60,120,180
+<span class="p">←</span> 4 帧已出图 · sheet.png
+
+<span class="o">Agent：</span>标题在第 60 帧完整可见，价格卡没有出画；
+四闸全 PASS，出片。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="grid g2">
+      <div>
+        <div class="eyebrow">Two minutes</div>
+        <h2>本地跑起来</h2>
+        <p>只需要 Node 20+。渲染会优先用本机 Edge/Chrome，没有时 Remotion 自动下载 headless shell。</p>
+        <div class="code-wrap">
+          <button class="copy-btn">复制</button>
+          <pre><code>git clone https://github.com/Person-HE/jimu-mg.git
+cd jimu-mg
+npm ci
+npm run build
+
+node --import tsx cli/mg.ts template list
+node --import tsx cli/mg.ts template apply \
+  --id tpl-高冲击片头-e9tf --name 我的片头
+node --import tsx cli/mg.ts project check \
+  --project projects/我的片头
+node --import tsx cli/mg.ts export video \
+  --project projects/我的片头</code></pre>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">What you can build</div>
+        <h2>模板覆盖的场景</h2>
+        <div class="grid g2" style="gap:10px">
+          <div class="card" style="padding:16px"><h3 style="font-size:15px">完整成片 16</h3><p style="font-size:13px;margin:0">品牌、产品、数据年报、新闻、访谈、课程、电商、MV、预告…</p></div>
+          <div class="card" style="padding:16px"><h3 style="font-size:15px">完整模板 8</h3><p style="font-size:13px;margin:0">片头、片尾、章节、数据卡、人物、产品、复古 MV、对比。</p></div>
+          <div class="card" style="padding:16px"><h3 style="font-size:15px">片段预设 216</h3><p style="font-size:13px;margin:0">A–O 十五组：文字、Logo、图像、视频、人物、产品、数据、UI、3D、地图、时间、音频、纹理、氛围、社交。</p></div>
+          <div class="card" style="padding:16px"><h3 style="font-size:15px">元素 / 动效 3</h3><p style="font-size:13px;margin:0">可注入现有项目的元素积木，以及可挂到任意元素的效果组合。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="card card-accent" style="padding:34px;display:flex;gap:26px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div style="max-width:720px">
+        <div class="eyebrow" style="margin-bottom:8px">Open source</div>
+        <h2 style="margin-bottom:8px">你也可以上传一套模板</h2>
+        <p style="margin:0">模板是数据，不是截图。按规范放一个 <code>template.json</code>、一张真实 <code>preview.jpg</code>，跑两条校验命令，就能开 PR。CI 会检查参数路径、素材、schema 和索引。</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-primary" href="contribute.html">贡献指南 →</a>
+        <a class="btn" href="https://github.com/Person-HE/jimu-mg/blob/main/docs/TEMPLATE-SPEC.md" target="_blank" rel="noreferrer">模板规范</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script type="module">
+import { fetchJSON, fmtNum, templateCard, $ } from "./assets/site.js";
+
+try {
+  const stats = await fetchJSON("data/stats.json");
+  $('[data-stat="templates"]').textContent = fmtNum(stats.templates);
+  $('[data-stat="effects"]').textContent = fmtNum(stats.effects);
+  $('[data-stat="transitions"]').textContent = fmtNum(stats.transitions);
+  $('[data-stat="params"]').textContent = fmtNum(stats.params);
+} catch { /* 离线打开时保留静态值 */ }
+
+try {
+  const data = await fetchJSON("data/templates.json");
+  const list = data.templates ?? data;
+  const preferred = list.filter((t) => t.category === "完整成片" || t.category === "完整模板");
+  const picks = (preferred.length ? preferred : list)
+    .sort((a, b) => (b.duration || 0) - (a.duration || 0))
+    .slice(0, 8);
+  $("#featured").innerHTML = picks.map(templateCard).join("");
+} catch (e) {
+  $("#featured").innerHTML = `<div class="empty">模板数据未生成。先运行 <code>npm run site:build</code>。</div>`;
+}
+</script>
+</body>
+</html>

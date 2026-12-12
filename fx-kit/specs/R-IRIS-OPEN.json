@@ -1,0 +1,63 @@
+{
+  "recipe": "R-IRIS-OPEN",
+  "dur": 36,
+  "params": {
+    "maxPct": 75,
+    "zoom": 1.15
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    9,
+    21,
+    35
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.25,
+      "scaleY": 1.25,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "clip": "circle(0.00% at 50% 50%)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.1737304687499999,
+      "scaleY": 1.1737304687499999,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "clip": "circle(57.20% at 50% 50%)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.1512558674125513,
+      "scaleY": 1.1512558674125513,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "clip": "circle(74.06% at 50% 50%)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.150000001653817,
+      "scaleY": 1.150000001653817,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "clip": "circle(75.00% at 50% 50%)",
+      "origin": "50% 50%"
+    }
+  ]
+}

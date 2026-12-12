@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模板播放器 · 积木MG</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  html, body { height: 100%; background: #05080d; }
+  body { margin: 0; overflow: hidden; }
+  .play-top {
+    position: fixed; inset: 0 0 auto 0; z-index: 10; height: 48px;
+    display: flex; align-items: center; gap: 12px; padding: 0 14px;
+    background: linear-gradient(to bottom, rgba(5,8,13,.92), rgba(5,8,13,0));
+    font-size: 13px; color: var(--muted);
+  }
+  .play-top a { color: var(--accent); }
+  .play-top .id { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-left: auto; }
+  #root { position: fixed; inset: 0; }
+  .err { padding: 80px 24px; color: var(--muted); font-family: var(--sans); }
+</style>
+</head>
+<body>
+<div class="play-top">
+  <a href="javascript:history.back()">← 返回</a>
+  <span id="title">模板播放器</span>
+  <span class="id" id="id"></span>
+</div>
+<div id="root"></div>
+<script>
+  const p = new URLSearchParams(location.search);
+  if (p.get("id")) {
+    document.getElementById("id").textContent = p.get("id");
+    if (!p.get("embed")) document.getElementById("title").textContent = "积木MG · 真实 Remotion 播放器";
+  }
+  // 播放器 bundle 每次构建可能变化：带时间戳，避免静态托管强缓存旧包。
+  const s = document.createElement("script");
+  s.type = "module";
+  s.src = "assets/player.js?v=" + Date.now();
+  document.body.appendChild(s);
+</script>
+</body>
+</html>

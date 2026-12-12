@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-CHAR-RISE",
+  "name": "逐字上浮",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 12,
+    "max": 36
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "逐字自下错峰上浮落位，干净利落",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-CHAR-RISE",
+  "requiredParams": [
+    {
+      "name": "amount",
+      "range": {
+        "lo": 10,
+        "hi": 120
+      },
+      "spec": "amount（10~120）"
+    },
+    {
+      "name": "stagger",
+      "range": {
+        "lo": 0.1,
+        "hi": 0.8
+      },
+      "spec": "stagger（0.1~0.8）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "amount": 10,
+      "stagger": 0.1
+    },
+    "standard": {
+      "amount": 65,
+      "stagger": 0.45000000000000007
+    },
+    "heavy": {
+      "amount": 120,
+      "stagger": 0.8
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

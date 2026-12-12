@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-WIPE",
+  "meaning": "擦除入场：整镜包裹层 clipPath inset(0 100% 0 0)→inset(0 0 0 0)（easeOutCubic）",
+  "durFrames": 24
+}

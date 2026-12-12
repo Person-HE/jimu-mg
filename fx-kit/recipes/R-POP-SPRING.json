@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-POP-SPRING",
+  "name": "弹簧弹出",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 12,
+    "max": 34
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "过冲弹簧弹出并回弹压扁，图标/按钮/卡片通用",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-POP-SPRING",
+  "requiredParams": [
+    {
+      "name": "from",
+      "range": {
+        "lo": 0.1,
+        "hi": 0.6
+      },
+      "spec": "from（0.1~0.6）"
+    },
+    {
+      "name": "overshoot",
+      "range": {
+        "lo": 0.2,
+        "hi": 2
+      },
+      "spec": "overshoot（0.2~2）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "from": 0.1,
+      "overshoot": 0.2
+    },
+    "standard": {
+      "from": 0.35,
+      "overshoot": 1.1
+    },
+    "heavy": {
+      "from": 0.6,
+      "overshoot": 2
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

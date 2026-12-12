@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-PULSE-DOUBLE",
+  "name": "心跳双脉冲",
+  "type": "em",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 14,
+    "max": 34
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "心跳式双脉冲缩放，适合按钮/图标/数字",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-PULSE-DOUBLE",
+  "requiredParams": [
+    {
+      "name": "amp",
+      "range": {
+        "lo": 0.05,
+        "hi": 0.3
+      },
+      "spec": "amp（0.05~0.3）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "amp": 0.05
+    },
+    "standard": {
+      "amp": 0.175
+    },
+    "heavy": {
+      "amp": 0.3
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

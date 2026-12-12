@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-AI-SMOKE",
+  "name": "AI冒烟滑入",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 10,
+    "max": 44
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "from-code 冒烟：easeOutCubic 位移+透明度入场",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-AI-SMOKE",
+  "requiredParams": [
+    {
+      "name": "distPx",
+      "range": {
+        "lo": 60,
+        "hi": 600
+      },
+      "spec": "distPx（60~600）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "distPx": 80
+    },
+    "standard": {
+      "distPx": 330
+    },
+    "heavy": {
+      "distPx": 600
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

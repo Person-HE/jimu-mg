@@ -1,0 +1,59 @@
+{
+  "recipe": "R-IMPLODE-IN",
+  "dur": 30,
+  "params": {
+    "toScale": 0.155,
+    "rotDeg": 30
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    7,
+    18,
+    29
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "blur(0.00px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.9974952530864197,
+      "scaleY": 0.9974952530864197,
+      "rot": -0.08892592592592594,
+      "opacity": 0.8696330517098455,
+      "filter": "blur(0.03px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.8904880000000001,
+      "scaleY": 0.8904880000000001,
+      "rot": -3.888,
+      "opacity": 0.5108841342364463,
+      "filter": "blur(1.30px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.262157475308642,
+      "scaleY": 0.262157475308642,
+      "rot": -26.195592592592593,
+      "opacity": 0.0463534533380171,
+      "filter": "blur(8.73px)",
+      "origin": "50% 50%"
+    }
+  ]
+}

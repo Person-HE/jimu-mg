@@ -1,6 +1,6 @@
 {
   "schemaVersion": "mg-project/1",
-  "revision": 40,
+  "revision": 41,
   "meta": {
     "name": "积木MG演示",
     "width": 1920,
@@ -11,6 +11,10 @@
       {
         "id": "au-bgm",
         "src": "assets/bgm.wav",
+        "role": "bgm",
+        "volume": 1,
+        "startFrame": 0,
+        "loop": false,
         "analysis": {
           "bpm": 120,
           "beatOffsetFrame": 29,
@@ -121,11 +125,13 @@
       },
       "bridge": {
         "mode": "camera",
+        "transitionDurFrames": 24,
         "fromState": "wide",
         "toState": "close",
         "params": {},
         "reason": "开场推近"
       },
+      "captions": [],
       "materials": {
         "mat-title": {
           "preset": "glass",
@@ -158,8 +164,12 @@
             "x": 0,
             "y": 0,
             "z": 0,
+            "rotation": 0,
+            "scale": 1,
+            "opacity": 1,
             "layer": "bg"
           },
+          "tracks": {},
           "recipe": {
             "uses": [
               {
@@ -189,8 +199,12 @@
             "x": 430,
             "y": 60,
             "z": 0,
+            "rotation": 0,
+            "scale": 1,
+            "opacity": 1,
             "layer": "mid"
           },
+          "tracks": {},
           "recipe": {
             "uses": [
               {
@@ -231,8 +245,12 @@
             "x": -60,
             "y": 0,
             "z": 0,
+            "rotation": 0,
+            "scale": 1,
+            "opacity": 1,
             "layer": "fg"
           },
+          "tracks": {},
           "recipe": {
             "uses": [
               {
@@ -276,8 +294,12 @@
             "x": -60,
             "y": 170,
             "z": 0,
+            "rotation": 0,
+            "scale": 1,
+            "opacity": 1,
             "layer": "fg"
           },
+          "tracks": {},
           "recipe": {
             "uses": [
               {
@@ -317,8 +339,12 @@
             "x": 0,
             "y": 0,
             "z": 0,
+            "rotation": 0,
+            "scale": 1,
+            "opacity": 1,
             "layer": "mid"
           },
+          "tracks": {},
           "recipe": {
             "uses": [
               {
@@ -366,8 +392,8 @@
   ],
   "bakes": {
     "el-debris@sc-01": {
-      "inputHash": "c56935ee02817b6e571e060d5198f6d5117c95d3",
-      "file": "bake/el-debris@sc-01-c56935ee02.json"
+      "inputHash": "57ce035301c0540da98695da2e035899444288e5",
+      "file": "bake/el-debris@sc-01-57ce035301.json"
     }
   }
 }

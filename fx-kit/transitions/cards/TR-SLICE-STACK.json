@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-SLICE-STACK",
+  "meaning": "切片堆叠：12 横切片左右交错滑入",
+  "durFrames": 22
+}

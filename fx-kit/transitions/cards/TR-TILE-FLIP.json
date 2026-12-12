@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-TILE-FLIP",
+  "meaning": "网格翻牌：4×3 块 rotateX 90→0，斜向顺序",
+  "durFrames": 26
+}

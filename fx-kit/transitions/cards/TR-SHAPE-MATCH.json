@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-SHAPE-MATCH",
+  "meaning": "形状匹配：圆形遮罩+描边环扩张",
+  "durFrames": 20
+}

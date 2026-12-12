@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-SHOCK-RING",
+  "name": "冲击波环",
+  "type": "em",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 14,
+    "max": 40
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "冲击波环：从中心快速扩张至全屏，伴随透明度衰减与模糊增强，用于砸落/爆炸瞬间的环状冲击",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-SHOCK-RING",
+  "requiredParams": [
+    {
+      "name": "fromScale",
+      "range": {
+        "lo": 0.2,
+        "hi": 0.6
+      },
+      "spec": "fromScale（0.2~0.6）"
+    },
+    {
+      "name": "toScale",
+      "range": {
+        "lo": 2,
+        "hi": 6
+      },
+      "spec": "toScale（2~6）"
+    },
+    {
+      "name": "toBlur",
+      "range": {
+        "lo": 0,
+        "hi": 40
+      },
+      "spec": "toBlur（0~40）"
+    },
+    {
+      "name": "hold",
+      "range": {
+        "lo": 0,
+        "hi": 1
+      },
+      "spec": "hold（0~1）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "fromScale": 0.2,
+      "toScale": 2,
+      "toBlur": 0,
+      "hold": 0
+    },
+    "standard": {
+      "fromScale": 0.4,
+      "toScale": 4,
+      "toBlur": 20,
+      "hold": 0.5
+    },
+    "heavy": {
+      "fromScale": 0.6,
+      "toScale": 6,
+      "toBlur": 40,
+      "hold": 1
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-THREE-D-FLIP",
+  "meaning": "整体 3D 翻转：perspective rotateY 96→0+亮度",
+  "durFrames": 24
+}

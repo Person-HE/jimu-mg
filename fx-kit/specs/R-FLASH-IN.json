@@ -1,0 +1,59 @@
+{
+  "recipe": "R-FLASH-IN",
+  "dur": 20,
+  "params": {
+    "flash": 3.5,
+    "fromScale": 0.9
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    5,
+    12,
+    19
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.9,
+      "scaleY": 0.9,
+      "rot": 0,
+      "opacity": 0,
+      "filter": "brightness(4.500)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.97626953125,
+      "scaleY": 0.97626953125,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.197)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.998976,
+      "scaleY": 0.998976,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.000)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.99999996875,
+      "scaleY": 0.99999996875,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.000)",
+      "origin": "50% 50%"
+    }
+  ]
+}

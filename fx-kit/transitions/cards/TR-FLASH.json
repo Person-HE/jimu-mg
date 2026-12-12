@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-FLASH",
+  "meaning": "白闪入场：白幕 overlay opacity 尖峰快衰 pow(1-p,3)",
+  "durFrames": 24
+}

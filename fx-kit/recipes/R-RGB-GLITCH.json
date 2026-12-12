@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-RGB-GLITCH",
+  "name": "RGB故障强调",
+  "type": "em",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 10,
+    "max": 26
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "RGB分离+故障切片强调，赛博/故障风",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-RGB-GLITCH",
+  "requiredParams": [
+    {
+      "name": "amount",
+      "range": {
+        "lo": 4,
+        "hi": 30
+      },
+      "spec": "amount（4~30）"
+    },
+    {
+      "name": "intensity",
+      "range": {
+        "lo": 0.2,
+        "hi": 1
+      },
+      "spec": "intensity（0.2~1）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "amount": 4,
+      "intensity": 0.2
+    },
+    "standard": {
+      "amount": 17,
+      "intensity": 0.6000000000000001
+    },
+    "heavy": {
+      "amount": 30,
+      "intensity": 1
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

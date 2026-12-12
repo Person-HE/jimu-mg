@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-BLUR-FOCUS-IN",
+  "name": "模糊聚焦",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 14,
+    "max": 38
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "强模糊+轻推近→清晰落位，适合照片/大标题的呼吸感入场",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-BLUR-FOCUS-IN",
+  "requiredParams": [
+    {
+      "name": "blurPx",
+      "range": {
+        "lo": 6,
+        "hi": 40
+      },
+      "spec": "blurPx（6~40）"
+    },
+    {
+      "name": "zoom",
+      "range": {
+        "lo": 1,
+        "hi": 1.4
+      },
+      "spec": "zoom（1~1.4）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "blurPx": 6,
+      "zoom": 1
+    },
+    "standard": {
+      "blurPx": 23,
+      "zoom": 1.2
+    },
+    "heavy": {
+      "blurPx": 40,
+      "zoom": 1.4
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

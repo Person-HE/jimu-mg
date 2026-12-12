@@ -27,7 +27,7 @@ const VALID_KINDS = new Set(["motion", "morph", "appearance", "physics", "typogr
 /** 顶格制矩阵（§9）：kind → 允许的 implTier 集合。低于顶格 = 拒绝。 */
 const TOP_TIER: Record<string, Set<string>> = {
   motion: new Set(["patch-spring", "patch-pure"]),
-  physics: new Set(["sim-rigid-2d", "sim-rope", "sim-cloth", "sim-fluid", "patch-spring"]),
+  physics: new Set(["sim-rigid-2d", "sim-rope", "sim-cloth", "sim-fluid", "sim-baked", "patch-spring"]),
   appearance: new Set(["filter-real", "shader-2d", "three-pbr"]),
   typography: new Set(["char-level", "sdf-render"]),
   morph: new Set(["shader-2d", "svg-path"]),
@@ -76,6 +76,15 @@ function checkCard(card: RecipeCard, lines: CheckLine[]): boolean {
   }
   // 注册表同步 + spec 存在
   if (!MOTION_KIT[card.id]) fail("impl 未在 MOTION_KIT 注册");
+  const impl = MOTION_KIT[card.id];
+  // kind 与实现形态一致性：physics 必须走 bake；其余 kind 不得偷偷 sim（否则渲染期被 continue 跳过）
+  if (card.kind === "physics" && card.implTier.startsWith("sim-") && impl && !impl.sim) {
+    fail("sim-* 档 physics 卡但 impl 未标记 sim（渲染期不会被 bake 调度）");
+  }
+  if (card.kind !== "physics" && impl?.sim) fail(`${card.kind} 卡不应标 sim（Sim 只服务 physics）`);
+  if (card.implTier === "sim-baked" && card.kind === "physics" && impl && impl.bakeKind !== "patch") {
+    fail(`sim-baked 需 bakeKind=patch（当前 ${String(impl.bakeKind)}）`);
+  }
   if (!card.silenceAllowed === false && card.id === "R-TYPE-IN") fail("R-TYPE-IN 必须禁 silence");
   return ok;
 }

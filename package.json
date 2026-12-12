@@ -1,27 +1,86 @@
 {
   "name": "jimu-mg",
-  "version": "0.3.0",
-  "private": true,
+  "version": "0.5.0",
+  "private": false,
   "type": "module",
-  "description": "积木MG — 效果编辑器（AI CLI + GUI 双通道，Remotion 渲染）",
+  "description": "积木MG — 面向 AI Agent 的确定性动效视频编辑器（CLI + GUI + 可复用模板/效果，Remotion 渲染）",
+  "license": "MIT",
+  "author": "JiMuMG contributors",
+  "homepage": "https://person-he.github.io/jimu-mg/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Person-HE/jimu-mg.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Person-HE/jimu-mg/issues"
+  },
+  "keywords": [
+    "video",
+    "remotion",
+    "motion-graphics",
+    "ai-agent",
+    "cli",
+    "template",
+    "mcp",
+    "deterministic"
+  ],
   "engines": {
     "node": ">=20"
   },
   "main": "dist-server/gui/main/main.js",
+  "bin": {
+    "jimu-mg": "dist-server/cli/mg.js"
+  },
   "scripts": {
-    "build": "npm run gen:elements && npm run build:player && tsc -p tsconfig.build.json",
+    "build": "npm run gen:registry && npm run gen:elements && npm run build:player && tsc -p tsconfig.build.json",
+    "build:cli": "npm run gen:registry && npm run gen:elements && tsc -p tsconfig.build.json",
+    "prepack": "npm run build:cli",
+    "gen:registry": "node fx-kit/tools/gen-registry.mjs",
     "gen:elements": "node --import tsx render-engine/tools/gen-element-manifest.ts",
     "build:player": "node gui/tools/build-player.mjs",
     "mg": "node --import tsx cli/mg.ts",
     "server": "node --import tsx server/src/main.ts",
     "gui": "npm run build && electron .",
-    "dist": "npm run build && electron-builder --win"
+    "dist": "npm run build && electron-builder --win",
+    "fx:check": "node --import tsx cli/mg.ts fx check",
+    "fx:verify": "node --import tsx cli/mg.ts fx verify",
+    "demo:check": "node --import tsx cli/mg.ts project check --project projects/demo",
+    "template:check": "node --import tsx scripts/template-check.ts",
+    "template:index": "node --import tsx scripts/template-index.ts",
+    "site:build": "npm run template:index && node scripts/build-site.mjs",
+    "site:dev": "npm run site:build && node scripts/serve-site.mjs",
+    "site:thumbs": "node scripts/render-thumbnails.mjs",
+    "mcp": "node mcp/server.mjs"
   },
+  "files": [
+    "dist-server/**/*",
+    "render-engine/**/*",
+    "fx-kit/**/*",
+    "schema/**/*",
+    "physics-core/**/*",
+    "audio-pipeline/**/*",
+    "qc/**/*",
+    "exporter/**/*",
+    "templates/**/*",
+    "projects/demo/**/*",
+    "projects/README.md",
+    "cli/**/*",
+    "mcp/**/*",
+    "scripts/**/*",
+    "agent/**/*",
+    "AI-USAGE.md",
+    "DESIGN.md",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "docs/**/*",
+    "!**/*.map"
+  ],
   "build": {
     "appId": "com.avaxy.jimu-mg",
     "productName": "JiMuMG-Studio",
     "directories": {
-      "output": "D:/temp/jimu-release"
+      "output": "release"
     },
     "asar": false,
     "electronDist": "node_modules/electron/dist",
@@ -36,6 +95,11 @@
       "projects/demo/assets/**/*",
       "projects/demo/audio/**/*",
       "projects/demo/bake/**/*",
+      "projects/fx-presets/**/*",
+      "projects/fx-frags/**/*",
+      "projects/fx-films/**/*",
+      "projects/fx-templates/**/*",
+      "templates/**/*",
       "package.json",
       "!**/*.map"
     ],
@@ -44,6 +108,20 @@
         "nsis",
         "dir"
       ],
+      "artifactName": "JiMuMG-Studio-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.video",
+      "artifactName": "JiMuMG-Studio-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "AudioVideo",
       "artifactName": "JiMuMG-Studio-${version}.${ext}"
     },
     "nsis": {

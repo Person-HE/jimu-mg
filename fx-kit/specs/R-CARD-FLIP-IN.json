@@ -1,0 +1,59 @@
+{
+  "recipe": "R-CARD-FLIP-IN",
+  "dur": 32,
+  "params": {
+    "fromScale": 0.155,
+    "lift": 40
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    8,
+    19,
+    31
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 40,
+      "scaleX": 0.155,
+      "scaleY": 0.92,
+      "rot": 0,
+      "opacity": 0,
+      "filter": "brightness(0.550) blur(6.00px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 16.875,
+      "scaleX": 0.2078125,
+      "scaleY": 0.925,
+      "rot": 0,
+      "opacity": 0.75,
+      "filter": "brightness(0.578) blur(5.63px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 2.681884765625,
+      "scaleX": 0.7733807373046875,
+      "scaleY": 0.9785449218750001,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(0.879) blur(1.61px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0.001220703125,
+      "scaleX": 0.9998968505859375,
+      "scaleY": 0.999990234375,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.000) blur(0.00px)",
+      "origin": "50% 50%"
+    }
+  ]
+}

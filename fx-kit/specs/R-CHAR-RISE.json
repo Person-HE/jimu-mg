@@ -1,0 +1,83 @@
+{
+  "recipe": "R-CHAR-RISE",
+  "dur": 36,
+  "params": {
+    "amount": 65,
+    "stagger": 0.45000000000000007
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    9,
+    21,
+    35
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "rise",
+        "progress": 0,
+        "stagger": 0.45000000000000007,
+        "amount": 65,
+        "seed": 5
+      }
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "rise",
+        "progress": 0.578125,
+        "stagger": 0.45000000000000007,
+        "amount": 65,
+        "seed": 5
+      }
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "rise",
+        "progress": 0.9276620370370371,
+        "stagger": 0.45000000000000007,
+        "amount": 65,
+        "seed": 5
+      }
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "rise",
+        "progress": 0.9999785665294925,
+        "stagger": 0.45000000000000007,
+        "amount": 65,
+        "seed": 5
+      }
+    }
+  ]
+}

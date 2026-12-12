@@ -10,6 +10,8 @@ import { resolveMaterial } from "../../fx-kit/impl/materials";
 import type { BakeData, EffectCtx } from "../../fx-kit/impl/index";
 import { ELEMENT_REGISTRY } from "../elements/registry";
 import { PatchContext } from "../elements/types";
+import { evalElementTracks } from "./track-eval";
+import { ElementFx } from "./ElementFx";
 
 export const ElementRenderer: React.FC<{
   element: MgElement;
@@ -17,7 +19,14 @@ export const ElementRenderer: React.FC<{
   frame: number;
   project: MgProject;
   bakes?: Record<string, BakeData>;
-}> = ({ element: el, scene, frame, project, bakes = {} }) => {
+}> = ({ element: el0, scene, frame, project, bakes = {} }) => {
+  // ---- 属性关键帧轨道：按当前帧插值出有效 layout/content（再进效果管线）----
+  const trackEval = evalElementTracks(el0.tracks ?? {}, frame);
+  const el: MgElement = {
+    ...el0,
+    layout: { ...el0.layout, ...trackEval.layout },
+    content: Object.keys(trackEval.content).length ? { ...el0.content, ...trackEval.content } : el0.content,
+  };
   const patches: Patch[] = [];
   let simBake: BakeData | null = null;
   let simStart = 0;
@@ -45,6 +54,13 @@ export const ElementRenderer: React.FC<{
     }
   }
   const patch = composePatches(patches);
+  // sim-baked（AI physics）：bake 产出逐帧 Patch，按镜内帧查表后与普通效果合成。
+  let finalPatch: Patch = patch;
+  if (simBake?.kind === "patch") {
+    const idx = Math.max(0, Math.min(simBake.frames.length - 1, frame - simStart));
+    const bp = (simBake.frames as Patch[])[idx];
+    if (bp) finalPatch = composePatches([patch, bp]);
+  }
 
   // ---- 材质层（SVG filter 真光照）----
   let materialFilterUrl: string | null = null;
@@ -135,14 +151,15 @@ export const ElementRenderer: React.FC<{
   const hasContent = def !== undefined || !simVisual;
   if (!hasContent) return null;
 
-  const baseTransform = `${patchToTransform(patch)} translate(${el.layout.x}px, ${el.layout.y}px)`;
-  const filterChain = [patch.filter, materialFilterUrl ?? ""].filter(Boolean).join(" ");
+  const baseTransform = `${patchToTransform(finalPatch)} translate(${el.layout.x}px, ${el.layout.y}px) translateZ(${el.layout.z ?? 0}px) rotate(${el.layout.rotation}deg) scale(${el.layout.scale})`;
+  const filterChain = [finalPatch.filter, materialFilterUrl ?? ""].filter(Boolean).join(" ");
+  const effOpacity = Math.max(0, Math.min(1, finalPatch.opacity * el.layout.opacity));
   return (
     <AbsoluteFill
       style={{
         justifyContent: "center",
         alignItems: "center",
-        opacity: patch.opacity >= 0.999 ? undefined : patch.opacity,
+        opacity: effOpacity >= 0.999 ? undefined : effOpacity,
         filter: filterChain || undefined,
         pointerEvents: "none",
       }}
@@ -158,10 +175,19 @@ export const ElementRenderer: React.FC<{
         style={{
           position: "absolute",
           transform: baseTransform,
-          transformOrigin: patch.origin ?? "50% 50%",
+          transformOrigin: finalPatch.origin ?? "50% 50%",
+          clipPath: finalPatch.clip ?? undefined,
         }}
       >
         {inner}
+        {finalPatch.overlay ? (
+          <ElementFx
+            mode={finalPatch.overlay}
+            amount={finalPatch.overlayAmount}
+            frame={frame}
+            color={(el.content as { color?: string })?.color ?? "#ffffff"}
+          />
+        ) : null}
       </div>
       {simVisual ? (
         <div data-el-sim={el.id} style={{ position: "absolute", transform: baseTransform, transformOrigin: "50% 50%" }}>

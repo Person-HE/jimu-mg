@@ -2,7 +2,7 @@
 // ★ 元素 = 标准 Remotion 组件，不是本项目私有实现：
 //   - 组件渲染在 Remotion <Composition> 树内，可自由使用 useCurrentFrame / spring /
 //     interpolate / Sequence / AbsoluteFill / Img / Video / Audio / offthreadVideo 等全部
-//     Remotion API（remotion@4.0.541，与 D:\projects\remotion 源码仓库同版本）。
+//     Remotion API（remotion@4.0.541）。
 //   - props 只传业务数据（content + 元数据），组件本身不感知效果管线。
 //   - 效果（recipe.uses）由 ElementRenderer 统一求值 → transform/opacity/filter 包裹施加，
 //     对所有元素组件通用、零侵入。

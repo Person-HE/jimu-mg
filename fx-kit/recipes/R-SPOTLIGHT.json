@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-SPOTLIGHT",
+  "name": "聚光灯",
+  "type": "em",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 16,
+    "max": 40
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "圆形聚光窗扩张游走+提亮，强调主体",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-SPOTLIGHT",
+  "requiredParams": [
+    {
+      "name": "radiusPct",
+      "range": {
+        "lo": 20,
+        "hi": 70
+      },
+      "spec": "radiusPct（20~70）"
+    },
+    {
+      "name": "sweep",
+      "enum": [
+        "none",
+        "left"
+      ],
+      "spec": "枚举 sweep"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "radiusPct": 20,
+      "sweep": "left"
+    },
+    "standard": {
+      "radiusPct": 45,
+      "sweep": "left"
+    },
+    "heavy": {
+      "radiusPct": 70,
+      "sweep": "left"
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

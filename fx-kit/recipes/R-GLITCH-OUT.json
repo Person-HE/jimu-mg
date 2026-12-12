@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-GLITCH-OUT",
+  "name": "故障断裂",
+  "type": "exit",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 10,
+    "max": 26
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "抖动+切片+闪断淡出，故障风出场",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-GLITCH-OUT",
+  "requiredParams": [
+    {
+      "name": "amount",
+      "range": {
+        "lo": 6,
+        "hi": 60
+      },
+      "spec": "amount（6~60）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "amount": 6
+    },
+    "standard": {
+      "amount": 33
+    },
+    "heavy": {
+      "amount": 60
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

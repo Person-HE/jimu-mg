@@ -1,0 +1,63 @@
+{
+  "recipe": "R-MASK-REVEAL-UP",
+  "dur": 40,
+  "params": {
+    "distPx": 100,
+    "soft": 0.5
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    10,
+    24,
+    39
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 100,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 0,
+      "filter": "",
+      "clip": "inset(100.00% 0 0 0)",
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": 23.73046875,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 0.7142857142857143,
+      "filter": "",
+      "clip": "inset(29.63% 0 0 0)",
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": 1.0240000000000027,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "clip": "inset(0.80% 0 0 0)",
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": 9.765624975344167e-7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "clip": "inset(0.00% 0 0 0)",
+      "origin": "50% 100%"
+    }
+  ]
+}

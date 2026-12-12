@@ -24,7 +24,11 @@
       "strokeWidthDelta": 0,
       "revealChars": null,
       "value": null,
-      "svgDef": null
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
     },
     {
       "dx": 0,
@@ -38,7 +42,11 @@
       "strokeWidthDelta": 0,
       "revealChars": null,
       "value": null,
-      "svgDef": null
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
     },
     {
       "dx": 0,
@@ -52,7 +60,11 @@
       "strokeWidthDelta": 0,
       "revealChars": null,
       "value": null,
-      "svgDef": null
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
     },
     {
       "dx": 0,
@@ -66,7 +78,11 @@
       "strokeWidthDelta": 0,
       "revealChars": null,
       "value": null,
-      "svgDef": null
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
     }
   ]
 }

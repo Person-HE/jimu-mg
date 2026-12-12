@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-EXPLODE-OUT",
+  "name": "爆散出场",
+  "type": "exit",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 12,
+    "max": 30
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "放大旋转+强模糊淡出，快节奏爆散",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-EXPLODE-OUT",
+  "requiredParams": [
+    {
+      "name": "grow",
+      "range": {
+        "lo": 0.3,
+        "hi": 1.2
+      },
+      "spec": "grow（0.3~1.2）"
+    },
+    {
+      "name": "rotDeg",
+      "range": {
+        "lo": 0,
+        "hi": 25
+      },
+      "spec": "rotDeg（0~25）"
+    },
+    {
+      "name": "blurPx",
+      "range": {
+        "lo": 0,
+        "hi": 30
+      },
+      "spec": "blurPx（0~30）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "grow": 0.3,
+      "rotDeg": 0,
+      "blurPx": 0
+    },
+    "standard": {
+      "grow": 0.75,
+      "rotDeg": 12.5,
+      "blurPx": 15
+    },
+    "heavy": {
+      "grow": 1.2,
+      "rotDeg": 25,
+      "blurPx": 30
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

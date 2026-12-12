@@ -1,0 +1,58 @@
+{
+  "recipe": "R-PULSE-DOUBLE",
+  "dur": 34,
+  "params": {
+    "amp": 0.175
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    8,
+    20,
+    33
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.000)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.1855081388178959,
+      "scaleY": 0.9184335291137631,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.119)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.146954380099035,
+      "scaleY": 0.9337420729393663,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.063)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.0542822176718631,
+      "scaleY": 0.973916131350497,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.022)",
+      "origin": "50% 50%"
+    }
+  ]
+}

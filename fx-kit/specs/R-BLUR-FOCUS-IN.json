@@ -1,0 +1,59 @@
+{
+  "recipe": "R-BLUR-FOCUS-IN",
+  "dur": 38,
+  "params": {
+    "blurPx": 23,
+    "zoom": 1.2
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    9,
+    22,
+    37
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.2,
+      "scaleY": 1.2,
+      "rot": 0,
+      "opacity": 0,
+      "filter": "blur(23.00px) brightness(1.35)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.0678402751667038,
+      "scaleY": 1.0678402751667038,
+      "rot": 0,
+      "opacity": 0.5555292316664235,
+      "filter": "blur(7.80px) brightness(1.12)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.0062860168353527,
+      "scaleY": 1.0062860168353527,
+      "rot": 0,
+      "opacity": 0.9253535500801866,
+      "filter": "blur(0.72px) brightness(1.01)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.000000095917005,
+      "scaleY": 1.000000095917005,
+      "rot": 0,
+      "opacity": 0.9999817757690626,
+      "filter": "blur(0.00px) brightness(1.00)",
+      "origin": "50% 50%"
+    }
+  ]
+}

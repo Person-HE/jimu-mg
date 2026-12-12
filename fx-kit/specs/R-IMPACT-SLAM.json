@@ -1,0 +1,60 @@
+{
+  "recipe": "R-IMPACT-SLAM",
+  "dur": 40,
+  "params": {
+    "distPx": 1000,
+    "squash": 1.1,
+    "bounce": 1.1
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    10,
+    24,
+    39
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": -1000,
+      "scaleX": 1.1,
+      "scaleY": 1.1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "blur(10.00px)",
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": -919.9177908073311,
+      "scaleX": 1.0919917790807332,
+      "scaleY": 1.0919917790807332,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "blur(9.20px)",
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": -25.132018084688628,
+      "scaleX": 1.0787665731541602,
+      "scaleY": 0.8854304390484941,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "blur(2.43px)",
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": -0.0836184183970332,
+      "scaleX": 0.999986382686472,
+      "scaleY": 1.0000198070014952,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "blur(0.00px)",
+      "origin": "50% 100%"
+    }
+  ]
+}

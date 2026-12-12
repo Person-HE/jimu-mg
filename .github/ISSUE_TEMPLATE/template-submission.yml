@@ -1,0 +1,81 @@
+name: 提交模板
+description: 提交一套可参数化的积木MG 模板
+title: "[Template] "
+labels: ["template", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先读 [模板规范](https://github.com/Person-HE/jimu-mg/blob/main/docs/TEMPLATE-SPEC.md)
+        与 [贡献指南](https://github.com/Person-HE/jimu-mg/blob/main/CONTRIBUTING.md#提交模板)。
+        推荐直接开 PR；如果还不熟悉 Git，可以先用这个 Issue 附上模板包。
+  - type: input
+    id: template-id
+    attributes:
+      label: 模板 ID
+      description: 目录名，例如 tpl-产品发布-33s-zbhi
+      placeholder: tpl-xxx-xxxx
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: 类型
+      options:
+        - project（完整成片/片段）
+        - element（元素）
+        - effect（动效）
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - 完整成片
+        - 完整模板
+        - 片段预设
+        - 元素
+        - 动效
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: 适用场景
+      description: 这套模板解决什么问题？怎么改参数？
+      placeholder: 适合 30 秒产品发布；改标题/三个卖点/价格即可。
+    validations:
+      required: true
+  - type: input
+    id: bundle
+    attributes:
+      label: 模板包链接
+      description: 可用 `mg template export` 导出后上传网盘/Release，或直接给 PR 链接
+      placeholder: https://...
+  - type: input
+    id: preview
+    attributes:
+      label: 预览图链接
+      description: 真实渲染的 768×432 JPEG；PR 中已包含可留空
+      placeholder: https://...
+  - type: input
+    id: license
+    attributes:
+      label: 授权
+      description: 模板与素材的授权协议、第三方素材来源
+      placeholder: MIT；背景音乐来自 ...
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 自检
+      options:
+        - label: 已运行 `mg template verify` 且 0 失效路径
+          required: true
+        - label: 已运行 `mg template lint` 且 0 error
+          required: true
+        - label: 预览图是真实渲染，不是黑帧/设计稿
+          required: true
+        - label: 素材无绝对路径、无未授权内容
+          required: true

@@ -1,0 +1,63 @@
+{
+  "recipe": "R-LIGHT-SWEEP",
+  "dur": 30,
+  "params": {
+    "peak": 0.6000000000000001,
+    "glow": 0.6499999999999999
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    7,
+    18,
+    29
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.000) saturate(1.000)",
+      "overlay": "glow",
+      "overlayAmount": 0
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.0267652242543543,
+      "scaleY": 1.0267652242543543,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.401) saturate(1.201)",
+      "overlay": "glow",
+      "overlayAmount": 0.4349348941332578
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.038042260651806,
+      "scaleY": 1.038042260651806,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.571) saturate(1.285)",
+      "overlay": "glow",
+      "overlayAmount": 0.6181867355918498
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.0041811385307062,
+      "scaleY": 1.0041811385307062,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.063) saturate(1.031)",
+      "overlay": "glow",
+      "overlayAmount": 0.06794350112397492
+    }
+  ]
+}

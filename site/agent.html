@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 智能体接入 · 积木MG</title>
+<meta name="description" content="让 Claude、Cursor、Codex 或任何 Agent 通过 MCP / CLI / Skill 驱动积木MG：选模板、改参数、过质量闸、抽帧自检、出片、创建新模板。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="agent">
+<div id="site-header"></div>
+
+<main>
+  <section class="section-tight" style="padding-top:44px">
+    <div class="wrap">
+      <div class="eyebrow">Agent integration</div>
+      <h1 style="font-size:clamp(32px,5vw,58px);margin-bottom:10px">让 AI 智能体<br><span style="color:var(--accent)">直接做片子、造模板</span></h1>
+      <p class="lead">Agent 不需要看画面、不需要点时间轴。它只需要一个稳定的 CLI、结构化错误和一套质量闸。积木MG 就是按这个前提设计的。</p>
+      <div class="row" style="margin-top:22px">
+        <a class="btn btn-primary" href="#mcp">MCP 接入 →</a>
+        <a class="btn" href="#create">让 AI 创建模板</a>
+        <a class="btn btn-ghost" href="https://github.com/Person-HE/jimu-mg/blob/main/docs/AGENT-INTEGRATION.md" target="_blank" rel="noreferrer">完整接入文档 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <h2>三条接入路径</h2>
+      <div class="grid g3">
+        <article class="card card-accent" id="mcp">
+          <div class="card-icon">MCP</div>
+          <h3>MCP Server</h3>
+          <p>仓库自带零依赖 stdio server。Claude Desktop、Cursor 等客户端直接拿到 6 个工具，不需要全局安装 CLI。</p>
+          <div class="code-wrap"><button class="copy-btn">复制</button><pre style="font-size:11px"><code>{
+  "mcpServers": {
+    "jimu-mg": {
+      "command": "node",
+      "args": ["/absolute/path/to/jimu-mg/mcp/server.mjs"]
+    }
+  }
+}</code></pre></div>
+        </article>
+        <article class="card">
+          <div class="card-icon">CLI</div>
+          <h3>Shell + AGENTS.md</h3>
+          <p>任何能执行命令的 Agent 都能用。把 <code>AGENTS.md</code> 交给它，所有写操作走 CLI，所有输出走 <code>--json</code>。</p>
+          <div class="code-wrap"><button class="copy-btn">复制</button><pre style="font-size:11px"><code>node --import tsx cli/mg.ts \
+  template list --json</code></pre></div>
+        </article>
+        <article class="card">
+          <div class="card-icon">SKL</div>
+          <h3>Skill / 提示词</h3>
+          <p>把 <code>agent/jimu-mg.skill.md</code> 放进技能目录，或用现成提示词模板，让 Agent 知道命令地图、红线与交付标准。</p>
+          <div class="code-wrap"><button class="copy-btn">复制</button><pre style="font-size:11px"><code>agent/jimu-mg.skill.md
+agent/prompts.md</code></pre></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="grid g2" style="gap:40px;align-items:start">
+        <div>
+          <div class="eyebrow">MCP tools</div>
+          <h2>Agent 拿到哪些能力</h2>
+          <table class="cmd-table">
+            <thead><tr><th>tool</th><th></th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td>mg_run</td><td>argv[]</td><td>执行任意 <code>mg</code> 命令，自动加 <code>--json</code>；不经过 shell</td></tr>
+              <tr><td>template_list</td><td>—</td><td>列出 244 套模板</td></tr>
+              <tr><td>template_get</td><td>id</td><td>读取 payload + 全量参数清单</td></tr>
+              <tr><td>template_apply</td><td>id / name / set</td><td>从模板生成项目，或注入元素/效果</td></tr>
+              <tr><td>project_check</td><td>project</td><td>跑结构闸</td></tr>
+              <tr><td>fx_list</td><td>type / kind</td><td>按类型列 44 个效果</td></tr>
+            </tbody>
+          </table>
+          <div class="note"><b>为什么不让 Agent 直接改 JSON？</b>因为写操作有 revision 乐观锁、参数校验、自动留痕和回滚。手改 JSON 会绕过这些，最后在渲染时炸。</div>
+        </div>
+        <div>
+          <div class="eyebrow">Feedback loop</div>
+          <h2>AI 怎么知道自己做对了</h2>
+          <div class="steps">
+            <div class="step"><h4>结构闸</h4><p><code>project check</code>：schema、素材、引用、元素类型。错了给 path。</p></div>
+            <div class="step"><h4>覆盖率闸</h4><p><code>project coverage</code>：每镜运镜/转场、每元素入场/场内/退场，缺哪档说哪档。</p></div>
+            <div class="step"><h4>效果契约闸</h4><p><code>fx check</code>：配方卡、顶格实现、注册表、依赖白名单、确定性扫描。</p></div>
+            <div class="step"><h4>视觉自检</h4><p><code>preview frame / strip</code>：抽帧看标题有没有压边、字幕有没有出画、是不是黑帧。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="create">
+    <div class="wrap">
+      <div class="eyebrow">Create templates</div>
+      <h2>让 AI 创建一套新模板</h2>
+      <p class="lead">模板不是录屏，是「可参数化的 project.json 投影」。AI 的标准动作是：从现有项目沉淀 → 注入冒烟项目 → 过闸 → 抽帧 → 预览图 → 校验 → 建索引 → 导出。</p>
+
+      <div class="flow" style="grid-template-columns:repeat(5,minmax(0,1fr));margin:26px 0">
+        <div class="flow-node"><b>1. 选来源</b><span>project / payload</span></div>
+        <div class="flow-node"><b>2. 沉淀</b><span>template create</span></div>
+        <div class="flow-node"><b>3. 冒烟</b><span>apply + check</span></div>
+        <div class="flow-node"><b>4. 看图</b><span>preview frame</span></div>
+        <div class="flow-node"><b>5. 入库</b><span>lint + index</span></div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3 style="font-size:16px">从现有项目沉淀（最稳）</h3>
+          <div class="code-wrap"><button class="copy-btn">复制</button><pre style="font-size:11.5px"><code>mg template create \
+  --name "冲击片头" --type project \
+  --from-project projects/demo \
+  --category "完整模板" \
+  --author "Agent" --license MIT \
+  --tags "片头,冲击,1080p" --json
+
+mg template apply --id &lt;tplId&gt; --name tpl-smoke --json
+mg project check --project projects/tpl-smoke --json
+mg preview frame 30 --project projects/tpl-smoke --json
+
+npm run site:thumbs -- --id &lt;tplId&gt;
+mg template verify --id &lt;tplId&gt; --json
+mg template lint --id &lt;tplId&gt; --json
+mg template index --json</code></pre></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:16px">AI 直接生成 payload</h3>
+          <div class="code-wrap"><button class="copy-btn">复制</button><pre style="font-size:11.5px"><code># payload.json 由 Agent 生成（元素模板示例）
+mg template create \
+  --name "AI 标题条" --type element \
+  --file payload.json \
+  --description "适配 1080p 的标题条" \
+  --author "Agent" --license MIT \
+  --tags "标题,字幕" --json
+
+mg template apply --id &lt;tplId&gt; \
+  --project projects/demo --scene S001 --as el-ai --json
+mg preview frame 20 --project projects/demo --json</code></pre></div>
+          <div class="note" style="margin-top:12px">AI 最容易犯的错：只改 JSON 不看画面。必须抽帧，预览图必须是真实渲染。</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3 style="font-size:16px">给 Agent 的创建模板提示词</h3>
+        <div class="code-wrap"><button class="copy-btn">复制</button><pre style="font-size:12px"><code>把 projects/demo 的前两个镜头沉淀成一套「冲击片头」模板。
+要求：
+- category=完整模板，tags 至少包含 片头/冲击/1080p
+- 保留标题、副标题、徽章三个可改参数
+- 生成后必须 apply 到 projects/tpl-smoke，跑 project check，并抽 f30 帧确认画面
+- 最后跑 template lint + template index，把 tplId、参数数、预览图路径汇报给我</code></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="grid g2" style="gap:40px;align-items:start">
+        <div>
+          <div class="eyebrow">Use templates</div>
+          <h2>让 AI 调用模板出片</h2>
+          <p>先读参数，再改参数；只改有语义的字段，不要全量遍历。</p>
+          <div class="code-wrap"><button class="copy-btn">复制</button><pre style="font-size:11.5px"><code>mg template get --id tpl-产品发布-33s-zbhi --json
+mg template apply --id tpl-产品发布-33s-zbhi \
+  --name 新品发布 \
+  --set "scenes.2.elements.0.content.text=NEW PRODUCT" \
+  --set "scenes.7.elements.1.content.text=¥299" --json
+
+mg project check --project projects/新品发布 --json
+mg project coverage --project projects/新品发布 --json
+mg preview strip --project projects/新品发布 \
+  --frames 0,60,120,180 --out D:/tmp/check --json
+mg export video --project projects/新品发布 \
+  --out projects/新品发布/out/film.mp4 --json</code></pre></div>
+          <p class="mono" style="font-size:11px;color:var(--dim)">参数路径可能上千条：先按 label/path 过滤，只改文案、颜色、尺寸、时序。</p>
+        </div>
+        <div>
+          <div class="eyebrow">System prompt</div>
+          <h2>可直接复制的系统提示</h2>
+          <div class="code-wrap"><button class="copy-btn">复制</button><pre style="font-size:11.5px"><code>你是积木MG 的视频工程 Agent。所有操作通过
+`node --import tsx cli/mg.ts &lt;命令&gt; --json` 完成。
+
+- stdout 是 {ok, code, data, errors, logs}；先读 ok/errors，再决定下一步。
+- 写操作只走 CLI，不手改 project.json。
+- 出片前必须依次跑 project check、project coverage、
+  fx check、fx verify；任何 FAIL 先修。
+- 改完必须 preview frame/strip 抽帧看，不能只看 JSON。
+- 效果/元素代码禁随机、时钟、DOM、网络；
+  不确定参数先 fx get / template get。
+- 交付时报告：项目/模板 id、输出绝对路径、四闸结果、
+  覆盖的参数、仍然存在的视觉风险。</code></pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card card-accent" style="padding:30px">
+        <h2 style="margin-bottom:10px">四条底线，Agent 也不许碰</h2>
+        <div class="grid g2" style="margin-top:16px">
+          <div>
+            <p><b>1. 确定性</b>：禁 <code>Math.random</code> / <code>Date.now</code> / <code>document.*</code> / <code>fetch</code> / 定时器。画面必须是 <code>frame</code> 的纯函数。</p>
+            <p><b>2. 不手改真源</b>：<code>project.json</code> 和 <code>fx-kit/impl/registry.ts</code> 只能通过 CLI 改。</p>
+          </div>
+          <div>
+            <p><b>3. 不绕闸</b>：闸 FAIL 就改源重跑，不存在 <code>--force</code> 跳过四闸。</p>
+            <p><b>4. 不删项目</b>：<code>project delete</code> 需要 <code>--yes</code>，且永远拒绝 <code>projects/demo</code>。</p>
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <a class="btn btn-primary" href="https://github.com/Person-HE/jimu-mg/blob/main/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md ↗</a>
+          <a class="btn" href="https://github.com/Person-HE/jimu-mg/blob/main/agent/prompts.md" target="_blank" rel="noreferrer">更多提示词 ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/Person-HE/jimu-mg/blob/main/docs/AGENT-INTEGRATION.md" target="_blank" rel="noreferrer">接入文档 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script type="module" src="./assets/site.js"></script>
+</body>
+</html>

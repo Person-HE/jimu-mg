@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "mg-site-cli-examples/1",
+  "envelope": {
+    "ok": true,
+    "code": 0,
+    "data": {},
+    "errors": [],
+    "logs": []
+  },
+  "gates": [
+    {
+      "name": "project check",
+      "command": "mg project check --project <dir>",
+      "blocks": "schema、素材缺失、元素类型未注册、bake 引用断链",
+      "why": "结构不对，后面所有帧都不可信"
+    },
+    {
+      "name": "project coverage",
+      "command": "mg project coverage --project <dir>",
+      "blocks": "镜头无运镜/转场、元素缺入场/场内/退场",
+      "why": "防「一镜到底的静态 PPT」"
+    },
+    {
+      "name": "fx check",
+      "command": "mg fx check",
+      "blocks": "配方卡契约、顶格档、registry 不同步、依赖白名单、确定性扫描",
+      "why": "效果是代码，必须可复用、可验证"
+    },
+    {
+      "name": "fx verify",
+      "command": "mg fx verify",
+      "blocks": "探针快照逐字段回归（1e-9）、Sim 型两次解算不一致",
+      "why": "保证「预览=成片」，改一处不悄悄改另一处"
+    }
+  ],
+  "groupExamples": {
+    "project": [
+      "mg project init --name 新品发布 --width 1920 --height 1080 --fps 30",
+      "mg project check --project projects/新品发布 --json",
+      "mg project coverage --project projects/新品发布 --json",
+      "mg project list --json"
+    ],
+    "template": [
+      "mg template list --json",
+      "mg template get --id tpl-高冲击片头-e9tf --json",
+      "mg template apply --id tpl-高冲击片头-e9tf --name 我的片头 --json",
+      "mg template apply --id tpl-高冲击片头-e9tf --name 我的片头 --set \"scenes.0.elements.0.content.text=SHIP\" --json",
+      "mg template create --name \"我的片头\" --type project --from-project projects/demo --category 完整模板 --author 你的名字 --license MIT --tags 片头,品牌 --json",
+      "mg template lint --id <tplId> --json",
+      "mg template index --json",
+      "mg template export --id <tplId> --out dist/tpl-bundles --json"
+    ],
+    "fx": [
+      "mg fx list --json",
+      "mg fx get --id R-IMPACT-SLAM --json",
+      "mg fx apply --project projects/demo --recipe R-IMPACT-SLAM --element el-title --scene S001 --start 0 --dur 20 --json",
+      "mg fx from-code --impl D:/tmp/r-slide.ts --name 右滑缓入 --type enter --kind motion --dur 10,44 --id R-SLIDE-RIGHT --params \"distPx:60:600:300\" --json",
+      "mg fx check --json && mg fx verify --json"
+    ],
+    "element": [
+      "mg element types --json",
+      "mg element add --project projects/demo --scene S001 --type text --json",
+      "mg element from-code --impl D:/tmp/MyBadge.tsx --type my-badge --name 我的徽章 --json"
+    ],
+    "scene": [
+      "mg scene add --project projects/demo --dur 90 --json",
+      "mg scene list --project projects/demo --json",
+      "mg scene bridge --project projects/demo --scene S001 --mode wipe --json"
+    ],
+    "preview": [
+      "mg preview frame 30 --project projects/demo --out D:/tmp/f30.png --json",
+      "mg preview strip --project projects/demo --frames 0,30,60,90 --out D:/tmp/sheet --json",
+      "mg preview strip --project projects/demo --range 0-120 --step 10 --scale 0.5 --out D:/tmp/audit --json"
+    ],
+    "export": [
+      "mg export video --project projects/demo --out projects/demo/out/demo.mp4 --json",
+      "mg export effects --out dist/effects --json",
+      "mg export project --project projects/demo --out dist/standalone --json"
+    ],
+    "batch": [
+      "mg batch --file ops.json --json",
+      "mg batch --file ops.json --continue-on-error --json"
+    ]
+  },
+  "workflows": [
+    {
+      "title": "用模板出一条片",
+      "desc": "最常见路径：选模板 → 建项目 → 改文案 → 过闸 → 抽帧 → 出片。",
+      "commands": [
+        "mg template list --json",
+        "mg template get --id tpl-产品发布-33s-zbhi --json",
+        "mg template apply --id tpl-产品发布-33s-zbhi --name 新品发布 --json",
+        "mg template apply --id tpl-产品发布-33s-zbhi --name 新品发布 --set \"scenes.2.elements.0.content.text=NEW PRODUCT\" --json",
+        "mg project check --project projects/新品发布 --json",
+        "mg project coverage --project projects/新品发布 --json",
+        "mg preview strip --project projects/新品发布 --frames 0,60,120,180 --out D:/tmp/check --json",
+        "mg export video --project projects/新品发布 --out projects/新品发布/out/film.mp4 --json"
+      ]
+    },
+    {
+      "title": "从零搭一个镜头",
+      "desc": "不依赖模板，直接建项目、加镜、加元素、挂效果。",
+      "commands": [
+        "mg project init --name 手动镜头 --width 1920 --height 1080 --fps 30 --dur 150 --json",
+        "mg scene add --project projects/手动镜头 --dur 90 --bg 0B111C --json",
+        "mg element add --project projects/手动镜头 --scene S001 --type text --text \"HAND MADE\" --size 180 --fill FFFFFF --json",
+        "mg fx apply --project projects/手动镜头 --recipe R-IMPACT-SLAM --element el-title --scene S001 --start 0 --dur 24 --json",
+        "mg project check --project projects/手动镜头 --json",
+        "mg preview frame 20 --project projects/手动镜头 --out D:/tmp/hand.png --json"
+      ]
+    },
+    {
+      "title": "批量生成文案变体",
+      "desc": "一次进程内顺序执行多条命令，适合 Agent 做 A/B 变体。",
+      "commands": [
+        "mg batch --file ops.json --json"
+      ],
+      "ops": [
+        ["template", "apply", "--id", "tpl-高冲击片头-e9tf", "--name", "变体-CHANGE", "--set", "scenes.0.elements.0.content.text=CHANGE"],
+        ["template", "apply", "--id", "tpl-高冲击片头-e9tf", "--name", "变体-BUILD", "--set", "scenes.0.elements.0.content.text=BUILD"],
+        ["template", "apply", "--id", "tpl-高冲击片头-e9tf", "--name", "变体-SHIP", "--set", "scenes.0.elements.0.content.text=SHIP"]
+      ]
+    },
+    {
+      "title": "把新效果送进仓库",
+      "desc": "效果是代码，必须走十步闸；失败自动回滚，不要手工补文件。",
+      "commands": [
+        "mg fx from-code --impl D:/tmp/r-slide.ts --name 右滑缓入 --type enter --kind motion --dur 10,44 --id R-SLIDE-RIGHT --params \"distPx:60:600:300\" --json",
+        "mg fx apply --project projects/demo --recipe R-SLIDE-RIGHT --element el-title --scene S001 --start 6 --dur 20 --json",
+        "mg preview frame 10 --project projects/demo --out D:/tmp/r-slide.png --json",
+        "mg fx check --json",
+        "mg fx verify --json"
+      ]
+    },
+    {
+      "title": "把项目沉淀成模板",
+      "desc": "从现有项目提取全量参数、校验、建索引、导出，提交 PR。",
+      "commands": [
+        "mg template create --name \"冲击片头\" --type project --from-project projects/demo --category 完整模板 --author 你的名字 --license MIT --tags 片头,冲击 --json",
+        "mg template apply --id <tplId> --name tpl-smoke --json",
+        "mg project check --project projects/tpl-smoke --json",
+        "npm run site:thumbs -- --id <tplId>",
+        "mg template verify --id <tplId> --json",
+        "mg template lint --id <tplId> --json",
+        "mg template index --json",
+        "mg template export --id <tplId> --out dist/tpl-bundles --json"
+      ]
+    }
+  ]
+}

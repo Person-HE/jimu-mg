@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-CHAR-FLIP",
+  "name": "逐字翻飞",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 14,
+    "max": 40
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "逐字 3D 翻转飞入，适合标题/品牌字",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-CHAR-FLIP",
+  "requiredParams": [
+    {
+      "name": "amount",
+      "range": {
+        "lo": 30,
+        "hi": 180
+      },
+      "spec": "amount（30~180）"
+    },
+    {
+      "name": "stagger",
+      "range": {
+        "lo": 0.2,
+        "hi": 0.8
+      },
+      "spec": "stagger（0.2~0.8）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "amount": 30,
+      "stagger": 0.2
+    },
+    "standard": {
+      "amount": 105,
+      "stagger": 0.5
+    },
+    "heavy": {
+      "amount": 180,
+      "stagger": 0.8
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

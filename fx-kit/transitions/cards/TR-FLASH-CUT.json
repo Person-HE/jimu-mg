@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-FLASH-CUT",
+  "meaning": "闪白硬切：白闪→黑场→新画面",
+  "durFrames": 12
+}

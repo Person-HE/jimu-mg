@@ -1,0 +1,63 @@
+{
+  "recipe": "R-RGB-GLITCH",
+  "dur": 26,
+  "params": {
+    "amount": 17,
+    "intensity": 0.6000000000000001
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    6,
+    15,
+    25
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 4.25,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "saturate(1.80) contrast(1.18)",
+      "overlay": "glitch",
+      "overlayAmount": 0.6000000000000001
+    },
+    {
+      "dx": 2.791079476547593,
+      "dy": 1.0501810575479753,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "saturate(1.22) contrast(1.05)",
+      "overlay": "glitch",
+      "overlayAmount": 0.3369584667634456
+    },
+    {
+      "dx": 0.015673877357873286,
+      "dy": -0.030012402180543116,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "saturate(1.01) contrast(1.00)",
+      "overlay": "glitch",
+      "overlayAmount": 0.24487976813459997
+    },
+    {
+      "dx": -0.0000013121429973454316,
+      "dy": -3.308807160738002e-7,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "saturate(1.00) contrast(1.00)",
+      "overlay": "glitch",
+      "overlayAmount": 0.24000003029952088
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "recipe": "R-CHAR-SLAM",
+  "dur": 40,
+  "params": {
+    "amount": 180,
+    "stagger": 0.45000000000000007
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    10,
+    24,
+    39
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "slam",
+        "progress": 0,
+        "stagger": 0.45000000000000007,
+        "amount": 180,
+        "seed": 3
+      },
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "slam",
+        "progress": 0.7626953125,
+        "stagger": 0.45000000000000007,
+        "amount": 180,
+        "seed": 3
+      },
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "slam",
+        "progress": 0.98976,
+        "stagger": 0.45000000000000007,
+        "amount": 180,
+        "seed": 3
+      },
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "slam",
+        "progress": 0.999999990234375,
+        "stagger": 0.45000000000000007,
+        "amount": 180,
+        "seed": 3
+      },
+      "origin": "50% 100%"
+    }
+  ]
+}

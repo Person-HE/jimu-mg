@@ -44,6 +44,8 @@ function resolvePath(root: unknown, dotPath: string, create = false): { parent: 
         idx = (cur as Array<{ id?: string }>).findIndex((it) => it && typeof it === "object" && it.id === k);
       }
       if (idx === undefined || idx < 0 || idx >= cur.length) throw new Error(`路径不存在：${dotPath}（${k}）`);
+      // 数组按 id 寻址时，末段必须回填数字下标，否则 remove 的 splice(Number(key)) 会得到 NaN 静默失败
+      if (isLast) lastKey = String(idx);
       cur = cur[idx];
     } else if (cur && typeof cur === "object") {
       const obj = cur as Record<string, unknown>;

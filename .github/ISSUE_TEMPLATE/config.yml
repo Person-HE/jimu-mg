@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 演示站
+    url: https://person-he.github.io/jimu-mg/
+    about: 244 套模板在线播放、CLI 手册、AI 接入指南
+  - name: 使用手册
+    url: https://github.com/Person-HE/jimu-mg/blob/main/AI-USAGE.md
+    about: CLI 全量命令与实测示例
+  - name: 模板规范
+    url: https://github.com/Person-HE/jimu-mg/blob/main/docs/TEMPLATE-SPEC.md
+    about: 模板格式、参数、素材、审核清单

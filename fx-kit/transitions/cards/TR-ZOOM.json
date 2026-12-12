@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-ZOOM",
+  "meaning": "缩放入场：整镜包裹层 scale 1.18→1 + opacity 0→1（easeOutCubic）",
+  "durFrames": 24
+}

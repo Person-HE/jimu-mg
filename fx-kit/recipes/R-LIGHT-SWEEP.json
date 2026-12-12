@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-LIGHT-SWEEP",
+  "name": "光束扫过",
+  "type": "em",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 12,
+    "max": 30
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "辉光扫过+亮度脉冲，产品/logo 高光强调",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-LIGHT-SWEEP",
+  "requiredParams": [
+    {
+      "name": "peak",
+      "range": {
+        "lo": 0.2,
+        "hi": 1
+      },
+      "spec": "peak（0.2~1）"
+    },
+    {
+      "name": "glow",
+      "range": {
+        "lo": 0.3,
+        "hi": 1
+      },
+      "spec": "glow（0.3~1）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "peak": 0.2,
+      "glow": 0.3
+    },
+    "standard": {
+      "peak": 0.6000000000000001,
+      "glow": 0.6499999999999999
+    },
+    "heavy": {
+      "peak": 1,
+      "glow": 1
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

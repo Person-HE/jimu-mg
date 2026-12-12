@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-MASK-REVEAL-UP",
+  "name": "遮罩上掀",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 16,
+    "max": 40
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "clip 自下而上揭开的遮罩入场，配轻微上浮；适合大标题/图片",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-MASK-REVEAL-UP",
+  "requiredParams": [
+    {
+      "name": "distPx",
+      "range": {
+        "lo": 0,
+        "hi": 200
+      },
+      "spec": "distPx（0~200）"
+    },
+    {
+      "name": "soft",
+      "range": {
+        "lo": 0,
+        "hi": 1
+      },
+      "spec": "soft（0~1）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "distPx": 0,
+      "soft": 0
+    },
+    "standard": {
+      "distPx": 100,
+      "soft": 0.5
+    },
+    "heavy": {
+      "distPx": 200,
+      "soft": 1
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

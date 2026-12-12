@@ -1,0 +1,62 @@
+{
+  "recipe": "R-WIPE-OUT",
+  "dur": 26,
+  "params": {
+    "dir": "down"
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    6,
+    15,
+    25
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "clip": "inset(0 0 100.00% 0)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "clip": "inset(0 0 95.08% 0)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "clip": "inset(0 0 30.29% 0)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "clip": "inset(0 0 0.02% 0)",
+      "origin": "50% 50%"
+    }
+  ]
+}

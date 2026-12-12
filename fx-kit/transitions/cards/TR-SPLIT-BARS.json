@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-SPLIT-BARS",
+  "meaning": "竖条分屏：8 条上下交替独立滑入",
+  "durFrames": 24
+}

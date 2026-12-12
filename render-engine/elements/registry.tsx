@@ -6,6 +6,7 @@ import type { ElementDef } from "./types";
 import { TextElement } from "./text";
 import { ShapeElement } from "./shape";
 import { ImageElement } from "./image";
+import { VideoElement } from "./video";
 import { registerCustom } from "./custom/index";
 
 const REGISTRY = new Map<string, ElementDef>();
@@ -29,6 +30,7 @@ export function allElements(): ElementDef[] {
 registerElement(TextElement);
 registerElement(ShapeElement);
 registerElement(ImageElement);
+registerElement(VideoElement);
 
 registerCustom(registerElement);
 

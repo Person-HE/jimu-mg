@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>积木MG · 动效系统方案可视化</title>
+<style>
+:root{
+  --bg:#08090d; --panel:#11131a; --panel2:#171a24; --line:#242838;
+  --txt:#e6e9f2; --dim:#8b93aa; --accent:#ff3b5c; --cyan:#49f6ff; --amber:#ffb03b; --violet:#a97bff; --green:#4be08a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 700px at 20% -10%,#1a1f2e 0%,var(--bg) 60%);color:var(--txt);
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:48px 40px 80px;line-height:1.65}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:38px;letter-spacing:-.5px}
+h1 span{color:var(--accent)}
+.sub{color:var(--dim);margin-top:8px;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+h2{font-size:20px;margin:52px 0 18px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:18px;background:var(--accent);border-radius:2px}
+h3{font-size:15px;color:var(--dim);font-weight:600;margin-bottom:10px;letter-spacing:.5px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:34px}
+.kpi{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.kpi b{display:block;font-size:30px;line-height:1.1;font-family:ui-monospace,Menlo,monospace}
+.kpi small{color:var(--dim);font-size:12px;letter-spacing:1px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+/* 数据流 */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.node{flex:1;min-width:150px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.node h4{font-size:13px;letter-spacing:1px;color:var(--cyan);margin-bottom:6px;font-family:ui-monospace,monospace}
+.node p{font-size:12px;color:var(--dim);line-height:1.5}
+.node b{color:var(--txt);font-weight:600}
+.arrow{width:28px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:18px}
+/* 闸门 */
+.gates{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.gate{flex:1;min-width:190px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2);border-left:3px solid var(--green)}
+.gate.warn{border-left-color:var(--amber)}
+.gate.bad{border-left-color:var(--accent)}
+.gate h4{font-size:13px;margin-bottom:6px}
+.gate p{font-size:12px;color:var(--dim)}
+/* 条形 */
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:120px 1fr 46px;align-items:center;gap:12px;font-size:13px}
+.track{height:10px;background:#1b1f2b;border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--amber))}
+.fill.cy{background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.num{font-family:ui-monospace,monospace;color:var(--dim);font-size:12px;text-align:right}
+/* 时间轴 */
+.tl{position:relative;height:132px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:#0c0e14;overflow:hidden}
+.tl .lane{position:absolute;left:110px;right:14px;height:20px;border-radius:5px}
+.tl .lbl{position:absolute;left:14px;font-size:11px;color:var(--dim);width:88px;font-family:ui-monospace,monospace}
+.tl .rz{position:absolute;right:10px;bottom:6px;font-size:11px;color:#4a5168}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:#232838}
+/* 表 */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #1c202c;vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+td code{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--cyan)}
+.ok{color:var(--green)} .part{color:var(--amber)} .gap{color:var(--accent)}
+.tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:20px;border:1px solid var(--line);color:var(--dim);margin-right:4px}
+.risk{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.risk .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.risk .card h4{font-size:13px;margin-bottom:6px;color:var(--amber)}
+.risk .card p{font-size:12px;color:var(--dim)}
+.foot{margin-top:60px;color:#4a5168;font-size:11px;letter-spacing:1px;border-top:1px solid #1b1f2b;padding-top:16px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid3,.risk{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>积木MG · <span>动效系统</span>方案可视化</h1>
+<div class="sub">Deterministic Motion Kernel / Recipe → Patch → Compose → Render</div>
+
+<div class="kpis">
+  <div class="kpi"><b style="color:var(--accent)">43</b><small>元素效果卡</small></div>
+  <div class="kpi"><b style="color:var(--cyan)">27</b><small>转场</small></div>
+  <div class="kpi"><b style="color:var(--violet)">10</b><small>逐字模式</small></div>
+  <div class="kpi"><b style="color:var(--amber)">21</b><small>全屏氛围层</small></div>
+  <div class="kpi"><b style="color:var(--green)">12</b><small>片段预设（2s）</small></div>
+  <div class="kpi"><b>16</b><small>完整成片模板</small></div>
+</div>
+
+<h2>一、运行时数据流</h2>
+<div class="panel">
+<div class="flow">
+  <div class="node"><h4>1· RECIPE 卡</h4><p><b>声明式</b><br>type / kind / dur / params / presets / caps / mutex<br><span style="color:var(--dim)">先定"允许做什么"</span></p></div>
+  <div class="arrow">→</div>
+  <div class="node"><h4>2· PATCH</h4><p><b>12 字段极值</b><br>dx dy scale rotX rotY opacity blur clip charFx overlay…<br><span style="color:var(--dim)">唯一可写状态</span></p></div>
+  <div class="arrow">→</div>
+  <div class="node"><h4>3· COMPOSE</h4><p><b>纯函数合并</b><br>同字段取首个非空 / 加法叠位移 / 乘法叠缩放<br><span style="color:var(--dim)">无副作用·无随机</span></p></div>
+  <div class="arrow">→</div>
+  <div class="node"><h4>4· TRANSFORM</h4><p><b>数值→样式</b><br>filter: blur/亮度；clipPath；transform 3D<br><span style="color:var(--dim)">探针限幅</span></p></div>
+  <div class="arrow">→</div>
+  <div class="node"><h4>5· RENDER</h4><p><b>Remotion 帧</b><br>Sequence 串镜 · camera · overlay · caption<br><span style="color:var(--dim)">bundle 缓存</span></p></div>
+</div>
+<div style="margin-top:16px;font-size:12px;color:var(--dim)">
+关键约束：任何效果只能输出 <b style="color:var(--txt)">Patch 数值</b>，不得直接改 DOM、读时钟、用随机。这是"可复刻"的前提——同一帧号 + 同一参数 = 同一像素。
+</div>
+</div>
+
+<h2>二、双闸入库（from-code 十步）</h2>
+<div class="panel">
+<div class="gates">
+  <div class="gate"><h4>语法 / 静态安全</h4><p>禁 Math.random / Date.now / document / window / fetch / 定时器</p></div>
+  <div class="gate"><h4>落盘 + tsc</h4><p>impl 写入 fx-kit/impl/&lt;id&gt;，全仓类型检查</p></div>
+  <div class="gate"><h4>契约探针</h4><p>|dx|,|dy|&lt;5000 · scale 0.001~50 · 拒 NaN/Infinity</p></div>
+  <div class="gate"><h4>确定性</h4><p>同参数双调逐位一致</p></div>
+  <div class="gate"><h4>卡 + 快照</h4><p>生成 recipe.json 与 specs.json（帧采样）</p></div>
+  <div class="gate"><h4>gen-registry</h4><p>MOTION_KIT 注册表重建</p></div>
+  <div class="gate"><h4>fx check 顶格制</h4><p>motion→patch-pure/spring · appearance→filter-real · typography→char-level</p></div>
+  <div class="gate"><h4>fx verify</h4><p>快照逐字段比对，容差 1e-9</p></div>
+</div>
+<div style="margin-top:14px;font-size:12px;color:var(--dim)">
+十步任一失败 → 全量回滚（不留半成品）。实测：本轮 24 个新效果全部一次过闸；曾因 Patch 扩字段导致旧快照缺 <code style="color:var(--cyan)">clip/charFx</code> 全库 FAIL，重生成快照后恢复 PASS。
+</div>
+</div>
+
+<h2>三、能力分布</h2>
+<div class="grid2">
+  <div class="panel"><h3>元素效果（按极性）</h3>
+    <div class="bars">
+      <div class="bar"><span>入场 enter</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="num">21</span></div>
+      <div class="bar"><span>强调 em</span><div class="track"><div class="fill" style="width:48%"></div></div><span class="num">10</span></div>
+      <div class="bar"><span>出场 exit</span><div class="track"><div class="fill" style="width:33%"></div></div><span class="num">7</span></div>
+      <div class="bar"><span>特效 fx</span><div class="track"><div class="fill" style="width:14%"></div></div><span class="num">3</span></div>
+      <div class="bar"><span>转场</span><div class="track"><div class="fill cy" style="width:100%"></div></div><span class="num">27</span></div>
+      <div class="bar"><span>氛围层</span><div class="track"><div class="fill cy" style="width:78%"></div></div><span class="num">21</span></div>
+    </div>
+    <div style="margin-top:16px;font-size:12px;color:var(--dim)">
+    入场占比最高，是因为审查结论里 15 个风格样片中 11 个以"元素如何出现"为主戏；出场多为反向复用（爆散/吸入 = 入场的逆曲线）。
+    </div>
+  </div>
+  <div class="panel"><h3>单镜动变节奏（模板实拍结构）</h3>
+    <div class="tl">
+      <div class="lbl" style="top:14px">build</div>
+      <div class="lbl" style="top:52px">impact</div>
+      <div class="lbl" style="top:90px">settle</div>
+      <div class="lane" style="top:14px;background:linear-gradient(90deg,#ff3b5c55,#ff3b5c22)"></div>
+      <div class="lane" style="top:52px;background:linear-gradient(90deg,#ffb03b66,#ffb03b22)"></div>
+      <div class="lane" style="top:90px;background:linear-gradient(90deg,#49f6ff44,#49f6ff11)"></div>
+      <div class="tick" style="left:35%"></div><div class="tick" style="left:55%"></div><div class="tick" style="left:72%"></div>
+      <div class="rz">0f ——— 90f</div>
+    </div>
+    <div style="margin-top:14px;font-size:12px;color:var(--dim)">
+    实测帧序（fx-lab sc-01）：f0 全黑 → f4 各元素在途（错位/裁切/模糊）→ f20 部分落位 → f30/f60 干净落定。动变集中在 0–33f，之后只留呼吸/环境层，不空转。
+    </div>
+  </div>
+</div>
+
+<h2>四、素材覆盖矩阵</h2>
+<div class="panel">
+<table>
+<tr><th style="width:200px">审查来源</th><th style="width:90px">状态</th><th>已用能力 / 差距</th></tr>
+<tr><td>扁平矢量（砸落·生长·视差）</td><td class="ok">完整</td><td>IMPACT-SLAM · GRAVITY-SLAM · POP-SPRING · GROW-IN · CARD-FLIP + dust</td></tr>
+<tr><td>单线绘制 stroke 生长</td><td class="ok">近似完整</td><td>MASK-REVEAL-UP · WIPE-OUT + glow（非真 SVG 描边路径）</td></tr>
+<tr><td>等距 2.5D</td><td class="ok">近似</td><td>3D-FLIP · TILE-FLIP · camera.depthLayers 多层视差</td></tr>
+<tr><td>3D 渲染 / 球阵地形 / 体素</td><td class="gap">缺口</td><td>需 three / @remotion/three，当前仅 2.5D 叠层</td></tr>
+<tr><td>赛璐璐手绘 boil</td><td class="part">近似</td><td>ElementFx glitch/jitter + 帧抖动，无手绘笔触</td></tr>
+<tr><td>拼贴剪贴 / 盖章 / 撕纸</td><td class="ok">完整</td><td>STICKER-PUNCH · CARD-FLIP · TR-FILM-BURN · rotate 硬投影</td></tr>
+<tr><td>液体 / 折射</td><td class="gap">缺口</td><td>TR-LIQUID-WAVE 是 mask 近似，真折射需 shader</td></tr>
+<tr><td>形状 morph（圆→杯→飞机）</td><td class="gap">缺口</td><td>仅 clip 切换，未达 svg-path 顶格</td></tr>
+<tr><td>包豪斯几何 / 网格生长</td><td class="ok">完整</td><td>GROW-IN · TILE-FLIP · STRIPE-SWEEP · TR-BLINDS</td></tr>
+<tr><td>synthwave / VHS / CRT</td><td class="ok">完整</td><td>vhs overlay · TR-VHS-OFF · scanline · camera 透视</td></tr>
+<tr><td>玻璃拟态</td><td class="ok">近似</td><td>bloom + 半透明面板 + BLUR-FOCUS-IN</td></tr>
+<tr><td>日系贴纸 / 花字 / 综艺</td><td class="ok">完整</td><td>CHAR-WAVE · STICKER-PUNCH · PULSE-DOUBLE · shake</td></tr>
+<tr><td>科技解构 / 零件爆炸</td><td class="ok">近似</td><td>EXPLODE-OUT · DEBRIS-BURST（真刚体）· 引线 shape</td></tr>
+<tr><td>像素风</td><td class="part">近似</td><td>dot-matrix · mosaic；真 sprite 需素材</td></tr>
+<tr><td>自然粒子（雪/萤火/流星/彩带/星芒）</td><td class="ok">完整</td><td>overlay `snow/fireflies/meteor/ribbon/sparkle`，确定性绘制</td></tr>
+<tr><td>赛博 HUD</td><td class="ok">完整</td><td>hud · CLOCK · IRIS · RGB-GLITCH · radar(shape 环)</td></tr>
+<tr><td>报告2 L1~L2（CSS/DOM/Canvas 71 条）</td><td class="ok">主干已落地</td><td>transform/filter/clip 全走 Patch；Canvas 专属粒子用 sim 烘焙</td></tr>
+<tr><td>报告2 L3/L4（着色器 105 条）</td><td class="gap">部分</td><td>2D 等效（noise 用 SVG/CSS）已做；真 GLSL pass 未接</td></tr>
+<tr><td>报告2 L5（真 3D 23 条）</td><td class="gap">缺口</td><td>同上，待依赖决策</td></tr>
+<tr><td>报告2 L6（ML 20 条）</td><td class="gap">不纳入</td><td>属模型推理外部服务，非渲染内核</td></tr>
+<tr><td>报告2 L7（素材叠加 17 条）</td><td class="part">替代</td><td>程序化 overlay 顶替光效素材层</td></tr>
+<tr><td>报告2 L8（音频编排 74 条）</td><td class="part">承载未自动化</td><td>beats/audio 字段在，缺响度峰值自动对点</td></tr>
+<tr><td>shotcraft 124 卡</td><td class="ok">已映射</td><td>约 60 卡对应现有效果，其余是版式/结构卡</td></tr>
+<tr><td>motiongit / video-talkcraft</td><td class="part">仅登记</td><td>talkcraft 是口播对齐体系，与 MG 内核不同源</td></tr>
+</table>
+</div>
+
+<h2>五、风险与限制（不藏）</h2>
+<div class="risk">
+  <div class="card"><h4>转场无双镜同屏</h4><p>当前 Sequence 单轨，旧镜在新镜开始前已结束。TR-TILE-FLIP 等"新镜盖旧镜"型从黑场起（f392 实测近黑）。要"旧画面翻走"必须改双轨渲染。</p></div>
+  <div class="card"><h4>Patch 扩字段的连锁反应</h4><p>加 clip/charFx 后旧 specs 全库 FAIL，必须重生成快照。任何 Patch 结构变更都要配套迁移脚本，否则闸门全红。</p></div>
+  <div class="card"><h4>非文本元素描边是盒状</h4><p>ElementFx outline 用盒边界，图片/形状可以，复杂图形不精确。真描边要 SVG filter 或 shader。</p></div>
+  <div class="card"><h4>外部依赖缺源</h4><p>canvas3D 真源不在，render.ts 用 21 个 stub 兜底。若真源回归需验证 props 契约一致。</p></div>
+  <div class="card"><h4>性能</h4><p>单镜 40+ 元素 + overlay 全开时仍可渲染（实测），但 TILE-FLIP/MOSAIC 的块级元素数量随分辨率线性增长，4K 需分块降采样。</p></div>
+  <div class="card"><h4>动变密度 vs 可读性</h4><p>素材里"动变非常频繁"的片子靠 2–4 秒一切镜维持。单镜塞满会糊；模板按 2–3 镜/15 秒编排。</p></div>
+</div>
+
+<h2>六、复用路径</h2>
+<div class="panel">
+<div class="grid3">
+  <div><h3>拿现成片子改</h3><p style="font-size:12.5px;color:var(--dim)">复制 <code style="color:var(--cyan)">projects/fx-templates/tpl-opener-impact</code>，改 text.content / color，直接 <code style="color:var(--cyan)">mg export video</code>。</p></div>
+  <div><h3>给别人当模板</h3><p style="font-size:12.5px;color:var(--dim)"><code style="color:var(--cyan)">mg template create --from-project … --category project</code> 后，<code style="color:var(--cyan)">mg template apply project --id …</code> 一步生成新片。</p></div>
+  <div><h3>加新效果</h3><p style="font-size:12.5px;color:var(--dim)"><code style="color:var(--cyan)">mg fx from-code --impl x.ts --name … --type enter</code>，十步全过才进 registry。</p></div>
+</div>
+</div>
+
+<div class="foot">积木MG · 效果总表见 docs/EFFECTS-CATALOG.md · 生成于 2026-11-28</div>
+</div></body></html>

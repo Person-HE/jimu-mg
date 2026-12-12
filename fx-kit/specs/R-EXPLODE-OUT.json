@@ -1,0 +1,60 @@
+{
+  "recipe": "R-EXPLODE-OUT",
+  "dur": 30,
+  "params": {
+    "grow": 0.75,
+    "rotDeg": 12.5,
+    "blurPx": 15
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    7,
+    18,
+    29
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "blur(0.00px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.002223148148148,
+      "scaleY": 1.002223148148148,
+      "rot": 0.15879629629629632,
+      "opacity": 0.9970358024691358,
+      "filter": "blur(0.04px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.0972,
+      "scaleY": 1.0972,
+      "rot": 2.6999999999999997,
+      "opacity": 0.8704000000000001,
+      "filter": "blur(1.94px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.6548898148148148,
+      "scaleY": 1.6548898148148148,
+      "rot": 11.291203703703703,
+      "opacity": 0.12681358024691358,
+      "filter": "blur(13.10px)",
+      "origin": "50% 50%"
+    }
+  ]
+}

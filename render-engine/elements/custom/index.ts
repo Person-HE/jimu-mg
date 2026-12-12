@@ -30,8 +30,10 @@ import { StepBarsElement } from "./prompt-3steps/StepBarsElement";
 import { StampElement } from "./prompt-3steps/StampElement";
 import { CaptionTrackElement } from "./prompt-3steps/CaptionTrackElement";
 import { AudioMixElement } from "./prompt-3steps/AudioMixElement";
+import AiElement_ai_badge from "./ai/ai-badge.tsx"; // @mg-from-code
 
 export function registerCustom(register: (def: ElementDef) => void): void {
+  register(AiElement_ai_badge); // @mg-from-code
   register(PromptCardElement);
   register(StepBarsElement);
   register(StampElement);

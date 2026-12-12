@@ -1,0 +1,65 @@
+{
+  "recipe": "R-SHOCK-RING",
+  "dur": 40,
+  "params": {
+    "fromScale": 0.4,
+    "toScale": 4,
+    "toBlur": 20,
+    "hold": 0.5
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    10,
+    24,
+    39
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.4,
+      "scaleY": 0.4,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "blur(0.00px) brightness(1.250)",
+      "overlay": "glow",
+      "overlayAmount": 0.9
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 2.48125,
+      "scaleY": 2.48125,
+      "rot": 0,
+      "opacity": 0.9375,
+      "filter": "blur(2.18px) brightness(1.188)",
+      "overlay": "glow",
+      "overlayAmount": 0.675
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 3.7695999999999996,
+      "scaleY": 3.7695999999999996,
+      "rot": 0,
+      "opacity": 0.64,
+      "filter": "blur(8.83px) brightness(1.100)",
+      "overlay": "glow",
+      "overlayAmount": 0.36000000000000004
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 3.99994375,
+      "scaleY": 3.99994375,
+      "rot": 0,
+      "opacity": 0.04937500000000006,
+      "filter": "blur(19.21px) brightness(1.006)",
+      "overlay": "glow",
+      "overlayAmount": 0.02250000000000002
+    }
+  ]
+}

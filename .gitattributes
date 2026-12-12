@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.mp4 binary
+*.mov binary
+*.wav binary
+*.mp3 binary
+*.asar binary
+
+# 模板数据体积大且机器生成，评审看 generator/规范而非逐行 diff
+templates/**/template.json -diff
+templates/index.json -diff

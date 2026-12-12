@@ -2,6 +2,20 @@
 // 规则：位移累加 / 缩放相乘 / 旋转累加 / opacity 相乘 / filter 串接 /
 //       strokeWidthDelta 累加 / revealChars 取最小 / value 取最后非空 / origin 取首个声明。
 
+/** 逐字变换（由 text 元素消费；compute 只负责给 progress，字符级相位由组件按 index 求）。 */
+export interface CharFx {
+  /** 运动类型；组件按 mode 映射 transform/opacity/filter。 */
+  mode: "rise" | "drop" | "spin" | "wave" | "jitter" | "scale" | "blur" | "glitch" | "slam" | "flip";
+  /** 整体进度 0~1（compute 输出）。 */
+  progress: number;
+  /** 每字延迟占整段的比例（0~0.8）。 */
+  stagger: number;
+  /** 幅度（px / deg / 比例，由 mode 解释）。 */
+  amount: number;
+  /** 确定性抖动种子（整数）。 */
+  seed: number;
+}
+
 export interface Patch {
   dx: number;
   dy: number;
@@ -15,6 +29,14 @@ export interface Patch {
   revealChars: number | null;
   value: string | null;
   svgDef: string | null;
+  /** 元素级裁剪（clip-path 字符串；首个声明生效）。做擦除/遮罩揭示/圆形开场。 */
+  clip: string | null;
+  /** 逐字变换（首个声明生效）。 */
+  charFx: CharFx | null;
+  /** 元素级附加视觉模式（首个声明生效）：glow/scan/glitch/chroma/outline/dots/sticker/dust。 */
+  overlay: string | null;
+  /** 附加视觉强度 0~1。 */
+  overlayAmount: number;
 }
 
 export const IDENTITY = (): Patch => ({
@@ -30,6 +52,10 @@ export const IDENTITY = (): Patch => ({
   revealChars: null,
   value: null,
   svgDef: null,
+  clip: null,
+  charFx: null,
+  overlay: null,
+  overlayAmount: 0.6,
 });
 
 export function composePatches(list: (Patch | null | undefined)[]): Patch {
@@ -51,6 +77,12 @@ export function composePatches(list: (Patch | null | undefined)[]): Patch {
     }
     if (p.value != null) out.value = p.value;
     if (p.svgDef != null) out.svgDef = p.svgDef;
+    if (p.clip && !out.clip) out.clip = p.clip;
+    if (p.charFx && !out.charFx) out.charFx = p.charFx;
+    if (p.overlay && !out.overlay) {
+      out.overlay = p.overlay;
+      out.overlayAmount = p.overlayAmount == null ? 0.6 : p.overlayAmount;
+    }
   }
   out.filter = filterParts.join(" ");
   return out;

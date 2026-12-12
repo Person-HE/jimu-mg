@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-CLOCK",
+  "meaning": "时钟擦除：conic-gradient mask 顺时针扫满",
+  "durFrames": 24
+}

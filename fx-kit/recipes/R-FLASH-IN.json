@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-FLASH-IN",
+  "name": "闪白弹入",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 8,
+    "max": 20
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "高亮闪白+微缩放落定，硬切重音入场",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-FLASH-IN",
+  "requiredParams": [
+    {
+      "name": "flash",
+      "range": {
+        "lo": 1,
+        "hi": 6
+      },
+      "spec": "flash（1~6）"
+    },
+    {
+      "name": "fromScale",
+      "range": {
+        "lo": 0.8,
+        "hi": 1
+      },
+      "spec": "fromScale（0.8~1）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "flash": 1,
+      "fromScale": 0.8
+    },
+    "standard": {
+      "flash": 3.5,
+      "fromScale": 0.9
+    },
+    "heavy": {
+      "flash": 6,
+      "fromScale": 1
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

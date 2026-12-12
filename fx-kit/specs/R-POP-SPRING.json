@@ -1,0 +1,59 @@
+{
+  "recipe": "R-POP-SPRING",
+  "dur": 34,
+  "params": {
+    "from": 0.35,
+    "overshoot": 1.1
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    8,
+    20,
+    33
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.35,
+      "scaleY": 0.35,
+      "rot": 0,
+      "opacity": 0,
+      "filter": "",
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.1207148387856793,
+      "scaleY": 1.1056825918698063,
+      "rot": 0,
+      "opacity": 0.9411764705882353,
+      "filter": "",
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.9946906560454802,
+      "scaleY": 0.9947159476375218,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 100%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.99952778035601,
+      "scaleY": 0.9995516467105867,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 100%"
+    }
+  ]
+}

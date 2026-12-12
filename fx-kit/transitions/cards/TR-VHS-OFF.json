@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-VHS-OFF",
+  "meaning": "老电视关机：横向压缩成亮线+白闪+余辉",
+  "durFrames": 20
+}

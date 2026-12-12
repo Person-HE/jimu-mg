@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-CARD-FLIP-IN",
+  "name": "翻牌入场",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 12,
+    "max": 32
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "卡片绕竖轴翻开（scaleX 近似），由暗到亮，适合卡片/图块",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-CARD-FLIP-IN",
+  "requiredParams": [
+    {
+      "name": "fromScale",
+      "range": {
+        "lo": 0.01,
+        "hi": 0.3
+      },
+      "spec": "fromScale（0.01~0.3）"
+    },
+    {
+      "name": "lift",
+      "range": {
+        "lo": 0,
+        "hi": 80
+      },
+      "spec": "lift（0~80）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "fromScale": 0.01,
+      "lift": 0
+    },
+    "standard": {
+      "fromScale": 0.155,
+      "lift": 40
+    },
+    "heavy": {
+      "fromScale": 0.3,
+      "lift": 80
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

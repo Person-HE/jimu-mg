@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-FADE",
+  "meaning": "黑幕淡入：镜首整镜从纯黑淡入画面（overlay opacity 1→0，easeOutCubic）",
+  "durFrames": 24
+}

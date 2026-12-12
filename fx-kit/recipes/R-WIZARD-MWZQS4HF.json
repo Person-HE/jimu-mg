@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-WIZARD-MWZQS4HF",
+  "name": "缓速右滑入",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-spring",
+  "dur": {
+    "min": 10,
+    "max": 44
+  },
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "meaning": "向导冒烟测试：从右侧缓出滑入到位",
+  "skeleton": "ease-out × dx（向导生成）",
+  "impl": "fx-kit/impl/R-WIZARD-MWZQS4HF",
+  "requiredParams": [
+    {
+      "name": "ampPx",
+      "range": {
+        "lo": 40,
+        "hi": 600
+      },
+      "spec": "滑入距离 px"
+    }
+  ],
+  "presets": {
+    "light": {
+      "ampPx": 40
+    },
+    "standard": {
+      "ampPx": 240
+    },
+    "heavy": {
+      "ampPx": 600
+    }
+  },
+  "revision": 1
+}

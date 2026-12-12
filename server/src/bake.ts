@@ -5,7 +5,7 @@ import * as crypto from "node:crypto";
 import { readProject, mutate } from "./store.js";
 import { MOTION_KIT } from "../../fx-kit/impl/registry.js";
 
-const SOLVER_VERSION = "rigid-2d@1 rope@1";
+const SOLVER_VERSION = "rigid-2d@1 rope@1 patch-sim@1";
 
 export interface BakeResult {
   ok: boolean;

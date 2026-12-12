@@ -1,0 +1,5364 @@
+{
+  "schemaVersion": "mg-template/1",
+  "id": "tpl-c03-贴图砸入-w2de",
+  "name": "C03 贴图砸入",
+  "type": "project",
+  "category": "片段预设",
+  "description": "图片类片段 · 1.53s · 27 个元素 · 1080p/30fps · 可直接套到同类型任意素材",
+  "createdAt": "2026-11-29T05:13:44.466Z",
+  "payload": {
+    "schemaVersion": "mg-project/1",
+    "revision": 2,
+    "meta": {
+      "name": "C03 贴图砸入",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 46,
+      "audio": []
+    },
+    "assets": [],
+    "overlays": [],
+    "scenes": [
+      {
+        "id": "sc-01",
+        "durationInFrames": 46,
+        "camera": {
+          "uses": [
+            {
+              "recipeId": "C-DOLLY",
+              "params": {
+                "distance": 44
+              },
+              "startAnchor": 0,
+              "durFrames": 46,
+              "reason": "镜头微推"
+            }
+          ],
+          "keyframes": [],
+          "depthLayers": [
+            "bg",
+            "mid",
+            "fg"
+          ]
+        },
+        "bridge": {
+          "mode": "cut",
+          "transitionDurFrames": 24,
+          "params": {},
+          "reason": ""
+        },
+        "captions": [],
+        "overlays": [
+          {
+            "id": "ov-0-grain",
+            "kind": "grain",
+            "intensity": 0.12,
+            "color": "#000000",
+            "startFrame": 0
+          },
+          {
+            "id": "ov-1-paper",
+            "kind": "paper",
+            "intensity": 0.16,
+            "color": "#ffffff",
+            "startFrame": 0
+          }
+        ],
+        "materials": {},
+        "elements": [
+          {
+            "id": "s-bg",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#e8e3d8",
+              "w": 1920,
+              "h": 1080,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 0,
+              "z": -6,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "bg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": []
+            }
+          },
+          {
+            "id": "s-rl0",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#b8b1a0",
+              "w": 1640,
+              "h": 2,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": -420,
+              "z": -4,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.85,
+              "layer": "bg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1
+                  },
+                  "startAnchor": 2,
+                  "durFrames": 12,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-rl1",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#b8b1a0",
+              "w": 1640,
+              "h": 1,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": -180,
+              "z": -4,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.85,
+              "layer": "bg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1
+                  },
+                  "startAnchor": 3,
+                  "durFrames": 12,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-rl2",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#b8b1a0",
+              "w": 1640,
+              "h": 2,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 60,
+              "z": -4,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.85,
+              "layer": "bg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1
+                  },
+                  "startAnchor": 4,
+                  "durFrames": 12,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-rl3",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#b8b1a0",
+              "w": 1120,
+              "h": 1,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 300,
+              "z": -4,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.85,
+              "layer": "bg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1
+                  },
+                  "startAnchor": 5,
+                  "durFrames": 12,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-rl4",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#b8b1a0",
+              "w": 1120,
+              "h": 2,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 470,
+              "z": -4,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.85,
+              "layer": "bg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1
+                  },
+                  "startAnchor": 6,
+                  "durFrames": 12,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-block",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#ff5a1f",
+              "w": 84,
+              "h": 760,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 884,
+              "y": 40,
+              "z": -3,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.55,
+              "layer": "bg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1.1
+                  },
+                  "startAnchor": 3,
+                  "durFrames": 16,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-ft",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#b8b1a0",
+              "w": 1720,
+              "h": 1,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": -470,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1
+                  },
+                  "startAnchor": 5,
+                  "durFrames": 12,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-fb",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#b8b1a0",
+              "w": 1720,
+              "h": 1,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 470,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1
+                  },
+                  "startAnchor": 5,
+                  "durFrames": 12,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-cn0",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#ff5a1f",
+              "w": 96,
+              "h": 4,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": -908,
+              "y": -470,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.9,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1.3
+                  },
+                  "startAnchor": 7,
+                  "durFrames": 8,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-cn1",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#ff5a1f",
+              "w": 96,
+              "h": 4,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 908,
+              "y": -470,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.9,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1.3
+                  },
+                  "startAnchor": 8,
+                  "durFrames": 8,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-cn2",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#ff5a1f",
+              "w": 96,
+              "h": 4,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": -908,
+              "y": 470,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.9,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1.3
+                  },
+                  "startAnchor": 9,
+                  "durFrames": 8,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-cn3",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#ff5a1f",
+              "w": 96,
+              "h": 4,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 908,
+              "y": 470,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.9,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-GROW-IN",
+                  "params": {
+                    "overshoot": 1.3
+                  },
+                  "startAnchor": 10,
+                  "durFrames": 8,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-tagL",
+            "type": "text",
+            "content": {
+              "text": "C03 / 贴图砸入",
+              "fontSize": 16,
+              "color": "#7a7568",
+              "fontWeight": 500,
+              "letterSpacing": 8
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": -844,
+              "y": 492,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-TYPE-IN",
+                  "params": {
+                    "caret": 0
+                  },
+                  "startAnchor": 8,
+                  "durFrames": 20,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-idx",
+            "type": "text",
+            "content": {
+              "text": "C03",
+              "fontSize": 18,
+              "color": "#ff5a1f",
+              "fontWeight": 700,
+              "letterSpacing": 6
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 840,
+              "y": 492,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-TYPE-IN",
+                  "params": {
+                    "caret": 0
+                  },
+                  "startAnchor": 10,
+                  "durFrames": 20,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-hudA",
+            "type": "text",
+            "content": {
+              "text": "MG.FX / PRESET",
+              "fontSize": 13,
+              "color": "#7a7568",
+              "fontWeight": 500,
+              "letterSpacing": 8
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": -844,
+              "y": -492,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-TYPE-IN",
+                  "params": {
+                    "caret": 0
+                  },
+                  "startAnchor": 6,
+                  "durFrames": 26,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-hudB",
+            "type": "text",
+            "content": {
+              "text": "1920x1080 / 30P",
+              "fontSize": 13,
+              "color": "#7a7568",
+              "fontWeight": 500,
+              "letterSpacing": 8
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 844,
+              "y": -492,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-TYPE-IN",
+                  "params": {
+                    "caret": 0
+                  },
+                  "startAnchor": 7,
+                  "durFrames": 27,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-df0",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#b8b1a0",
+              "w": 1,
+              "h": 560,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": -180,
+              "z": -4,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.5,
+              "layer": "bg"
+            },
+            "tracks": {
+              "layout.x": [
+                {
+                  "frame": 0,
+                  "value": -1000,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 44,
+                  "value": 1000,
+                  "easing": "linear"
+                }
+              ]
+            },
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-FADE-UP-IN",
+                  "params": {
+                    "distPx": 0
+                  },
+                  "startAnchor": 2,
+                  "durFrames": 6,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "s-df1",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#b8b1a0",
+              "w": 1,
+              "h": 560,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 120,
+              "z": -4,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.5,
+              "layer": "bg"
+            },
+            "tracks": {
+              "layout.x": [
+                {
+                  "frame": 0,
+                  "value": -940,
+                  "easing": "linear"
+                },
+                {
+                  "frame": 44,
+                  "value": 940,
+                  "easing": "linear"
+                }
+              ]
+            },
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-FADE-UP-IN",
+                  "params": {
+                    "distPx": 0
+                  },
+                  "startAnchor": 3,
+                  "durFrames": 6,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "c3-p-bd",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#12141a",
+              "w": 864,
+              "h": 564,
+              "radius": 6
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": -20,
+              "z": 0,
+              "rotation": -6,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "mid"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-IMPACT-SLAM",
+                  "params": {
+                    "distPx": 1300,
+                    "squash": 1.5,
+                    "bounce": 1.4
+                  },
+                  "startAnchor": 8,
+                  "durFrames": 24,
+                  "reason": ""
+                },
+                {
+                  "recipeId": "R-SHAKE-HARD",
+                  "params": {
+                    "distPx": 8,
+                    "rotDeg": 1
+                  },
+                  "startAnchor": 8,
+                  "durFrames": 8,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "c3-p-in",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#c9c1ae",
+              "w": 820,
+              "h": 520,
+              "radius": 4
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": -20,
+              "z": 1,
+              "rotation": -6,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "mid"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": []
+            }
+          },
+          {
+            "id": "c3-p-gr",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#8f8878",
+              "w": 574,
+              "h": 260,
+              "radius": 4
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": -98.39999999999999,
+              "y": 63.2,
+              "z": 2,
+              "rotation": -6,
+              "scale": 1,
+              "opacity": 0.9,
+              "layer": "mid"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": []
+            }
+          },
+          {
+            "id": "c3-p-lb",
+            "type": "text",
+            "content": {
+              "text": "PHOTO",
+              "fontSize": 36,
+              "color": "#12141a",
+              "fontWeight": 600,
+              "letterSpacing": 6
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": -356,
+              "y": -246,
+              "z": 3,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.75,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": []
+            }
+          },
+          {
+            "id": "c3-sh",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#000000",
+              "w": 860,
+              "h": 60,
+              "radius": 6
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 10,
+              "y": 260,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.18,
+              "layer": "bg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-FADE-UP-IN",
+                  "params": {
+                    "distPx": 0
+                  },
+                  "startAnchor": 14,
+                  "durFrames": 8,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "c3-t",
+            "type": "text",
+            "content": {
+              "text": "带 22px 白边 · 6° 旋转 · 落地回弹",
+              "fontSize": 20,
+              "color": "#7a7568",
+              "fontWeight": 700,
+              "letterSpacing": 5
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 320,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-TYPE-IN",
+                  "params": {
+                    "caret": 0
+                  },
+                  "startAnchor": 0,
+                  "durFrames": 42,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "cp005",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#15161a",
+              "w": 340,
+              "h": 46,
+              "radius": 23
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": -720,
+              "y": -350,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.95,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-POP-SPRING",
+                  "params": {
+                    "from": 0.3,
+                    "overshoot": 1.4
+                  },
+                  "startAnchor": 26,
+                  "durFrames": 14,
+                  "reason": ""
+                }
+              ]
+            }
+          },
+          {
+            "id": "cpt006",
+            "type": "text",
+            "content": {
+              "text": "C03 / SLAM",
+              "fontSize": 18,
+              "color": "#12141a",
+              "fontWeight": 700,
+              "letterSpacing": 4
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": -720,
+              "y": -351,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 0.95,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-TYPE-IN",
+                  "params": {
+                    "caret": 0
+                  },
+                  "startAnchor": 22,
+                  "durFrames": 20,
+                  "reason": ""
+                }
+              ]
+            }
+          }
+        ],
+        "beats": [],
+        "staging": {
+          "phases": []
+        }
+      }
+    ],
+    "bakes": {}
+  },
+  "params": [
+    {
+      "path": "meta.name",
+      "type": "string",
+      "default": "C03 贴图砸入",
+      "label": "name",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "meta.width",
+      "type": "number",
+      "default": 1920,
+      "range": {
+        "lo": 320,
+        "hi": 7680
+      },
+      "label": "画布宽",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "meta.height",
+      "type": "number",
+      "default": 1080,
+      "range": {
+        "lo": 320,
+        "hi": 4320
+      },
+      "label": "画布高",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "meta.fps",
+      "type": "number",
+      "default": 30,
+      "enum": [
+        "30",
+        "60",
+        "120"
+      ],
+      "label": "帧率",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "meta.durationInFrames",
+      "type": "number",
+      "default": 46,
+      "range": {
+        "lo": 1,
+        "hi": 18000
+      },
+      "label": "总时长（帧）",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.durationInFrames",
+      "type": "number",
+      "default": 46,
+      "label": "durationInFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.camera.uses.0.recipeId",
+      "type": "string",
+      "default": "C-DOLLY",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.camera.uses.0.params.distance",
+      "type": "number",
+      "default": 44,
+      "label": "distance",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.camera.uses.0.startAnchor",
+      "type": "number",
+      "default": 0,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.camera.uses.0.durFrames",
+      "type": "number",
+      "default": 46,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.camera.uses.0.reason",
+      "type": "string",
+      "default": "镜头微推",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.camera.depthLayers.0",
+      "type": "string",
+      "default": "bg",
+      "label": "0",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.camera.depthLayers.1",
+      "type": "string",
+      "default": "mid",
+      "label": "1",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.camera.depthLayers.2",
+      "type": "string",
+      "default": "fg",
+      "label": "2",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.bridge.mode",
+      "type": "string",
+      "default": "cut",
+      "label": "mode",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.bridge.transitionDurFrames",
+      "type": "number",
+      "default": 24,
+      "label": "transitionDurFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.bridge.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.overlays.0.kind",
+      "type": "string",
+      "default": "grain",
+      "label": "kind",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.overlays.0.intensity",
+      "type": "number",
+      "default": 0.12,
+      "label": "intensity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.overlays.0.color",
+      "type": "string",
+      "default": "#000000",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.overlays.0.startFrame",
+      "type": "number",
+      "default": 0,
+      "label": "startFrame",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.overlays.1.kind",
+      "type": "string",
+      "default": "paper",
+      "label": "kind",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.overlays.1.intensity",
+      "type": "number",
+      "default": 0.16,
+      "label": "intensity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.overlays.1.color",
+      "type": "string",
+      "default": "#ffffff",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.overlays.1.startFrame",
+      "type": "number",
+      "default": 0,
+      "label": "startFrame",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.content.fill",
+      "type": "string",
+      "default": "#e8e3d8",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.content.w",
+      "type": "number",
+      "default": 1920,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.content.h",
+      "type": "number",
+      "default": 1080,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.y",
+      "type": "number",
+      "default": 0,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.z",
+      "type": "number",
+      "default": -6,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.content.fill",
+      "type": "string",
+      "default": "#b8b1a0",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.content.w",
+      "type": "number",
+      "default": 1640,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.content.h",
+      "type": "number",
+      "default": 2,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.y",
+      "type": "number",
+      "default": -420,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.z",
+      "type": "number",
+      "default": -4,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.opacity",
+      "type": "number",
+      "default": 0.85,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 2,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 12,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.content.fill",
+      "type": "string",
+      "default": "#b8b1a0",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.content.w",
+      "type": "number",
+      "default": 1640,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.content.h",
+      "type": "number",
+      "default": 1,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.y",
+      "type": "number",
+      "default": -180,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.z",
+      "type": "number",
+      "default": -4,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.opacity",
+      "type": "number",
+      "default": 0.85,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 3,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 12,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.content.fill",
+      "type": "string",
+      "default": "#b8b1a0",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.content.w",
+      "type": "number",
+      "default": 1640,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.content.h",
+      "type": "number",
+      "default": 2,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.y",
+      "type": "number",
+      "default": 60,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.z",
+      "type": "number",
+      "default": -4,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.opacity",
+      "type": "number",
+      "default": 0.85,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 4,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 12,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.content.fill",
+      "type": "string",
+      "default": "#b8b1a0",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.content.w",
+      "type": "number",
+      "default": 1120,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.content.h",
+      "type": "number",
+      "default": 1,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.y",
+      "type": "number",
+      "default": 300,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.z",
+      "type": "number",
+      "default": -4,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.opacity",
+      "type": "number",
+      "default": 0.85,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 5,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 12,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.content.fill",
+      "type": "string",
+      "default": "#b8b1a0",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.content.w",
+      "type": "number",
+      "default": 1120,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.content.h",
+      "type": "number",
+      "default": 2,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.layout.y",
+      "type": "number",
+      "default": 470,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.layout.z",
+      "type": "number",
+      "default": -4,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.layout.opacity",
+      "type": "number",
+      "default": 0.85,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 6,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 12,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.5.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.content.fill",
+      "type": "string",
+      "default": "#ff5a1f",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.content.w",
+      "type": "number",
+      "default": 84,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.content.h",
+      "type": "number",
+      "default": 760,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.layout.x",
+      "type": "number",
+      "default": 884,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.layout.y",
+      "type": "number",
+      "default": 40,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.layout.z",
+      "type": "number",
+      "default": -3,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.layout.opacity",
+      "type": "number",
+      "default": 0.55,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1.1,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 3,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 16,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.6.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.content.fill",
+      "type": "string",
+      "default": "#b8b1a0",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.content.w",
+      "type": "number",
+      "default": 1720,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.content.h",
+      "type": "number",
+      "default": 1,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.layout.y",
+      "type": "number",
+      "default": -470,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 5,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 12,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.7.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.content.fill",
+      "type": "string",
+      "default": "#b8b1a0",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.content.w",
+      "type": "number",
+      "default": 1720,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.content.h",
+      "type": "number",
+      "default": 1,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.layout.y",
+      "type": "number",
+      "default": 470,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 5,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 12,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.8.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.content.fill",
+      "type": "string",
+      "default": "#ff5a1f",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.content.w",
+      "type": "number",
+      "default": 96,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.content.h",
+      "type": "number",
+      "default": 4,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.layout.x",
+      "type": "number",
+      "default": -908,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.layout.y",
+      "type": "number",
+      "default": -470,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.layout.opacity",
+      "type": "number",
+      "default": 0.9,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1.3,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 7,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 8,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.9.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.content.fill",
+      "type": "string",
+      "default": "#ff5a1f",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.content.w",
+      "type": "number",
+      "default": 96,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.content.h",
+      "type": "number",
+      "default": 4,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.layout.x",
+      "type": "number",
+      "default": 908,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.layout.y",
+      "type": "number",
+      "default": -470,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.layout.opacity",
+      "type": "number",
+      "default": 0.9,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1.3,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 8,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 8,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.10.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.content.fill",
+      "type": "string",
+      "default": "#ff5a1f",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.content.w",
+      "type": "number",
+      "default": 96,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.content.h",
+      "type": "number",
+      "default": 4,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.layout.x",
+      "type": "number",
+      "default": -908,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.layout.y",
+      "type": "number",
+      "default": 470,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.layout.opacity",
+      "type": "number",
+      "default": 0.9,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1.3,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 9,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 8,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.11.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.content.fill",
+      "type": "string",
+      "default": "#ff5a1f",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.content.w",
+      "type": "number",
+      "default": 96,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.content.h",
+      "type": "number",
+      "default": 4,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.layout.x",
+      "type": "number",
+      "default": 908,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.layout.y",
+      "type": "number",
+      "default": 470,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.layout.opacity",
+      "type": "number",
+      "default": 0.9,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1.3,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 10,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 8,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.12.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.content.text",
+      "type": "string",
+      "default": "C03 / 贴图砸入",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.content.fontSize",
+      "type": "number",
+      "default": 16,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.content.color",
+      "type": "string",
+      "default": "#7a7568",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.content.fontWeight",
+      "type": "number",
+      "default": 500,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.content.letterSpacing",
+      "type": "number",
+      "default": 8,
+      "label": "letterSpacing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.layout.x",
+      "type": "number",
+      "default": -844,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.layout.y",
+      "type": "number",
+      "default": 492,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-TYPE-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.recipe.uses.0.params.caret",
+      "type": "number",
+      "default": 0,
+      "label": "caret",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 8,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 20,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.13.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.content.text",
+      "type": "string",
+      "default": "C03",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.content.fontSize",
+      "type": "number",
+      "default": 18,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.content.color",
+      "type": "string",
+      "default": "#ff5a1f",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.content.fontWeight",
+      "type": "number",
+      "default": 700,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.content.letterSpacing",
+      "type": "number",
+      "default": 6,
+      "label": "letterSpacing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.layout.x",
+      "type": "number",
+      "default": 840,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.layout.y",
+      "type": "number",
+      "default": 492,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-TYPE-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.recipe.uses.0.params.caret",
+      "type": "number",
+      "default": 0,
+      "label": "caret",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 10,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 20,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.14.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.content.text",
+      "type": "string",
+      "default": "MG.FX / PRESET",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.content.fontSize",
+      "type": "number",
+      "default": 13,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.content.color",
+      "type": "string",
+      "default": "#7a7568",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.content.fontWeight",
+      "type": "number",
+      "default": 500,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.content.letterSpacing",
+      "type": "number",
+      "default": 8,
+      "label": "letterSpacing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.layout.x",
+      "type": "number",
+      "default": -844,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.layout.y",
+      "type": "number",
+      "default": -492,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-TYPE-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.recipe.uses.0.params.caret",
+      "type": "number",
+      "default": 0,
+      "label": "caret",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 6,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 26,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.15.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.content.text",
+      "type": "string",
+      "default": "1920x1080 / 30P",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.content.fontSize",
+      "type": "number",
+      "default": 13,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.content.color",
+      "type": "string",
+      "default": "#7a7568",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.content.fontWeight",
+      "type": "number",
+      "default": 500,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.content.letterSpacing",
+      "type": "number",
+      "default": 8,
+      "label": "letterSpacing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.layout.x",
+      "type": "number",
+      "default": 844,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.layout.y",
+      "type": "number",
+      "default": -492,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-TYPE-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.recipe.uses.0.params.caret",
+      "type": "number",
+      "default": 0,
+      "label": "caret",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 7,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 27,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.16.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.content.fill",
+      "type": "string",
+      "default": "#b8b1a0",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.content.w",
+      "type": "number",
+      "default": 1,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.content.h",
+      "type": "number",
+      "default": 560,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.layout.y",
+      "type": "number",
+      "default": -180,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.layout.z",
+      "type": "number",
+      "default": -4,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.layout.opacity",
+      "type": "number",
+      "default": 0.5,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.tracks.layout.x.0.frame",
+      "type": "number",
+      "default": 0,
+      "label": "frame",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.tracks.layout.x.0.value",
+      "type": "number",
+      "default": -1000,
+      "label": "value",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.tracks.layout.x.0.easing",
+      "type": "string",
+      "default": "linear",
+      "label": "easing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.tracks.layout.x.1.frame",
+      "type": "number",
+      "default": 44,
+      "label": "frame",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.tracks.layout.x.1.value",
+      "type": "number",
+      "default": 1000,
+      "label": "value",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.tracks.layout.x.1.easing",
+      "type": "string",
+      "default": "linear",
+      "label": "easing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-FADE-UP-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.recipe.uses.0.params.distPx",
+      "type": "number",
+      "default": 0,
+      "label": "distPx",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 2,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 6,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.17.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.content.fill",
+      "type": "string",
+      "default": "#b8b1a0",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.content.w",
+      "type": "number",
+      "default": 1,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.content.h",
+      "type": "number",
+      "default": 560,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.layout.y",
+      "type": "number",
+      "default": 120,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.layout.z",
+      "type": "number",
+      "default": -4,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.layout.opacity",
+      "type": "number",
+      "default": 0.5,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.tracks.layout.x.0.frame",
+      "type": "number",
+      "default": 0,
+      "label": "frame",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.tracks.layout.x.0.value",
+      "type": "number",
+      "default": -940,
+      "label": "value",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.tracks.layout.x.0.easing",
+      "type": "string",
+      "default": "linear",
+      "label": "easing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.tracks.layout.x.1.frame",
+      "type": "number",
+      "default": 44,
+      "label": "frame",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.tracks.layout.x.1.value",
+      "type": "number",
+      "default": 940,
+      "label": "value",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.tracks.layout.x.1.easing",
+      "type": "string",
+      "default": "linear",
+      "label": "easing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-FADE-UP-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.recipe.uses.0.params.distPx",
+      "type": "number",
+      "default": 0,
+      "label": "distPx",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 3,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 6,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.18.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.content.fill",
+      "type": "string",
+      "default": "#12141a",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.content.w",
+      "type": "number",
+      "default": 864,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.content.h",
+      "type": "number",
+      "default": 564,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.content.radius",
+      "type": "number",
+      "default": 6,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.layout.y",
+      "type": "number",
+      "default": -20,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.layout.rotation",
+      "type": "number",
+      "default": -6,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.layout.layer",
+      "type": "string",
+      "default": "mid",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-IMPACT-SLAM",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.0.params.distPx",
+      "type": "number",
+      "default": 1300,
+      "label": "distPx",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.0.params.squash",
+      "type": "number",
+      "default": 1.5,
+      "label": "squash",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.0.params.bounce",
+      "type": "number",
+      "default": 1.4,
+      "label": "bounce",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 8,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 24,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.1.recipeId",
+      "type": "string",
+      "default": "R-SHAKE-HARD",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.1.params.distPx",
+      "type": "number",
+      "default": 8,
+      "label": "distPx",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.1.params.rotDeg",
+      "type": "number",
+      "default": 1,
+      "label": "rotDeg",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.1.startAnchor",
+      "type": "number",
+      "default": 8,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.1.durFrames",
+      "type": "number",
+      "default": 8,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.19.recipe.uses.1.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.content.fill",
+      "type": "string",
+      "default": "#c9c1ae",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.content.w",
+      "type": "number",
+      "default": 820,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.content.h",
+      "type": "number",
+      "default": 520,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.content.radius",
+      "type": "number",
+      "default": 4,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.layout.y",
+      "type": "number",
+      "default": -20,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.layout.z",
+      "type": "number",
+      "default": 1,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.layout.rotation",
+      "type": "number",
+      "default": -6,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.20.layout.layer",
+      "type": "string",
+      "default": "mid",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.content.fill",
+      "type": "string",
+      "default": "#8f8878",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.content.w",
+      "type": "number",
+      "default": 574,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.content.h",
+      "type": "number",
+      "default": 260,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.content.radius",
+      "type": "number",
+      "default": 4,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.layout.x",
+      "type": "number",
+      "default": -98.39999999999999,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.layout.y",
+      "type": "number",
+      "default": 63.2,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.layout.z",
+      "type": "number",
+      "default": 2,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.layout.rotation",
+      "type": "number",
+      "default": -6,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.layout.opacity",
+      "type": "number",
+      "default": 0.9,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.21.layout.layer",
+      "type": "string",
+      "default": "mid",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.content.text",
+      "type": "string",
+      "default": "PHOTO",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.content.fontSize",
+      "type": "number",
+      "default": 36,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.content.color",
+      "type": "string",
+      "default": "#12141a",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.content.fontWeight",
+      "type": "number",
+      "default": 600,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.content.letterSpacing",
+      "type": "number",
+      "default": 6,
+      "label": "letterSpacing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.layout.x",
+      "type": "number",
+      "default": -356,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.layout.y",
+      "type": "number",
+      "default": -246,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.layout.z",
+      "type": "number",
+      "default": 3,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.layout.opacity",
+      "type": "number",
+      "default": 0.75,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.22.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.content.fill",
+      "type": "string",
+      "default": "#000000",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.content.w",
+      "type": "number",
+      "default": 860,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.content.h",
+      "type": "number",
+      "default": 60,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.content.radius",
+      "type": "number",
+      "default": 6,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.layout.x",
+      "type": "number",
+      "default": 10,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.layout.y",
+      "type": "number",
+      "default": 260,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.layout.opacity",
+      "type": "number",
+      "default": 0.18,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-FADE-UP-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.recipe.uses.0.params.distPx",
+      "type": "number",
+      "default": 0,
+      "label": "distPx",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 14,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 8,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.23.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.content.text",
+      "type": "string",
+      "default": "带 22px 白边 · 6° 旋转 · 落地回弹",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.content.fontSize",
+      "type": "number",
+      "default": 20,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.content.color",
+      "type": "string",
+      "default": "#7a7568",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.content.fontWeight",
+      "type": "number",
+      "default": 700,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.content.letterSpacing",
+      "type": "number",
+      "default": 5,
+      "label": "letterSpacing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.layout.y",
+      "type": "number",
+      "default": 320,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-TYPE-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.recipe.uses.0.params.caret",
+      "type": "number",
+      "default": 0,
+      "label": "caret",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 0,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 42,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.24.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.content.fill",
+      "type": "string",
+      "default": "#15161a",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.content.w",
+      "type": "number",
+      "default": 340,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.content.h",
+      "type": "number",
+      "default": 46,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.content.radius",
+      "type": "number",
+      "default": 23,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.layout.x",
+      "type": "number",
+      "default": -720,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.layout.y",
+      "type": "number",
+      "default": -350,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.layout.opacity",
+      "type": "number",
+      "default": 0.95,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-POP-SPRING",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.recipe.uses.0.params.from",
+      "type": "number",
+      "default": 0.3,
+      "label": "from",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.recipe.uses.0.params.overshoot",
+      "type": "number",
+      "default": 1.4,
+      "label": "overshoot",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 26,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 14,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.25.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.content.text",
+      "type": "string",
+      "default": "C03 / SLAM",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.content.fontSize",
+      "type": "number",
+      "default": 18,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.content.color",
+      "type": "string",
+      "default": "#12141a",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.content.fontWeight",
+      "type": "number",
+      "default": 700,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.content.letterSpacing",
+      "type": "number",
+      "default": 4,
+      "label": "letterSpacing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.layout.x",
+      "type": "number",
+      "default": -720,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.layout.y",
+      "type": "number",
+      "default": -351,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.layout.opacity",
+      "type": "number",
+      "default": 0.95,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-TYPE-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.recipe.uses.0.params.caret",
+      "type": "number",
+      "default": 0,
+      "label": "caret",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 22,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 20,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.26.recipe.uses.0.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    }
+  ],
+  "author": "JiMuMG",
+  "license": "MIT",
+  "version": "1.0.0",
+  "preview": "preview.jpg",
+  "tags": [
+    "片段预设",
+    "图像",
+    "成片",
+    "≤3s"
+  ]
+}

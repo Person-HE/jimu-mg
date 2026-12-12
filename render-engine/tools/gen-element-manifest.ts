@@ -4,10 +4,24 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
-import { allElements } from "../elements/registry";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(HERE, "../../fx-kit/element-types.json");
+
+// 注册表里存在跨项目引用的自定义元素（真源可能不在本机），静态 import 会整表崩掉。
+// 这里改成动态导入：失败时保留上一份 element-types.json 并告警，不阻断 build。
+let allElements: () => Array<any>;
+try {
+  ({ allElements } = await import("../elements/registry"));
+} catch (e) {
+  const msg = (e as Error).message.split("\n")[0];
+  if (fs.existsSync(OUT)) {
+    console.warn(`[warn] 元素注册表加载失败，沿用现有 element-types.json：${msg}`);
+    process.exit(0);
+  }
+  console.error(`[err] 元素注册表加载失败且无历史产物：${msg}`);
+  process.exit(1);
+}
 
 interface ManifestEntry {
   type: string;

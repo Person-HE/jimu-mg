@@ -3,6 +3,7 @@ import express from "express";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { readProject, mutate, type MutateOp } from "./store.js";
+import { commitUndo, snapshotCurrent, undo, redo, undoStatus } from "./undo.js";
 import { findRepoRoot } from "./paths.js";
 import { previewFrame, exportVideo, loadBakes } from "./render.js";
 import { bakeElement } from "./bake.js";
@@ -10,6 +11,11 @@ import { checkProject, renderCheck } from "../../qc/project-check.js";
 import { fxCheck, loadCards } from "../../qc/fx-check.js";
 import { fxVerify } from "../../qc/fx-verify.js";
 import { newProject } from "../../schema/mg-project.js";
+import {
+  listTemplates, getTemplate, createTemplate, updateTemplate, deleteTemplate,
+  applyProjectTemplate, applyElementTemplate, applyEffectTemplate, extractParams, type TplParam,
+} from "./template.js";
+import { createEffect, savePreset, type CreateEffectInput } from "./fx-create.js";
 
 const FX_KIT_DIR = path.join(findRepoRoot(), "fx-kit");
 
@@ -94,10 +100,32 @@ export function buildApp() {
       return;
     }
     try {
-      res.json(mutate(dir, baseRevision, ops));
+      const before = snapshotCurrent(path.resolve(dir));
+      const result = mutate(dir, baseRevision, ops);
+      if (result.ok && before) commitUndo(path.resolve(dir), before);
+      res.json(result);
     } catch (e) {
       res.status(400).json({ ok: false, revision: -1, errors: [(e as Error).message] });
     }
+  });
+
+  // ---- undo / redo（快照栈，覆盖所有 server 事务写） ----
+  app.post("/project/undo", (req, res) => {
+    const { dir } = req.body as { dir: string };
+    if (!dir) { res.status(400).json({ ok: false, error: "缺 dir" }); return; }
+    res.json(undo(path.resolve(dir)));
+  });
+
+  app.post("/project/redo", (req, res) => {
+    const { dir } = req.body as { dir: string };
+    if (!dir) { res.status(400).json({ ok: false, error: "缺 dir" }); return; }
+    res.json(redo(path.resolve(dir)));
+  });
+
+  app.get("/project/undo-status", (req, res) => {
+    const dir = String(req.query.dir ?? "");
+    if (!dir) { res.status(400).json({ ok: false, error: "缺 dir" }); return; }
+    res.json({ ok: true, ...undoStatus(path.resolve(dir)) });
   });
 
   app.post("/project/check", (req, res) => {
@@ -137,28 +165,62 @@ export function buildApp() {
     }
   });
 
+  // ---- 转场卡（scene.bridge.recipeId 的来源，效果库「转场」分类用） ----
+  app.get("/transitions/list", (_req, res) => {
+    const dir = path.join(findRepoRoot(), "fx-kit", "transitions", "cards");
+    const out: Array<{ id: string; meaning?: string; durFrames?: number }> = [];
+    try {
+      for (const f of fs.readdirSync(dir)) {
+        if (!f.endsWith(".json")) continue;
+        try {
+          const c = JSON.parse(fs.readFileSync(path.join(dir, f), "utf-8")) as { id: string; meaning?: string; durFrames?: number };
+          out.push({ id: c.id, meaning: c.meaning, durFrames: c.durFrames });
+        } catch { /* 坏卡跳过 */ }
+      }
+      out.sort((a, b) => a.id.localeCompare(b.id));
+      res.json({ ok: true, transitions: out });
+    } catch (e) {
+      res.json({ ok: false, transitions: out, error: (e as Error).message });
+    }
+  });
+
   // ---- 项目管理 ----
+  // 支持两种布局：projects/<name>/project.json（根级），
+  // projects/<group>/<name>/project.json（分组，如 fx-presets / fx-frags / fx-films）。
   app.get("/projects/list", (_req, res) => {
     const root = path.join(findRepoRoot(), "projects");
-    const out: Array<{ dir: string; name: string; revision: number; size: string; fps: number; dur: number }> = [];
+    type Row = { dir: string; name: string; group: string; revision: number; size: string; fps: number; dur: number };
+    const out: Row[] = [];
+    const read = (dir: string, group: string) => {
+      const pj = path.join(dir, "project.json");
+      if (!fs.existsSync(pj)) return;
+      try {
+        const p = JSON.parse(fs.readFileSync(pj, "utf-8")) as {
+          revision: number; meta: { name: string; width: number; height: number; fps: number; durationInFrames: number };
+        };
+        out.push({
+          dir,
+          name: p.meta.name,
+          group,
+          revision: p.revision,
+          size: `${p.meta.width}x${p.meta.height}`,
+          fps: p.meta.fps,
+          dur: p.meta.durationInFrames,
+        });
+      } catch { /* 坏项目跳过 */ }
+    };
     try {
       for (const d of fs.readdirSync(root)) {
-        const pj = path.join(root, d, "project.json");
-        if (!fs.existsSync(pj)) continue;
-        try {
-          const p = JSON.parse(fs.readFileSync(pj, "utf-8")) as {
-            revision: number; meta: { name: string; width: number; height: number; fps: number; durationInFrames: number };
-          };
-          out.push({
-            dir: path.join(root, d),
-            name: p.meta.name,
-            revision: p.revision,
-            size: `${p.meta.width}x${p.meta.height}`,
-            fps: p.meta.fps,
-            dur: p.meta.durationInFrames,
-          });
-        } catch { /* 坏项目跳过 */ }
+        const full = path.join(root, d);
+        let isDir = false;
+        try { isDir = fs.statSync(full).isDirectory(); } catch { continue; }
+        if (!isDir) continue;
+        if (fs.existsSync(path.join(full, "project.json"))) { read(full, ""); continue; }
+        let subs: string[] = [];
+        try { subs = fs.readdirSync(full); } catch { continue; }
+        for (const s of subs) read(path.join(full, s), d);
       }
+      out.sort((a, b) => (a.group === b.group ? a.name.localeCompare(b.name, "zh") : a.group.localeCompare(b.group)));
       res.json({ ok: true, projects: out });
     } catch (e) {
       res.json({ ok: true, projects: out, note: (e as Error).message });
@@ -259,6 +321,18 @@ export function buildApp() {
     }
   });
 
+  app.post("/audio/analyze", (req, res) => {
+    const { dir, trackId } = req.body as { dir: string; trackId?: string };
+    try {
+      import("../../audio-pipeline/analyze.js").then(({ analyzeTrack }) => {
+        const r = analyzeTrack(path.resolve(dir), trackId ?? "au-bgm");
+        res.json({ ...r, ok: true });
+      }).catch((e) => res.status(500).json({ ok: false, error: (e as Error).message }));
+    } catch (e) {
+      res.status(500).json({ ok: false, error: (e as Error).message });
+    }
+  });
+
   app.get("/preview/file", (req, res) => {
     const f = String(req.query.f ?? "");
     if (!f || f.includes("..")) { res.status(400).end(); return; }
@@ -290,6 +364,91 @@ export function buildApp() {
     } catch (e) {
       res.status(500).json({ ok: false, error: (e as Error).message });
     }
+  });
+
+  // ================= 模板层（templates/ 真源） =================
+  app.get("/templates/list", (_req, res) => {
+    res.json({ ok: true, templates: listTemplates() });
+  });
+
+  app.get("/templates/get", (req, res) => {
+    const id = String(req.query.id ?? "");
+    const r = getTemplate(id);
+    if (!r.ok) { res.status(404).json({ ok: false, error: r.error }); return; }
+    res.json({ ok: true, template: r.template });
+  });
+
+  app.post("/templates/create", (req, res) => {
+    const { name, type, payload, category, description, author, license, version, tags, sourceDir } = req.body as {
+      name?: string; type?: "project" | "element" | "effect"; payload?: Record<string, unknown>;
+      category?: string; description?: string; author?: string; license?: string; version?: string;
+      tags?: string[]; sourceDir?: string;
+    };
+    const r = createTemplate({ name: name ?? "", type: type ?? "project", payload: payload ?? {}, category, description, author, license, version, tags, sourceDir });
+    res.json(r.ok ? { ok: true, id: r.id, warnings: r.errors } : { ok: false, errors: r.errors });
+  });
+
+  app.post("/templates/update", (req, res) => {
+    const { id, name, category, description, author, license, version, tags, params, rescan } = req.body as {
+      id?: string; name?: string; category?: string; description?: string; author?: string;
+      license?: string; version?: string; tags?: string[]; params?: TplParam[]; rescan?: boolean;
+    };
+    if (!id) { res.status(400).json({ ok: false, errors: ["缺 id"] }); return; }
+    const r = updateTemplate(id, { name, category, description, author, license, version, tags, params, rescan });
+    res.json(r.ok ? { ok: true } : { ok: false, errors: r.errors });
+  });
+
+  app.post("/templates/delete", (req, res) => {
+    const { id } = req.body as { id?: string };
+    const r = deleteTemplate(id ?? "");
+    res.json(r.ok ? { ok: true } : { ok: false, error: r.error });
+  });
+
+  app.post("/templates/extract", (req, res) => {
+    const { payload, type } = req.body as { payload?: Record<string, unknown>; type?: "project" | "element" | "effect" };
+    if (!payload) { res.status(400).json({ ok: false, error: "缺 payload" }); return; }
+    res.json({ ok: true, params: extractParams(payload, type ?? "project") });
+  });
+
+  app.post("/templates/apply/project", (req, res) => {
+    const { id, name, set } = req.body as { id?: string; name?: string; set?: Record<string, unknown> };
+    if (!id || !name) { res.status(400).json({ ok: false, errors: ["缺 id/name"] }); return; }
+    const r = applyProjectTemplate(id, name, set ?? {});
+    res.json(r.ok ? { ok: true, dir: r.dir, warnings: r.errors } : { ok: false, errors: r.errors });
+  });
+
+  app.post("/templates/apply/element", (req, res) => {
+    const { id, dir, elementId, sceneId, x, y, set } = req.body as {
+      id?: string; dir?: string; elementId?: string; sceneId?: string; x?: number; y?: number; set?: Record<string, unknown>;
+    };
+    if (!id || !dir) { res.status(400).json({ ok: false, errors: ["缺 id/dir"] }); return; }
+    const r = applyElementTemplate(id, path.resolve(dir), { elementId, sceneId, x, y, set });
+    res.json(r.ok ? { ok: true, elementId: r.elementId, warnings: r.errors } : { ok: false, errors: r.errors });
+  });
+
+  app.post("/templates/apply/effect", (req, res) => {
+    const { id, dir, elementId, startAnchor, sceneId, set } = req.body as {
+      id?: string; dir?: string; elementId?: string; startAnchor?: number; sceneId?: string; set?: Record<string, unknown>;
+    };
+    if (!id || !dir || !elementId) { res.status(400).json({ ok: false, errors: ["缺 id/dir/elementId"] }); return; }
+    const r = applyEffectTemplate(id, path.resolve(dir), elementId, { startAnchor, sceneId, set });
+    res.json(r.ok ? { ok: true } : { ok: false, errors: r.errors });
+  });
+
+  // ================= 动效向导 / 保存预设 =================
+  app.post("/fx/create", async (req, res) => {
+    try {
+      const r = await createEffect(req.body as CreateEffectInput);
+      res.json(r);
+    } catch (e) {
+      res.status(500).json({ ok: false, errors: [(e as Error).message], steps: [] });
+    }
+  });
+
+  app.post("/fx/save-preset", (req, res) => {
+    const { recipeId, presetName, params } = req.body as { recipeId?: string; presetName?: string; params?: Record<string, unknown> };
+    if (!recipeId || !presetName) { res.status(400).json({ ok: false, errors: ["缺 recipeId/presetName"], steps: [] }); return; }
+    res.json(savePreset(recipeId, presetName, params ?? {}));
   });
 
   return app;

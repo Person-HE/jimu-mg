@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贡献模板 · 积木MG</title>
+<meta name="description" content="把一套可参数化的动效模板提交到积木MG：模板包结构、参数规范、预览图、校验命令与 PR 审核清单。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="contribute">
+<div id="site-header"></div>
+
+<main>
+  <section class="section-tight" style="padding-top:44px">
+    <div class="wrap">
+      <div class="eyebrow">Contribute</div>
+      <h1 style="font-size:clamp(32px,5vw,54px);margin-bottom:10px">上传一套模板，<br>让所有人直接能用</h1>
+      <p class="lead">模板是数据，不是截图。一个 <code>template.json</code>、一张真实 <code>preview.jpg</code>、几条校验命令，就能开 PR。合并后自动进入模板库和演示站。</p>
+      <div class="row" style="margin-top:22px">
+        <a class="btn btn-primary" href="https://github.com/Person-HE/jimu-mg/fork" target="_blank" rel="noreferrer">Fork 仓库 →</a>
+        <a class="btn" href="https://github.com/Person-HE/jimu-mg/issues/new?template=template-submission.yml" target="_blank" rel="noreferrer">用 Issue 提交</a>
+        <a class="btn btn-ghost" href="https://github.com/Person-HE/jimu-mg/blob/main/docs/TEMPLATE-SPEC.md" target="_blank" rel="noreferrer">完整规范 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <h2>三种贡献方式</h2>
+      <div class="grid g3">
+        <article class="card card-accent">
+          <div class="card-icon">TPL</div>
+          <h3>模板（门槛最低）</h3>
+          <p>一套可参数化的 project / element / effect。适合把你已经调好的片头、数据卡、标题条分享出来。</p>
+          <p class="mono" style="font-size:11px;color:var(--accent)">templates/&lt;id&gt;/template.json</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">FX</div>
+          <h3>效果 / 元素（代码）</h3>
+          <p>一个 Remotion 动效实现或元素组件。必须走 <code>fx from-code</code> / <code>element from-code</code> 十步闸。</p>
+          <p class="mono" style="font-size:11px;color:var(--accent)">mg fx from-code …</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">CORE</div>
+          <h3>核心代码 / 文档</h3>
+          <p>CLI、渲染树、物理、站点、文档。先开 Issue 对齐方向，再 PR；大改动不要直接提。</p>
+          <p class="mono" style="font-size:11px;color:var(--accent)">Issue → PR</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="grid g2" style="gap:40px;align-items:start">
+        <div>
+          <div class="eyebrow">Package</div>
+          <h2>模板包长什么样</h2>
+          <div class="code-wrap"><button class="copy-btn">复制</button><pre><code>templates/tpl-my-opener-a1b2/
+  template.json      # 必需：payload + params[] + 元数据
+  preview.jpg        # 必需：真实渲染，768×432，&lt;400KB
+  assets/            # 可选：图片/视频/音频/字体
+    logo.png
+  README.md          # 可选：用法与素材授权</code></pre></div>
+          <p>目录名必须等于 <code>template.json.id</code>。素材路径只能写 <code>assets/...</code>，不允许绝对路径或 <code>..</code>。</p>
+          <div class="code-wrap"><button class="copy-btn">复制</button><pre><code>{
+  "schemaVersion": "mg-template/1",
+  "id": "tpl-my-opener-a1b2",
+  "name": "我的片头",
+  "type": "project",
+  "category": "完整模板",
+  "description": "两镜冲击片头，改标题即可用",
+  "author": "你的名字",
+  "license": "MIT",
+  "version": "1.0.0",
+  "tags": ["片头", "冲击", "1080p"],
+  "preview": "preview.jpg",
+  "payload": { "...": "..." },
+  "params": [ "...": "..." ]
+}</code></pre></div>
+        </div>
+
+        <div>
+          <div class="eyebrow">Step by step</div>
+          <h2>五步提交</h2>
+          <div class="steps">
+            <div class="step"><h4>Fork + 本地跑起来</h4><p><code>npm ci && npm run build</code>，确认 CLI 可用。</p></div>
+            <div class="step"><h4>从项目沉淀 / 生成 payload</h4><p><code>mg template create --from-project …</code> 或 <code>--file payload.json</code>。</p></div>
+            <div class="step"><h4>生成真实预览图</h4><p><code>npm run site:thumbs -- --id &lt;tplId&gt;</code>，检查画面主体清晰、不是黑帧。</p></div>
+            <div class="step"><h4>校验 + 建索引</h4><p><code>mg template verify</code> → <code>lint</code> → <code>index</code>，CI 也会跑。</p></div>
+            <div class="step"><h4>开 PR</h4><p>只提交 <code>templates/&lt;id&gt;/</code> 与 <code>templates/index.json</code>，填 PR 模板里的清单。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <h2>完整命令</h2>
+      <div class="code-wrap"><button class="copy-btn">复制</button><pre><code># 1) 从现有项目沉淀（最稳）
+node --import tsx cli/mg.ts template create \
+  --name "我的片头" --type project \
+  --from-project projects/demo \
+  --category "完整模板" \
+  --author "你的名字" --license "MIT" \
+  --tags "片头,品牌,冲击"
+
+# 2) 真实预览图
+npm run site:thumbs -- --id &lt;tplId&gt;
+
+# 3) 校验 + 重建索引
+node --import tsx cli/mg.ts template verify --id &lt;tplId&gt;
+node --import tsx cli/mg.ts template lint --id &lt;tplId&gt;
+node --import tsx cli/mg.ts template index
+
+# 4) 导出模板包（可选，方便分享）
+node --import tsx cli/mg.ts template export \
+  --id &lt;tplId&gt; --out dist/tpl-bundles
+
+# 5) 站点/CI 自检
+npm run template:check
+npm run site:build</code></pre></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="grid g2" style="gap:40px;align-items:start">
+        <div>
+          <h2>元数据怎么填</h2>
+          <table class="cmd-table">
+            <thead><tr><th>字段</th><th></th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>type</td><td>必填</td><td>project / element / effect</td></tr>
+              <tr><td>category</td><td>建议</td><td>完整成片 / 完整模板 / 片段预设 / 元素 / 动效</td></tr>
+              <tr><td>author</td><td>建议</td><td>画廊署名</td></tr>
+              <tr><td>license</td><td>建议</td><td>模板与素材授权；第三方素材写清来源</td></tr>
+              <tr><td>tags</td><td>建议</td><td>3–8 个检索词</td></tr>
+              <tr><td>params</td><td>自动</td><td>由 payload 全量扫描生成，不要手写</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h2>审核看什么</h2>
+          <ul>
+            <li>预览图是真实渲染，主体清晰，不是黑帧/设计稿。</li>
+            <li>参数能覆盖主要文案、颜色、尺寸、时序，不是“参数很多但改了没变化”。</li>
+            <li>没有绝对路径、私有素材、未授权字体/音乐。</li>
+            <li><code>template verify</code> 0 失效路径，<code>lint</code> 0 error。</li>
+            <li>与现有模板不重复；同名/同结构会被要求合并或改名。</li>
+            <li><code>templates/index.json</code> 已更新。</li>
+          </ul>
+          <div class="note">不确定能不能过？先开一个模板提交 Issue，附上模板包和预览图，维护者会先给方向，不用等 PR。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card card-accent" style="padding:30px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center">
+        <div style="max-width:720px">
+          <h2 style="margin-bottom:8px">没有模板，也可以先贡献一个场景</h2>
+          <p style="margin:0">告诉我们你想做什么：品牌片头、数据年报、课程章节、电商详情、人物访谈…… 我们会把它拆成模板结构，和你一起把它做成可复用的积木。</p>
+        </div>
+        <div class="row">
+          <a class="btn btn-primary" href="https://github.com/Person-HE/jimu-mg/issues/new?template=template-submission.yml" target="_blank" rel="noreferrer">提交模板想法 →</a>
+          <a class="btn" href="https://github.com/Person-HE/jimu-mg/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">贡献指南 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script type="module" src="./assets/site.js"></script>
+</body>
+</html>

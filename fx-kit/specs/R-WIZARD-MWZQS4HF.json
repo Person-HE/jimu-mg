@@ -1,0 +1,90 @@
+{
+  "recipe": "R-WIZARD-MWZQS4HF",
+  "dur": 40,
+  "params": {
+    "ampPx": 240
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    10,
+    24,
+    39
+  ],
+  "expected": [
+    {
+      "dx": 240,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 50%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
+    },
+    {
+      "dx": 101.25,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 50%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
+    },
+    {
+      "dx": 15.360000000000014,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 50%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
+    },
+    {
+      "dx": 0.0037499999999912603,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": "50% 50%",
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
+    }
+  ]
+}

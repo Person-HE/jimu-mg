@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-PAGE-TURN",
+  "meaning": "翻页：左边轴 rotateY -92→0+亮度+内阴影",
+  "durFrames": 26
+}

@@ -1,0 +1,67 @@
+{
+  "recipe": "R-STICKER-PUNCH",
+  "dur": 30,
+  "params": {
+    "overshoot": 0.6499999999999999,
+    "wobbleDeg": 7
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    7,
+    18,
+    29
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.55,
+      "scaleY": 0.55,
+      "rot": 0,
+      "opacity": 0,
+      "filter": "",
+      "overlay": "sticker",
+      "overlayAmount": 0.6499999999999999,
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.1030124412879068,
+      "scaleY": 1.1030124412879068,
+      "rot": -2.3991735952486732,
+      "opacity": 1,
+      "filter": "",
+      "overlay": "sticker",
+      "overlayAmount": 0.6499999999999999,
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 0.9801320832088,
+      "scaleY": 0.9801320832088,
+      "rot": -0.6229196896934505,
+      "opacity": 1,
+      "filter": "",
+      "overlay": "sticker",
+      "overlayAmount": 0.6499999999999999,
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1.0022093521071236,
+      "scaleY": 1.0022093521071236,
+      "rot": -0.14542072124031183,
+      "opacity": 1,
+      "filter": "",
+      "overlay": "sticker",
+      "overlayAmount": 0.6499999999999999,
+      "origin": "50% 50%"
+    }
+  ]
+}

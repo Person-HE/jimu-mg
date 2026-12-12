@@ -1,0 +1,91 @@
+{
+  "recipe": "R-CHAR-GLITCH",
+  "dur": 28,
+  "params": {
+    "amount": 23,
+    "stagger": 0.275
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    7,
+    16,
+    27
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "glitch",
+        "progress": 0,
+        "stagger": 0.275,
+        "amount": 23,
+        "seed": 17
+      },
+      "overlay": "glitch",
+      "overlayAmount": 0.35
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "glitch",
+        "progress": 0.7626953125,
+        "stagger": 0.275,
+        "amount": 23,
+        "seed": 17
+      },
+      "overlay": "glitch",
+      "overlayAmount": 0.35
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "glitch",
+        "progress": 0.9855417385613138,
+        "stagger": 0.275,
+        "amount": 23,
+        "seed": 17
+      },
+      "overlay": "glitch",
+      "overlayAmount": 0.35
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "charFx": {
+        "mode": "glitch",
+        "progress": 0.99999994189549,
+        "stagger": 0.275,
+        "amount": 23,
+        "seed": 17
+      },
+      "overlay": "glitch",
+      "overlayAmount": 0.35
+    }
+  ]
+}

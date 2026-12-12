@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-IMPACT-SLAM",
+  "name": "重物砸落",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 18,
+    "max": 42
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "重物加速砸落、触地压扁回弹；标题/卡片最高冲击入场",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-IMPACT-SLAM",
+  "requiredParams": [
+    {
+      "name": "distPx",
+      "range": {
+        "lo": 400,
+        "hi": 1600
+      },
+      "spec": "distPx（400~1600）"
+    },
+    {
+      "name": "squash",
+      "range": {
+        "lo": 0.2,
+        "hi": 2
+      },
+      "spec": "squash（0.2~2）"
+    },
+    {
+      "name": "bounce",
+      "range": {
+        "lo": 0.2,
+        "hi": 2
+      },
+      "spec": "bounce（0.2~2）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "distPx": 400,
+      "squash": 0.2,
+      "bounce": 0.2
+    },
+    "standard": {
+      "distPx": 1000,
+      "squash": 1.1,
+      "bounce": 1.1
+    },
+    "heavy": {
+      "distPx": 1600,
+      "squash": 2,
+      "bounce": 2
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

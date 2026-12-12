@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-LIGHT-BURN",
+  "meaning": "光烧过曝：白场从中心烧穿再回落",
+  "durFrames": 20
+}

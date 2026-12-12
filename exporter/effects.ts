@@ -1,6 +1,7 @@
 // exporter/effects.ts — 效果包导出：@jmg/effects npm 包（外部 Remotion 项目直接 import）。
 // 前置闸：fx check + fx verify 必须 PASS，否则阻断导出。
-// 产物：dist/index.js（esm，react/remotion 外部化）+ src 拷贝 + package.json + README + recipes。
+// 产物：dist/index.js（esm，react/remotion 外部化，zod 打入）+ dist/index.d.ts + src 拷贝 +
+//       src/schemas.ts（参数 zod 防线）+ package.json + README + recipes。
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fxCheck } from "../qc/fx-check.js";
@@ -12,6 +13,80 @@ export interface ExportResult {
   errors: string[];
   dir?: string;
   count?: number;
+}
+
+/** 配方卡参数（loadCards 返回的卡中本导出只消费这些字段）。 */
+interface CardParam {
+  name: string;
+  range?: { lo: number; hi: number };
+  enum?: string[];
+  spec?: string;
+}
+
+/** 生成 src/schemas.ts：每张配方卡 requiredParams → zod schema（外部消费方防线）。 */
+function genSchemasTs(cards: Map<string, { id: string; requiredParams: CardParam[] }>): string {
+  const lines: string[] = [
+    "// src/schemas.ts — 由 exporter/effects.ts 自动生成：配方卡 requiredParams → zod 参数 schema。",
+    "// 防线用法：调 compute 前先 SCHEMAS[id].parse(params)，缺参/越界/非法枚举立即 throw ZodError。",
+    'import { z } from "zod";',
+    "",
+    "export const SCHEMAS: Record<string, z.ZodTypeAny> = {",
+  ];
+  for (const [id, card] of cards) {
+    const fields = card.requiredParams.map((p) => {
+      const key = JSON.stringify(p.name);
+      if (p.range) return `${key}: z.number().min(${p.range.lo}).max(${p.range.hi})`;
+      if (p.enum) return `${key}: z.enum(${JSON.stringify(p.enum)} as [string, ...string[]])`;
+      return `${key}: z.unknown()`;
+    });
+    lines.push(`  ${JSON.stringify(id)}: z.object({ ${fields.join(", ")} }),`);
+  }
+  lines.push("};", "");
+  return lines.join("\n");
+}
+
+/** dist/index.d.ts — 消费方类型声明（Patch 字段与 fx-kit/core/compose.ts 保持同步）。 */
+function genIndexDts(cardCount: number): string {
+  return `// dist/index.d.ts — @jmg/effects 类型声明（由 exporter/effects.ts 生成，勿手改）。
+// Patch 字段出处：fx-kit/core/compose.ts（全库唯一出处，改动需同步此处）。
+
+export interface Patch {
+  dx: number;
+  dy: number;
+  scaleX: number;
+  scaleY: number;
+  rot: number;
+  opacity: number;
+  filter: string;
+  origin: string | null;
+  strokeWidthDelta: number;
+  revealChars: number | null;
+  value: string | null;
+  svgDef: string | null;
+}
+
+export interface EffectDef {
+  id: string;
+  compute: (
+    frame: number,
+    start: number,
+    dur: number,
+    params: Record<string, unknown>,
+    ctx?: Record<string, unknown>,
+  ) => Patch;
+  sim?: boolean;
+  simulate?: (params: Record<string, unknown>, ctx: Record<string, unknown>) => unknown;
+}
+
+/** 全部 ${cardCount} 条效果的注册表（id → 效果定义）。 */
+export declare const MOTION_KIT: Record<string, EffectDef>;
+
+/** 每个效果的参数 zod schema（防线：SCHEMAS[id].parse(params) 越界即 throw）。 */
+export declare const SCHEMAS: Record<string, import("zod").ZodTypeAny>;
+
+declare const _default: Record<string, EffectDef>;
+export default _default;
+`;
 }
 
 export async function exportEffectsPackage(outDir: string, repoRoot: string): Promise<ExportResult> {
@@ -47,19 +122,47 @@ export async function exportEffectsPackage(outDir: string, repoRoot: string): Pr
     }
   }
 
-  // bundle（esbuild，react/remotion/three 外部化）
+  // 生成参数 schema 源（随包分发，外部可读可查）
+  fs.writeFileSync(path.join(outDir, "src", "schemas.ts"), genSchemasTs(cards), "utf-8");
+
+  // bundle（esbuild，react/remotion/three 外部化；zod 打入包内，消费方零额外依赖）
+  // entry 用临时文件：同时导出 MOTION_KIT（registry）+ SCHEMAS（本包生成物）+ default。
   const { build } = await import("esbuild");
-  await build({
-    entryPoints: [path.join(repoRoot, "fx-kit", "impl", "registry.ts")],
-    outfile: path.join(outDir, "dist", "index.js"),
-    bundle: true,
-    format: "esm",
-    platform: "browser",
-    external: ["react", "react-dom", "remotion", "three", "@react-three/fiber", "@react-three/postprocessing"],
-    jsx: "automatic",
-    sourcemap: false,
-    logLevel: "silent",
-  });
+  const relRegistry = path
+    .relative(path.join(outDir, "src"), path.join(repoRoot, "fx-kit", "impl", "registry.ts"))
+    .split(path.sep)
+    .join("/");
+  const registrySpec = relRegistry.startsWith(".") ? relRegistry : "./" + relRegistry;
+  const tmpEntry = path.join(outDir, "src", "_entry.ts");
+  fs.writeFileSync(
+    tmpEntry,
+    [
+      `import { MOTION_KIT } from ${JSON.stringify(registrySpec)};`,
+      `import { SCHEMAS } from "./schemas";`,
+      `export { MOTION_KIT, SCHEMAS };`,
+      `export default MOTION_KIT;`,
+      "",
+    ].join("\n"),
+    "utf-8",
+  );
+  try {
+    await build({
+      entryPoints: [tmpEntry],
+      outfile: path.join(outDir, "dist", "index.js"),
+      bundle: true,
+      format: "esm",
+      platform: "browser",
+      // entry 落在 outDir（可能在仓库外），zod 等依赖按仓库 node_modules 解析
+      nodePaths: [path.join(repoRoot, "node_modules")],
+      external: ["react", "react-dom", "remotion", "three", "@react-three/fiber", "@react-three/postprocessing"],
+      jsx: "automatic",
+      sourcemap: false,
+      logLevel: "silent",
+    });
+  } finally {
+    fs.rmSync(tmpEntry, { force: true });
+  }
+  fs.writeFileSync(path.join(outDir, "dist", "index.d.ts"), genIndexDts(cards.size), "utf-8");
 
   fs.writeFileSync(
     path.join(outDir, "package.json"),
@@ -71,6 +174,7 @@ export async function exportEffectsPackage(outDir: string, repoRoot: string): Pr
         description: "积木MG 效果库 — 任何 Remotion 项目直接 import 复用",
         main: "./dist/index.js",
         module: "./dist/index.js",
+        types: "./dist/index.d.ts",
         exports: { ".": "./dist/index.js" },
         peerDependencies: { react: ">=18", "react-dom": ">=18", remotion: ">=4.0" },
         files: ["dist", "src", "recipes"],
@@ -97,8 +201,25 @@ export async function exportEffectsPackage(outDir: string, repoRoot: string): Pr
       "// → { dx, dy, scaleX, scaleY, rot, opacity, filter, origin, ... }",
       "```",
       "",
+      "## 参数防线（SCHEMAS）",
+      "",
+      "每个效果的 requiredParams 已按配方卡生成 zod schema；上画面之前先 parse 一遍，",
+      "缺参 / 越界 / 非法枚举直接 throw ZodError，防止坏参数静默污染成片：",
+      "",
+      "```ts",
+      'import { MOTION_KIT, SCHEMAS } from "@jmg/effects";',
+      "",
+      'SCHEMAS["R-SLIDE-IN"].parse({ distPx: 200, dir: "left" }); // 通过',
+      'SCHEMAS["R-SLIDE-IN"].parse({ distPx: 9999, dir: "left" }); // throw：distPx 越界（区间 40~600）',
+      'SCHEMAS["R-SLIDE-IN"].parse({ distPx: 200, dir: "diagonal" }); // throw：dir 非法枚举',
+      "",
+      "const params = SCHEMAS[\"R-FADE-UP-IN\"].parse({ distPx: 90 }); // 先校验再求值",
+      "const patch = MOTION_KIT[\"R-FADE-UP-IN\"].compute(frame, 0, 24, params);",
+      "```",
+      "",
+      "",
       "## 依赖白名单",
-      "react / @remotion/* / three / @react-three/* — 效果零项目耦合，参数校验 schema 在 recipes/*.json。",
+      "react / @remotion/* / three / @react-three/* — 效果零项目耦合；参数校验 schema 已打进包内（SCHEMAS + src/schemas.ts），消费方无需 zod。",
     ].join("\n"),
     "utf-8",
   );

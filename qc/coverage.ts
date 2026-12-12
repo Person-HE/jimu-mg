@@ -10,6 +10,7 @@
 //      不承载进出场/在场动效语义，strict 闸不要求必填档（caps 消耗仍照常累计）
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { findRepoRoot } from "../schema/paths.js";
 import type { MgProject, RecipeUse } from "../schema/mg-project.js";
 import type { CheckResult, CheckLine } from "./project-check.js";
 
@@ -44,6 +45,23 @@ const CAMERA_TYPES = new Set(["camera", "3d_camera"]);
 // #22 工具件豁免档：字幕轨/混音轨不要求 enter/em/exit
 const UTILITY_TYPES = new Set(["caption-track", "audio-mix"]);
 
+/** 转场卡注册表（fx-kit/transitions/cards/，转场不走 MOTION_KIT/recipes）。 */
+function loadTransitionCardIds(): Set<string> {
+  const dir = path.join(findRepoRoot(), "fx-kit", "transitions", "cards");
+  const ids = new Set<string>();
+  if (!fs.existsSync(dir)) return ids;
+  for (const fn of fs.readdirSync(dir)) {
+    if (!fn.endsWith(".json")) continue;
+    try {
+      const doc = JSON.parse(fs.readFileSync(path.join(dir, fn), "utf-8")) as { id?: string };
+      if (doc.id) ids.add(doc.id);
+    } catch {
+      // 损坏卡：视同缺失，转场引用处会 FAIL 指名
+    }
+  }
+  return ids;
+}
+
 export function checkCoverage(project: MgProject, registry: Map<string, RecipeCard>): CheckResult {
   const lines: CheckLine[] = [];
   // 效果库就绪判定：注册表为空时 coverage 无从核对 → 明确 GAP，不算 PASS 也不假装
@@ -55,20 +73,30 @@ export function checkCoverage(project: MgProject, registry: Map<string, RecipeCa
   const filmUse = new Map<string, number>();
   const shotUse = new Map<string, number>();
   let fails = 0;
+  const transitionIds = loadTransitionCardIds();
 
   const useType = (u: RecipeUse): string | null => registry.get(u.recipeId)?.type ?? null;
 
   project.scenes.forEach((sc) => {
     const where = sc.id;
     // 规则1：镜级运镜或转场
-    const camTypes = sc.camera.uses.map(useType).filter((t): t is string => !!t);
-    const hasCam = camTypes.some((t) => CAMERA_TYPES.has(t));
-    const hasTr = sc.bridge.mode === "transition" && !!sc.bridge.recipeId;
-    if (hasCam || hasTr) {
-      lines.push({ level: "ok", msg: `${where}：镜级 ${hasCam ? "运镜" : "转场"} 已消费` });
+    // 转场必须能命中 fx-kit/transitions/cards/ 的卡；缺卡 FAIL 并指名
+    if (sc.bridge.mode === "transition") {
+      const rid = sc.bridge.recipeId ?? "";
+      if (rid && transitionIds.has(rid)) {
+        lines.push({ level: "ok", msg: `${where}：镜级转场 ${rid} 已消费（转场卡匹配）` });
+      } else {
+        lines.push({ level: "FAIL", msg: `${where}：转场卡缺失：${rid || "（bridge.recipeId 未填）"}（fx-kit/transitions/cards/ 无此卡）` });
+        fails++;
+      }
     } else {
-      lines.push({ level: "FAIL", msg: `${where}：镜级必填档缺失（无 camera/3d_camera 也无 tr）` });
-      fails++;
+      const camTypes = sc.camera.uses.map(useType).filter((t): t is string => !!t);
+      if (camTypes.some((t) => CAMERA_TYPES.has(t))) {
+        lines.push({ level: "ok", msg: `${where}：镜级运镜已消费` });
+      } else {
+        lines.push({ level: "FAIL", msg: `${where}：镜级必填档缺失（无 camera/3d_camera 也无 tr）` });
+        fails++;
+      }
     }
     for (const u of sc.camera.uses) shotUse.set(u.recipeId, (shotUse.get(u.recipeId) ?? 0) + 1);
 

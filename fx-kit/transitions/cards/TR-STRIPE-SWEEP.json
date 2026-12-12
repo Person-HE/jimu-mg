@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-STRIPE-SWEEP",
+  "meaning": "斜条纹扫入：45° 条带 mask 从细到宽铺满",
+  "durFrames": 18
+}

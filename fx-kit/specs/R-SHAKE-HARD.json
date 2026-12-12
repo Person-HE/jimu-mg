@@ -1,0 +1,59 @@
+{
+  "recipe": "R-SHAKE-HARD",
+  "dur": 24,
+  "params": {
+    "distPx": 22,
+    "rotDeg": 2.5
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    6,
+    14,
+    23
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 14.3,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "blur(0.00px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 1.9162763167351746,
+      "dy": 4.131694217623281,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": -0.5737722653911321,
+      "opacity": 1,
+      "filter": "blur(0.11px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": -1.59026497864726,
+      "dy": -0.676729681474068,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": -0.176139682358499,
+      "opacity": 1,
+      "filter": "blur(0.10px)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0.00042999506068856514,
+      "dy": 0.0005062741944291358,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0.00010715975450348571,
+      "opacity": 1,
+      "filter": "blur(0.00px)",
+      "origin": "50% 50%"
+    }
+  ]
+}

@@ -1,39 +1,50 @@
 node_modules/
-projects/*/out/
-projects/*/preview/
-projects/*/bake/
-projects/*/audio/
-projects/*/ops.log
-*.log
-.DS_Store
-
-# WebManager 自动补充：防止把依赖产物和本机密钥提交进仓库
 dist/
+dist-server/
 release/
-.env
-*.vault
-credentials*.json
-.venv/
-__pycache__/
-
-# --- repo hygiene (auto-added) ---
-node_modules/
-dist/
+release*/
 out/
 coverage/
 test-results/
-__pycache__/
-.venv/
+
+# 构建与缓存
 *.log
 *.map
+*.asar
+__pycache__/
+*.pyc
+.venv/
+.wrangler/
+.tmp/
+.DS_Store
+
+# 环境与密钥
 .env
 .env.*
 !.env.example
-release*/win-unpacked/
-*.asar
-.aiedit-public/
-.workbuddy/
-.trae/
-.dd/
-docs/
+*.vault
+credentials*.json
 
+# 本机实验项目：只保留可复现的 demo
+projects/*
+!projects/demo/
+!projects/README.md
+projects/demo/out/
+projects/demo/preview/
+projects/demo/ops.log
+
+# 站点构建产物（源文件在 site/，构建由 npm run site:build 生成）
+site/templates/
+site/assets/player.js
+site/assets/tpl/
+site/data/templates.json
+site/data/cli.json
+site/data/stats.json
+site/data/build.json
+
+# 内部一次性生成脚本（模板生成器源码不随仓库发布）
+tools/
+
+# 编辑器
+.idea/
+.vscode/

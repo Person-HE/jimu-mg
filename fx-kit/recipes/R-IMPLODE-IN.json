@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-IMPLODE-IN",
+  "name": "吸入出场",
+  "type": "exit",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 12,
+    "max": 30
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "缩小反向旋转+模糊淡出，被吸入感",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-IMPLODE-IN",
+  "requiredParams": [
+    {
+      "name": "toScale",
+      "range": {
+        "lo": 0.01,
+        "hi": 0.3
+      },
+      "spec": "toScale（0.01~0.3）"
+    },
+    {
+      "name": "rotDeg",
+      "range": {
+        "lo": 0,
+        "hi": 60
+      },
+      "spec": "rotDeg（0~60）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "toScale": 0.01,
+      "rotDeg": 0
+    },
+    "standard": {
+      "toScale": 0.155,
+      "rotDeg": 30
+    },
+    "heavy": {
+      "toScale": 0.3,
+      "rotDeg": 60
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

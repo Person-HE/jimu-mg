@@ -9,12 +9,84 @@
   "ctx": {
     "totalChars": 12
   },
-  "sim": true,
-  "frames": [],
+  "frames": [
+    0,
+    10,
+    24,
+    39
+  ],
   "expected": [
     {
-      "deterministic": true,
-      "firstFrameHash": "bd0ed918"
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": null,
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": null,
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": null,
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "",
+      "origin": null,
+      "strokeWidthDelta": 0,
+      "revealChars": null,
+      "value": null,
+      "svgDef": null,
+      "clip": null,
+      "charFx": null,
+      "overlay": null,
+      "overlayAmount": 0.6
     }
   ]
 }

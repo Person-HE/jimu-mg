@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-SHAKE-HARD",
+  "name": "强力震屏",
+  "type": "em",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 8,
+    "max": 24
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "高频衰减震屏+旋转，撞击/重音强调",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-SHAKE-HARD",
+  "requiredParams": [
+    {
+      "name": "distPx",
+      "range": {
+        "lo": 4,
+        "hi": 40
+      },
+      "spec": "distPx（4~40）"
+    },
+    {
+      "name": "rotDeg",
+      "range": {
+        "lo": 0,
+        "hi": 5
+      },
+      "spec": "rotDeg（0~5）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "distPx": 4,
+      "rotDeg": 0
+    },
+    "standard": {
+      "distPx": 22,
+      "rotDeg": 2.5
+    },
+    "heavy": {
+      "distPx": 40,
+      "rotDeg": 5
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

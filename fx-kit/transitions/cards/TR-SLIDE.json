@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-SLIDE",
+  "meaning": "右滑入场：整镜包裹层 translateX 100%→0（easeOutCubic）",
+  "durFrames": 24
+}

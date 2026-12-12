@@ -12,6 +12,12 @@
       <select id="proj-select" title="切换项目"></select>
       <button id="btn-proj-new" class="ghost" title="新建项目">＋</button>
     </div>
+    <div id="scene-ctl">
+      <select id="scene-select" title="切换场景（镜）"></select>
+      <input id="scene-dur" type="number" min="1" title="当前场景时长（帧）">
+      <button id="btn-scene-new" class="mini" title="新建场景">＋镜</button>
+      <button id="btn-scene-del" class="mini" title="删除当前场景（至少保留一个）">－</button>
+    </div>
     <span id="projname">加载中…</span>
     <div id="gate-dots">
       <span class="chip" id="dot-check" title="project check：结构+完整性">结构 ◐</span>
@@ -20,6 +26,12 @@
     </div>
     <span class="spacer"></span>
     <span id="toast"></span>
+    <button id="btn-tpl" class="ghost hidden" title="模板：增删改查 + 参数注入">模板</button>
+    <button id="btn-captions" class="ghost hidden" title="字幕轨编辑">字幕</button>
+    <button id="btn-audio" class="ghost hidden" title="音轨编辑">音轨</button>
+    <button id="btn-scene-set" class="ghost hidden" title="场景转场设置">转场</button>
+    <button id="btn-undo" class="ghost" title="撤销（Ctrl+Z）">↶</button>
+    <button id="btn-redo" class="ghost" title="重做（Ctrl+Y）">↷</button>
     <button id="btn-check" class="ghost">质量闸</button>
     <button id="btn-render" class="primary">出片</button>
   </header>
@@ -46,7 +58,7 @@
       </section>
       <section class="panel grow">
         <div class="panel-head"><h3>效果库</h3><span class="count" id="fx-count">0</span></div>
-        <input id="fx-search" type="search" placeholder="搜索：名称 / kind / 时机 / 含义…">
+        <input id="fx-search" type="search" placeholder="搜索：名称 / 编号 / kind / 含义…">
         <div id="fx-filters"></div>
         <ul id="fx-list"></ul>
       </section>
@@ -95,6 +107,10 @@
         <div id="apply-box">
           <div id="apply-card">← 在效果库选择一个效果</div>
           <button id="btn-apply" disabled>应用到选中元素</button>
+          <div id="frag-actions" class="hidden">
+            <button id="btn-frag-insert" class="primary">插入为新镜</button>
+            <button id="btn-frag-replace" class="ghost">替换当前镜</button>
+          </div>
         </div>
       </section>
     </aside>
@@ -115,6 +131,82 @@
     <button id="btn-np-create" class="primary wide">创建</button>
   </div>
   <input id="file-input" type="file" accept="image/*" style="display:none">
+  <input id="audio-file-input" type="file" accept="audio/*" style="display:none">
+
+  <!-- ===== 模板管理 ===== -->
+  <div id="tpl-modal" class="popover modal hidden">
+    <h4>模板库（动效 / 元素 / 项目）</h4>
+    <div class="tpl-actions">
+      <button id="btn-tpl-save-project" class="ghost">存项目为模板</button>
+      <button id="btn-tpl-save-element" class="ghost">存选中元素</button>
+      <button id="btn-tpl-save-effect" class="ghost">存选中效果</button>
+      <button id="btn-fx-wizard" class="primary">＋ 新建动效</button>
+    </div>
+    <input id="tpl-search" type="search" placeholder="搜索模板…">
+    <ul id="tpl-list" class="modal-list"></ul>
+    <div id="tpl-detail" class="hidden">
+      <h5><span id="tpl-detail-name"></span><span id="tpl-detail-type" class="badge"></span></h5>
+      <div id="tpl-params"></div>
+      <div class="tpl-btn-row">
+        <button id="btn-tpl-rescan" class="ghost">重扫参数</button>
+        <button id="btn-tpl-save-params" class="ghost">保存参数配置</button>
+      </div>
+      <div class="tpl-btn-row">
+        <button id="btn-tpl-apply" class="primary">应用（生成/注入）</button>
+        <button id="btn-tpl-delete" class="ghost">删除模板</button>
+      </div>
+    </div>
+    <button id="btn-tpl-close" class="ghost wide">关闭</button>
+  </div>
+
+  <!-- ===== 动效向导 ===== -->
+  <div id="fx-wizard" class="popover modal hidden">
+    <h4>新建动效（生成 impl + 配方卡 + 快照，过闸入库）</h4>
+    <div class="prow"><label>名称</label><input id="fw-name" type="text" placeholder="如：缓速上滑"></div>
+    <div class="prow"><label>时机</label><select id="fw-type"><option value="enter">入场 enter</option><option value="em">强调 em</option><option value="exit">离场 exit</option><option value="fx">特效 fx</option></select></div>
+    <div class="prow"><label>类别</label><select id="fw-kind"><option value="motion">motion</option><option value="appearance">appearance</option><option value="typography">typography</option></select></div>
+    <div class="prow"><label>曲线</label><select id="fw-behavior"><option value="ease-out">ease-out 缓出</option><option value="spring">spring 弹簧</option><option value="linear">linear 线性</option><option value="wobble">wobble 阻尼摆</option><option value="sine-breathe">sine 呼吸（周期）</option><option value="pulse">pulse 单拍脉冲</option></select></div>
+    <div class="prow"><label>维度</label><select id="fw-dimension"><option value="dy">位移 Y</option><option value="dx">位移 X</option><option value="scale">缩放</option><option value="opacity">透明度</option><option value="rot">旋转</option><option value="blur">模糊</option></select></div>
+    <div class="prow"><label>时长帧</label><input id="fw-dur-min" type="number" value="8" style="width:60px"> ~ <input id="fw-dur-max" type="number" value="36" style="width:60px"></div>
+    <div id="fw-params"></div>
+    <button id="btn-fw-add-param" class="mini">＋ 参数</button>
+    <div class="prow"><label>描述</label><input id="fw-desc" type="text"></div>
+    <button id="btn-fw-create" class="primary wide">生成并入库</button>
+    <div id="fw-output" class="wizard-output"></div>
+    <button id="btn-fw-close" class="ghost wide">关闭</button>
+  </div>
+
+  <!-- ===== 字幕编辑 ===== -->
+  <div id="caption-modal" class="popover modal hidden">
+    <h4>字幕（当前场景）</h4>
+    <div id="cap-list" class="modal-list"></div>
+    <button id="btn-cap-add" class="mini wide">＋ 添加字幕</button>
+    <button id="btn-cap-close" class="ghost wide">关闭</button>
+  </div>
+
+  <!-- ===== 音轨编辑 ===== -->
+  <div id="audio-modal" class="popover modal hidden">
+    <h4>音轨（BGM / 配音 / 音效）</h4>
+    <div id="au-list" class="modal-list"></div>
+    <div class="prow"><label>新音轨</label><button id="btn-au-file" class="mini">选择音频文件…</button></div>
+    <div class="prow"><label>用途</label><select id="au-role"><option value="bgm">bgm</option><option value="voice">voice</option><option value="sfx">sfx</option></select></div>
+    <div class="prow"><label>音量</label><input id="au-volume" type="number" min="0" max="2" step="0.1" value="1"></div>
+    <div class="prow"><label>起始帧</label><input id="au-start" type="number" min="0" value="0"></div>
+    <div class="prow"><label>循环</label><input id="au-loop" type="checkbox"></div>
+    <button id="btn-au-add" class="primary wide">添加音轨</button>
+    <button id="btn-au-close" class="ghost wide">关闭</button>
+  </div>
+
+  <!-- ===== 场景转场 ===== -->
+  <div id="scene-modal" class="popover modal hidden">
+    <h4>场景设置 / 切入转场</h4>
+    <div class="prow"><label>切入方式</label><select id="tr-mode"><option value="camera">无（运镜衔接）</option><option value="cut">硬切</option><option value="transition">转场</option></select></div>
+    <div class="prow" id="tr-recipe-row"><label>转场配方</label><select id="tr-recipe"><option value="TR-FADE">淡入（黑场）</option><option value="TR-SLIDE">滑入</option><option value="TR-ZOOM">缩放入</option><option value="TR-WIPE">擦除</option><option value="TR-FLASH">闪白</option></select></div>
+    <div class="prow"><label>转场帧数</label><input id="tr-dur" type="number" min="2" max="120" value="24"></div>
+    <button id="btn-tr-save" class="primary wide">保存转场</button>
+    <button id="btn-scene-close" class="ghost wide">关闭</button>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>

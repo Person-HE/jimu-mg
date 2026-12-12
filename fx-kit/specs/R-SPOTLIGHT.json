@@ -1,0 +1,63 @@
+{
+  "recipe": "R-SPOTLIGHT",
+  "dur": 40,
+  "params": {
+    "radiusPct": 45,
+    "sweep": "left"
+  },
+  "ctx": {
+    "totalChars": 12
+  },
+  "frames": [
+    0,
+    10,
+    24,
+    39
+  ],
+  "expected": [
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.180)",
+      "clip": "circle(15.75% at 50.0% 50%)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.076)",
+      "clip": "circle(32.66% at 53.5% 50%)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.012)",
+      "clip": "circle(43.13% at 63.0% 50%)",
+      "origin": "50% 50%"
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "rot": 0,
+      "opacity": 1,
+      "filter": "brightness(1.000)",
+      "clip": "circle(45.00% at 50.0% 50%)",
+      "origin": "50% 50%"
+    }
+  ]
+}

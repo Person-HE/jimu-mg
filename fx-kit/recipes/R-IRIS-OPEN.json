@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-IRIS-OPEN",
+  "name": "圆形光圈开场",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 14,
+    "max": 36
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "圆形遮罩从中心扩张到全幅，电影感开场/镜内转场",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-IRIS-OPEN",
+  "requiredParams": [
+    {
+      "name": "maxPct",
+      "range": {
+        "lo": 50,
+        "hi": 100
+      },
+      "spec": "maxPct（50~100）"
+    },
+    {
+      "name": "zoom",
+      "range": {
+        "lo": 1,
+        "hi": 1.3
+      },
+      "spec": "zoom（1~1.3）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "maxPct": 50,
+      "zoom": 1
+    },
+    "standard": {
+      "maxPct": 75,
+      "zoom": 1.15
+    },
+    "heavy": {
+      "maxPct": 100,
+      "zoom": 1.3
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}

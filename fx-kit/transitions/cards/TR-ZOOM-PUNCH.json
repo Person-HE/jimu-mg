@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "transition-card/1",
+  "id": "TR-ZOOM-PUNCH",
+  "meaning": "爆拉推镜：1.55→1 缩放+模糊收敛+亮度回落",
+  "durFrames": 18
+}

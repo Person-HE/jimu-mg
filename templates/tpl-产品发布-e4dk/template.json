@@ -1,0 +1,1751 @@
+{
+  "schemaVersion": "mg-template/1",
+  "id": "tpl-产品发布-e4dk",
+  "name": "产品发布",
+  "type": "project",
+  "category": "完整模板",
+  "createdAt": "2026-11-28T13:35:59.923Z",
+  "payload": {
+    "schemaVersion": "mg-project/1",
+    "revision": 1,
+    "meta": {
+      "name": "tpl-product-launch",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 130,
+      "audio": []
+    },
+    "assets": [],
+    "overlays": [],
+    "scenes": [
+      {
+        "id": "sc-01",
+        "durationInFrames": 70,
+        "camera": {
+          "uses": [],
+          "keyframes": [],
+          "depthLayers": [
+            "bg",
+            "mid",
+            "fg"
+          ]
+        },
+        "bridge": {
+          "mode": "cut",
+          "transitionDurFrames": 24,
+          "params": {},
+          "reason": ""
+        },
+        "captions": [],
+        "overlays": [],
+        "materials": {},
+        "elements": [
+          {
+            "id": "sc-01-bg",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#0b0c10",
+              "w": 1920,
+              "h": 1080,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "bg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": []
+            }
+          },
+          {
+            "id": "sc-01-card",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#141724",
+              "w": 900,
+              "h": 560,
+              "radius": 32
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "mid"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-CARD-FLIP-IN",
+                  "params": {
+                    "fromScale": 0.155,
+                    "lift": 40
+                  },
+                  "startAnchor": 0,
+                  "durFrames": 28,
+                  "reason": "模板"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sc-01-p",
+            "type": "text",
+            "content": {
+              "text": "PIXEL ONE",
+              "fontSize": 96,
+              "color": "#ffffff",
+              "fontWeight": 800,
+              "letterSpacing": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": -60,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-CHAR-FLIP",
+                  "params": {
+                    "amount": 105,
+                    "stagger": 0.5
+                  },
+                  "startAnchor": 6,
+                  "durFrames": 30,
+                  "reason": "模板"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sc-01-s",
+            "type": "text",
+            "content": {
+              "text": "A CAMERA FOR IDEAS",
+              "fontSize": 28,
+              "color": "#8b93ad",
+              "fontWeight": 500,
+              "letterSpacing": 8
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 60,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-CHAR-RISE",
+                  "params": {
+                    "amount": 65,
+                    "stagger": 0.45000000000000007
+                  },
+                  "startAnchor": 12,
+                  "durFrames": 24,
+                  "reason": "模板"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sc-01-glow",
+            "type": "shape",
+            "content": {
+              "shape": "circle",
+              "fill": "#ff3b5c",
+              "r": 240
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 300,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "mid"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-LIGHT-SWEEP",
+                  "params": {
+                    "peak": 0.6000000000000001,
+                    "glow": 0.6499999999999999
+                  },
+                  "startAnchor": 18,
+                  "durFrames": 28,
+                  "reason": "模板"
+                }
+              ]
+            }
+          }
+        ],
+        "beats": [],
+        "staging": {
+          "phases": []
+        }
+      },
+      {
+        "id": "sc-02",
+        "durationInFrames": 60,
+        "camera": {
+          "uses": [],
+          "keyframes": [],
+          "depthLayers": [
+            "bg",
+            "mid",
+            "fg"
+          ]
+        },
+        "bridge": {
+          "mode": "transition",
+          "recipeId": "TR-PUSH-STACK",
+          "transitionDurFrames": 24,
+          "params": {},
+          "reason": "产品发布"
+        },
+        "captions": [],
+        "overlays": [
+          {
+            "id": "ov-burst",
+            "kind": "speed-lines",
+            "intensity": 0.55,
+            "color": "#ffffff",
+            "startFrame": 0
+          }
+        ],
+        "materials": {},
+        "elements": [
+          {
+            "id": "sc-02-bg",
+            "type": "shape",
+            "content": {
+              "shape": "rect",
+              "fill": "#0b0c10",
+              "w": 1920,
+              "h": 1080,
+              "radius": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "bg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": []
+            }
+          },
+          {
+            "id": "sc-02-sell",
+            "type": "text",
+            "content": {
+              "text": "SHIP FASTER",
+              "fontSize": 150,
+              "color": "#ffffff",
+              "fontWeight": 800,
+              "letterSpacing": 0
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": -40,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-IMPACT-SLAM",
+                  "params": {
+                    "distPx": 1000,
+                    "squash": 1.1,
+                    "bounce": 1.1
+                  },
+                  "startAnchor": 0,
+                  "durFrames": 36,
+                  "reason": "模板"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sc-02-sub",
+            "type": "text",
+            "content": {
+              "text": "MOTION IN 60 SECONDS",
+              "fontSize": 32,
+              "color": "#9aa2bd",
+              "fontWeight": 600,
+              "letterSpacing": 6
+            },
+            "layout": {
+              "anchorZone": "center",
+              "x": 0,
+              "y": 120,
+              "z": 0,
+              "rotation": 0,
+              "scale": 1,
+              "opacity": 1,
+              "layer": "fg"
+            },
+            "tracks": {},
+            "recipe": {
+              "uses": [
+                {
+                  "recipeId": "R-CHAR-RISE",
+                  "params": {
+                    "amount": 65,
+                    "stagger": 0.45000000000000007
+                  },
+                  "startAnchor": 10,
+                  "durFrames": 24,
+                  "reason": "模板"
+                }
+              ]
+            }
+          }
+        ],
+        "beats": [],
+        "staging": {
+          "phases": []
+        }
+      }
+    ],
+    "bakes": {}
+  },
+  "params": [
+    {
+      "path": "meta.name",
+      "type": "string",
+      "default": "tpl-product-launch",
+      "label": "name",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "meta.width",
+      "type": "number",
+      "default": 1920,
+      "range": {
+        "lo": 320,
+        "hi": 7680
+      },
+      "label": "画布宽",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "meta.height",
+      "type": "number",
+      "default": 1080,
+      "range": {
+        "lo": 320,
+        "hi": 4320
+      },
+      "label": "画布高",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "meta.fps",
+      "type": "number",
+      "default": 30,
+      "enum": [
+        "30",
+        "60",
+        "120"
+      ],
+      "label": "帧率",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "meta.durationInFrames",
+      "type": "number",
+      "default": 130,
+      "range": {
+        "lo": 1,
+        "hi": 18000
+      },
+      "label": "总时长（帧）",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.durationInFrames",
+      "type": "number",
+      "default": 70,
+      "label": "durationInFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.camera.depthLayers.0",
+      "type": "string",
+      "default": "bg",
+      "label": "0",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.camera.depthLayers.1",
+      "type": "string",
+      "default": "mid",
+      "label": "1",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.camera.depthLayers.2",
+      "type": "string",
+      "default": "fg",
+      "label": "2",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.bridge.mode",
+      "type": "string",
+      "default": "cut",
+      "label": "mode",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.bridge.transitionDurFrames",
+      "type": "number",
+      "default": 24,
+      "label": "transitionDurFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.bridge.reason",
+      "type": "string",
+      "default": "",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.content.fill",
+      "type": "string",
+      "default": "#0b0c10",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.content.w",
+      "type": "number",
+      "default": 1920,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.content.h",
+      "type": "number",
+      "default": 1080,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.y",
+      "type": "number",
+      "default": 0,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.0.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.content.fill",
+      "type": "string",
+      "default": "#141724",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.content.w",
+      "type": "number",
+      "default": 900,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.content.h",
+      "type": "number",
+      "default": 560,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.content.radius",
+      "type": "number",
+      "default": 32,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.y",
+      "type": "number",
+      "default": 0,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.layout.layer",
+      "type": "string",
+      "default": "mid",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-CARD-FLIP-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.recipe.uses.0.params.fromScale",
+      "type": "number",
+      "default": 0.155,
+      "label": "fromScale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.recipe.uses.0.params.lift",
+      "type": "number",
+      "default": 40,
+      "label": "lift",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 0,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 28,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.1.recipe.uses.0.reason",
+      "type": "string",
+      "default": "模板",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.content.text",
+      "type": "string",
+      "default": "PIXEL ONE",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.content.fontSize",
+      "type": "number",
+      "default": 96,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.content.color",
+      "type": "string",
+      "default": "#ffffff",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.content.fontWeight",
+      "type": "number",
+      "default": 800,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.content.letterSpacing",
+      "type": "number",
+      "default": 0,
+      "label": "letterSpacing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.y",
+      "type": "number",
+      "default": -60,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-CHAR-FLIP",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.recipe.uses.0.params.amount",
+      "type": "number",
+      "default": 105,
+      "label": "amount",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.recipe.uses.0.params.stagger",
+      "type": "number",
+      "default": 0.5,
+      "label": "stagger",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 6,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 30,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.2.recipe.uses.0.reason",
+      "type": "string",
+      "default": "模板",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.content.text",
+      "type": "string",
+      "default": "A CAMERA FOR IDEAS",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.content.fontSize",
+      "type": "number",
+      "default": 28,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.content.color",
+      "type": "string",
+      "default": "#8b93ad",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.content.fontWeight",
+      "type": "number",
+      "default": 500,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.content.letterSpacing",
+      "type": "number",
+      "default": 8,
+      "label": "letterSpacing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.y",
+      "type": "number",
+      "default": 60,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-CHAR-RISE",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.recipe.uses.0.params.amount",
+      "type": "number",
+      "default": 65,
+      "label": "amount",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.recipe.uses.0.params.stagger",
+      "type": "number",
+      "default": 0.45000000000000007,
+      "label": "stagger",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 12,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 24,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.3.recipe.uses.0.reason",
+      "type": "string",
+      "default": "模板",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.content.shape",
+      "type": "string",
+      "default": "circle",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.content.fill",
+      "type": "string",
+      "default": "#ff3b5c",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.content.r",
+      "type": "number",
+      "default": 240,
+      "label": "r",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.y",
+      "type": "number",
+      "default": 300,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.layout.layer",
+      "type": "string",
+      "default": "mid",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-LIGHT-SWEEP",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.recipe.uses.0.params.peak",
+      "type": "number",
+      "default": 0.6000000000000001,
+      "label": "peak",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.recipe.uses.0.params.glow",
+      "type": "number",
+      "default": 0.6499999999999999,
+      "label": "glow",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 18,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 28,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.0.elements.4.recipe.uses.0.reason",
+      "type": "string",
+      "default": "模板",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.durationInFrames",
+      "type": "number",
+      "default": 60,
+      "label": "durationInFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.camera.depthLayers.0",
+      "type": "string",
+      "default": "bg",
+      "label": "0",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.camera.depthLayers.1",
+      "type": "string",
+      "default": "mid",
+      "label": "1",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.camera.depthLayers.2",
+      "type": "string",
+      "default": "fg",
+      "label": "2",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.bridge.mode",
+      "type": "string",
+      "default": "transition",
+      "label": "mode",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.bridge.recipeId",
+      "type": "string",
+      "default": "TR-PUSH-STACK",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.bridge.transitionDurFrames",
+      "type": "number",
+      "default": 24,
+      "label": "transitionDurFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.bridge.reason",
+      "type": "string",
+      "default": "产品发布",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.overlays.0.kind",
+      "type": "string",
+      "default": "speed-lines",
+      "label": "kind",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.overlays.0.intensity",
+      "type": "number",
+      "default": 0.55,
+      "label": "intensity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.overlays.0.color",
+      "type": "string",
+      "default": "#ffffff",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.overlays.0.startFrame",
+      "type": "number",
+      "default": 0,
+      "label": "startFrame",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.content.shape",
+      "type": "string",
+      "default": "rect",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.content.fill",
+      "type": "string",
+      "default": "#0b0c10",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.content.w",
+      "type": "number",
+      "default": 1920,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.content.h",
+      "type": "number",
+      "default": 1080,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.content.radius",
+      "type": "number",
+      "default": 0,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.layout.y",
+      "type": "number",
+      "default": 0,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.0.layout.layer",
+      "type": "string",
+      "default": "bg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.content.text",
+      "type": "string",
+      "default": "SHIP FASTER",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.content.fontSize",
+      "type": "number",
+      "default": 150,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.content.color",
+      "type": "string",
+      "default": "#ffffff",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.content.fontWeight",
+      "type": "number",
+      "default": 800,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.content.letterSpacing",
+      "type": "number",
+      "default": 0,
+      "label": "letterSpacing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.layout.y",
+      "type": "number",
+      "default": -40,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-IMPACT-SLAM",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.recipe.uses.0.params.distPx",
+      "type": "number",
+      "default": 1000,
+      "label": "distPx",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.recipe.uses.0.params.squash",
+      "type": "number",
+      "default": 1.1,
+      "label": "squash",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.recipe.uses.0.params.bounce",
+      "type": "number",
+      "default": 1.1,
+      "label": "bounce",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 0,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 36,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.1.recipe.uses.0.reason",
+      "type": "string",
+      "default": "模板",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.content.text",
+      "type": "string",
+      "default": "MOTION IN 60 SECONDS",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.content.fontSize",
+      "type": "number",
+      "default": 32,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.content.color",
+      "type": "string",
+      "default": "#9aa2bd",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.content.fontWeight",
+      "type": "number",
+      "default": 600,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.content.letterSpacing",
+      "type": "number",
+      "default": 6,
+      "label": "letterSpacing",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.layout.y",
+      "type": "number",
+      "default": 120,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-CHAR-RISE",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.recipe.uses.0.params.amount",
+      "type": "number",
+      "default": 65,
+      "label": "amount",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.recipe.uses.0.params.stagger",
+      "type": "number",
+      "default": 0.45000000000000007,
+      "label": "stagger",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 10,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 24,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "scenes.1.elements.2.recipe.uses.0.reason",
+      "type": "string",
+      "default": "模板",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    }
+  ],
+  "author": "JiMuMG",
+  "license": "MIT",
+  "version": "1.0.0",
+  "preview": "preview.jpg",
+  "tags": [
+    "完整模板",
+    "成片",
+    "3–10s"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "recipe/1",
+  "id": "R-CHAR-GLITCH",
+  "name": "逐字故障",
+  "type": "enter",
+  "kind": "motion",
+  "implTier": "patch-pure",
+  "dur": {
+    "min": 10,
+    "max": 28
+  },
+  "durPolicy": "",
+  "caps": {
+    "perFilm": 999,
+    "perShot": 2
+  },
+  "silenceAllowed": true,
+  "meaning": "逐字故障显现（位移抖动+红青分离），科技/赛博标题",
+  "skeleton": "AI 自写 compute 纯函数（patch-pure；语法/安全/契约/确定性四验证入库）",
+  "impl": "fx-kit/impl/R-CHAR-GLITCH",
+  "requiredParams": [
+    {
+      "name": "amount",
+      "range": {
+        "lo": 6,
+        "hi": 40
+      },
+      "spec": "amount（6~40）"
+    },
+    {
+      "name": "stagger",
+      "range": {
+        "lo": 0.05,
+        "hi": 0.5
+      },
+      "spec": "stagger（0.05~0.5）"
+    }
+  ],
+  "optionalParams": {},
+  "presets": {
+    "light": {
+      "amount": 6,
+      "stagger": 0.05
+    },
+    "standard": {
+      "amount": 23,
+      "stagger": 0.275
+    },
+    "heavy": {
+      "amount": 40,
+      "stagger": 0.5
+    }
+  },
+  "quality": {
+    "notes": "确定性：禁随机/时钟/DOM（静态扫描）+ 同参数双调一致（探针）；改动后须重跑 fx check/verify"
+  },
+  "mutex": [],
+  "revision": 1
+}
