@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "mg-template/1",
+  "id": "tpl-标题砸落动效模板-lmcv",
+  "name": "标题砸落动效模板",
+  "type": "effect",
+  "createdAt": "2026-11-28T01:33:59.796Z",
+  "payload": {
+    "recipeId": "R-GRAVITY-SLAM-IN",
+    "preset": "standard",
+    "params": {
+      "dropHeightPx": 130,
+      "gravityScale": 1,
+      "restitution": 0.3,
+      "squash": 0.12
+    },
+    "startAnchor": 12,
+    "durFrames": 26,
+    "reason": "标题砸落入场配重物感"
+  },
+  "params": [
+    {
+      "path": "recipeId",
+      "type": "string",
+      "default": "R-GRAVITY-SLAM-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "preset",
+      "type": "string",
+      "default": "standard",
+      "label": "preset",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "params.dropHeightPx",
+      "type": "number",
+      "default": 130,
+      "label": "dropHeightPx",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "params.gravityScale",
+      "type": "number",
+      "default": 1,
+      "label": "gravityScale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "params.restitution",
+      "type": "number",
+      "default": 0.3,
+      "label": "restitution",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "params.squash",
+      "type": "number",
+      "default": 0.12,
+      "label": "squash",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "startAnchor",
+      "type": "number",
+      "default": 12,
+      "label": "startAnchor",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "durFrames",
+      "type": "number",
+      "default": 26,
+      "label": "durFrames",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "reason",
+      "type": "string",
+      "default": "标题砸落入场配重物感",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    }
+  ],
+  "author": "JiMuMG",
+  "license": "MIT",
+  "version": "1.0.0",
+  "preview": "preview.jpg",
+  "category": "动效",
+  "tags": [
+    "动效",
+    "≤3s"
+  ]
+}

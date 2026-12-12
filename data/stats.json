@@ -1,0 +1,23 @@
+{
+  "templates": 244,
+  "effects": 44,
+  "transitions": 27,
+  "elementTypes": 28,
+  "params": 260716,
+  "totalDurationSec": 818,
+  "byType": {
+    "project": 241,
+    "element": 2,
+    "effect": 1
+  },
+  "byCategory": {
+    "完整成片": 16,
+    "完整模板": 8,
+    "片段预设": 216,
+    "元素": 2,
+    "动效": 1,
+    "示例": 1
+  },
+  "version": "0.5.0",
+  "generatedAt": "2026-12-12T01:02:12.583Z"
+}

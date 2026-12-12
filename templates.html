@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模板库 · 积木MG</title>
+<meta name="description" content="积木MG 的 244 套模板：完整成片、完整模板、216 套片段预设、元素与动效模板，全部可在线播放、可参数化。">
+<link rel="stylesheet" href="assets/site.css?v=0.5.0">
+</head>
+<body data-page="templates">
+<div id="site-header"></div>
+
+<main>
+  <section class="section-tight" style="padding-top:44px">
+    <div class="wrap">
+      <div class="eyebrow">Template library</div>
+      <div class="spread">
+        <div>
+          <h1 style="font-size:clamp(32px,5vw,54px);margin-bottom:8px">模板库</h1>
+          <p class="lead" style="margin:0">全部真实渲染，可在线播放。点开任意一套，看参数、复制命令、下载 JSON。</p>
+        </div>
+        <div class="row">
+          <a class="btn" href="contribute.html">提交你的模板</a>
+          <a class="btn btn-ghost" href="https://github.com/Person-HE/jimu-mg/tree/main/templates" target="_blank" rel="noreferrer">在 GitHub 查看 ↗</a>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input class="search" id="q" type="search" placeholder="搜索：名称 / ID / 标签 / 场景…（⌘K）">
+        <select class="select" id="sort">
+          <option value="recommend">推荐排序</option>
+          <option value="duration-desc">时长从长到短</option>
+          <option value="duration-asc">时长从短到长</option>
+          <option value="params-desc">参数从多到少</option>
+          <option value="name">名称 A–Z</option>
+        </select>
+        <span class="mono dim" id="result-count" style="font-size:12px">加载中…</span>
+      </div>
+
+      <div class="filters" id="type-filters"></div>
+      <div class="filters" id="cat-filters"></div>
+
+      <div class="template-grid" id="grid"></div>
+      <div class="empty" id="empty" style="display:none">没有匹配的模板。试试清空搜索，或换一个分类。</div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script type="module">
+import { fetchJSON, templateCard, $, $$, fmtNum, escapeHtml } from "./assets/site.js?v=0.5.0";
+
+const params = new URLSearchParams(location.search);
+const state = {
+  q: params.get("q") ?? "",
+  type: params.get("type") ?? "all",
+  cat: params.get("cat") ?? "all",
+  sort: params.get("sort") ?? "recommend",
+};
+
+let all = [];
+try {
+  const data = await fetchJSON("data/templates.json");
+  all = data.templates ?? data;
+} catch (e) {
+  $("#grid").innerHTML = `<div class="empty">模板数据未生成。运行 <code>npm run site:build</code> 后刷新。</div>`;
+}
+
+const typeOrder = ["project", "element", "effect"];
+const typeNames = { project: "项目模板", element: "元素模板", effect: "动效模板" };
+const catOrder = ["完整成片", "完整模板", "片段预设", "元素", "动效", "示例", "其他"];
+
+function countBy(key) {
+  const m = new Map();
+  for (const t of all) m.set(t[key], (m.get(t[key]) ?? 0) + 1);
+  return m;
+}
+
+function renderFilters() {
+  const tCount = countBy("type");
+  $("#type-filters").innerHTML = [
+    `<button class="chip ${state.type === "all" ? "on" : ""}" data-type="all">全部<span class="n">${all.length}</span></button>`,
+    ...typeOrder.filter((t) => tCount.get(t)).map((t) =>
+      `<button class="chip ${state.type === t ? "on" : ""}" data-type="${t}">${typeNames[t]}<span class="n">${tCount.get(t)}</span></button>`),
+  ].join("");
+
+  const cCount = countBy("category");
+  const cats = [...cCount.keys()].sort((a, b) => {
+    const ia = catOrder.indexOf(a), ib = catOrder.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  $("#cat-filters").innerHTML = [
+    `<button class="chip ${state.cat === "all" ? "on" : ""}" data-cat="all">全部分类</button>`,
+    ...cats.map((c) => `<button class="chip ${state.cat === c ? "on" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}<span class="n">${cCount.get(c)}</span></button>`),
+  ].join("");
+
+  $$("#type-filters .chip").forEach((b) => b.addEventListener("click", () => {
+    state.type = b.dataset.type; syncUrl(); renderFilters(); render();
+  }));
+  $$("#cat-filters .chip").forEach((b) => b.addEventListener("click", () => {
+    state.cat = b.dataset.cat; syncUrl(); renderFilters(); render();
+  }));
+}
+
+function syncUrl() {
+  const p = new URLSearchParams();
+  if (state.q) p.set("q", state.q);
+  if (state.type !== "all") p.set("type", state.type);
+  if (state.cat !== "all") p.set("cat", state.cat);
+  if (state.sort !== "recommend") p.set("sort", state.sort);
+  history.replaceState(null, "", p.toString() ? `?${p}` : location.pathname);
+}
+
+function matches(t) {
+  if (state.type !== "all" && t.type !== state.type) return false;
+  if (state.cat !== "all" && t.category !== state.cat) return false;
+  if (!state.q) return true;
+  const q = state.q.toLowerCase();
+  const hay = [t.id, t.name, t.category, t.description, ...(t.tags ?? [])].join(" ").toLowerCase();
+  return hay.includes(q);
+}
+
+function render() {
+  let list = all.filter(matches);
+  switch (state.sort) {
+    case "duration-desc": list.sort((a, b) => (b.duration || 0) - (a.duration || 0)); break;
+    case "duration-asc": list.sort((a, b) => (a.duration || 0) - (b.duration || 0)); break;
+    case "params-desc": list.sort((a, b) => (b.params || 0) - (a.params || 0)); break;
+    case "name": list.sort((a, b) => a.name.localeCompare(b.name, "zh")); break;
+    default: break;
+  }
+  $("#result-count").textContent = `${fmtNum(list.length)} / ${fmtNum(all.length)} 套`;
+  $("#grid").innerHTML = list.map(templateCard).join("");
+  $("#empty").style.display = list.length ? "none" : "block";
+}
+
+$("#q").value = state.q;
+$("#sort").value = state.sort;
+$("#q").addEventListener("input", (e) => { state.q = e.target.value.trim(); syncUrl(); render(); });
+$("#sort").addEventListener("change", (e) => { state.sort = e.target.value; syncUrl(); render(); });
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#q").focus(); }
+});
+
+renderFilters();
+render();
+</script>
+</body>
+</html>

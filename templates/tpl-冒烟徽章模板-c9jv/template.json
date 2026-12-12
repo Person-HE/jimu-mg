@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "mg-template/1",
+  "id": "tpl-冒烟徽章模板-c9jv",
+  "name": "冒烟徽章模板",
+  "type": "element",
+  "createdAt": "2026-11-28T02:50:42.152Z",
+  "payload": {
+    "type": "shape",
+    "content": {
+      "shape": "circle",
+      "fill": "#4f7cff",
+      "w": 600,
+      "h": 400,
+      "radius": 16,
+      "r": 140
+    },
+    "layout": {
+      "anchorZone": "center",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotation": 0,
+      "scale": 1,
+      "opacity": 1,
+      "layer": "mid"
+    },
+    "recipe": {
+      "uses": [
+        {
+          "recipeId": "R-PULSE",
+          "preset": "standard",
+          "params": {
+            "amp": 0.08
+          },
+          "startAnchor": 70,
+          "durFrames": 12,
+          "reason": "徽章脉冲强调"
+        },
+        {
+          "recipeId": "R-FADE-OUT",
+          "preset": "standard",
+          "params": {},
+          "startAnchor": 84,
+          "durFrames": 12,
+          "reason": "徽章离场"
+        },
+        {
+          "recipeId": "R-GROW-IN",
+          "preset": "standard",
+          "params": {
+            "overshoot": 1.2
+          },
+          "startAnchor": 90,
+          "durFrames": 14,
+          "reason": "第5拍生长入场"
+        }
+      ]
+    }
+  },
+  "params": [
+    {
+      "path": "type",
+      "type": "string",
+      "default": "shape",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "content.shape",
+      "type": "string",
+      "default": "circle",
+      "label": "shape",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "content.fill",
+      "type": "string",
+      "default": "#4f7cff",
+      "label": "fill",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "content.w",
+      "type": "number",
+      "default": 600,
+      "label": "w",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "content.h",
+      "type": "number",
+      "default": 400,
+      "label": "h",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "content.radius",
+      "type": "number",
+      "default": 16,
+      "label": "radius",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "content.r",
+      "type": "number",
+      "default": 140,
+      "label": "r",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.x",
+      "type": "number",
+      "default": 0,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.y",
+      "type": "number",
+      "default": 0,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.rotation",
+      "type": "number",
+      "default": 0,
+      "label": "rotation",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.scale",
+      "type": "number",
+      "default": 1,
+      "label": "scale",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.opacity",
+      "type": "number",
+      "default": 1,
+      "label": "opacity",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.layer",
+      "type": "string",
+      "default": "mid",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-PULSE",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.preset",
+      "type": "string",
+      "default": "standard",
+      "label": "preset",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.params.amp",
+      "type": "number",
+      "default": 0.08,
+      "range": {
+        "lo": 0.005,
+        "hi": 0.05,
+        "absSign": true
+      },
+      "label": "呼吸幅度",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 70,
+      "range": {
+        "lo": 0,
+        "hi": 18000
+      },
+      "label": "起始帧",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 12,
+      "range": {
+        "lo": 20,
+        "hi": 300
+      },
+      "label": "持续帧数",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.reason",
+      "type": "string",
+      "default": "徽章脉冲强调",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.1.recipeId",
+      "type": "string",
+      "default": "R-FADE-OUT",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.1.preset",
+      "type": "string",
+      "default": "standard",
+      "label": "preset",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.1.startAnchor",
+      "type": "number",
+      "default": 84,
+      "range": {
+        "lo": 0,
+        "hi": 18000
+      },
+      "label": "起始帧",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.1.durFrames",
+      "type": "number",
+      "default": 12,
+      "range": {
+        "lo": 20,
+        "hi": 300
+      },
+      "label": "持续帧数",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.1.reason",
+      "type": "string",
+      "default": "徽章离场",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.2.recipeId",
+      "type": "string",
+      "default": "R-GROW-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.2.preset",
+      "type": "string",
+      "default": "standard",
+      "label": "preset",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.2.params.overshoot",
+      "type": "number",
+      "default": 1.2,
+      "range": {
+        "lo": 0.8,
+        "hi": 2,
+        "absSign": true
+      },
+      "label": "过冲系数（越大回弹越明显）",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.2.startAnchor",
+      "type": "number",
+      "default": 90,
+      "range": {
+        "lo": 0,
+        "hi": 18000
+      },
+      "label": "起始帧",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.2.durFrames",
+      "type": "number",
+      "default": 14,
+      "range": {
+        "lo": 20,
+        "hi": 300
+      },
+      "label": "持续帧数",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.2.reason",
+      "type": "string",
+      "default": "第5拍生长入场",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    }
+  ],
+  "author": "JiMuMG",
+  "license": "MIT",
+  "version": "1.0.0",
+  "preview": "preview.jpg",
+  "category": "元素",
+  "tags": [
+    "元素",
+    "≤3s"
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "schemaVersion": "mg-site-cli/1",
+  "generatedAt": "2026-12-12T01:02:18.767Z",
+  "version": "0.5.0",
+  "groups": [
+    {
+      "name": "project",
+      "description": "项目：初始化、检查、覆盖率、读写与删除",
+      "commands": [
+        {
+          "name": "init",
+          "args": "[options]",
+          "description": "初始化新项目（--name/--size/--fps/--dur/--dir）"
+        },
+        {
+          "name": "list",
+          "args": "",
+          "description": "列出 projects/ 下所有项目"
+        },
+        {
+          "name": "check",
+          "args": "[options]",
+          "description": "结构 + 完整性闸（资源/元素类型注册/材质引用/bake 登记）"
+        },
+        {
+          "name": "coverage",
+          "args": "[options]",
+          "description": "coverage strict 闸（镜级运镜/转场 + 元素 enter/em/exit 必填档 + caps）"
+        },
+        {
+          "name": "get",
+          "args": "[options]",
+          "description": "读真源（--path 点路径；数组支持数字下标与按 id 寻址）"
+        },
+        {
+          "name": "set",
+          "args": "[options]",
+          "description": "点路径写入（--value 接 JSON；非 JSON 字符串原样写）"
+        },
+        {
+          "name": "delete",
+          "args": "[options]",
+          "description": "删除项目目录（须目录存在且含 project.json；拒绝删 projects/demo）"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "scene",
+      "description": "镜头：增删、时长/转场、镜间桥接",
+      "commands": [
+        {
+          "name": "add",
+          "args": "[options]",
+          "description": "追加新镜"
+        },
+        {
+          "name": "remove",
+          "args": "[options]",
+          "description": "删除镜（至少保留一个镜）"
+        },
+        {
+          "name": "list",
+          "args": "[options]",
+          "description": "列出所有镜（时长/元素数/字幕数/bridge 模式）"
+        },
+        {
+          "name": "set",
+          "args": "[options]",
+          "description": "改镜属性（--dur 时长）"
+        },
+        {
+          "name": "bridge",
+          "args": "[options]",
+          "description": "镜桥接模式：camera（运镜）/ transition（转场卡）/ cut（硬切）"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "element",
+      "description": "元素：类型目录、增删改、素材、从代码生成",
+      "commands": [
+        {
+          "name": "types",
+          "args": "",
+          "description": "列出已注册元素组件类型及默认 content/fields"
+        },
+        {
+          "name": "add",
+          "args": "[options]",
+          "description": "向场景添加元素（--content/--layout 可省略，自动用组件默认值）"
+        },
+        {
+          "name": "list",
+          "args": "[options]",
+          "description": "列出元素（可 --scene 过滤）"
+        },
+        {
+          "name": "get",
+          "args": "[options]",
+          "description": "读单个元素完整 JSON"
+        },
+        {
+          "name": "set",
+          "args": "[options]",
+          "description": "改元素：--content/--layout JSON 合并；--set content.key=value"
+        },
+        {
+          "name": "remove",
+          "args": "[options]",
+          "description": "删除元素"
+        },
+        {
+          "name": "asset",
+          "args": "[options]",
+          "description": "导入素材文件到项目 assets/ 并登记（自动识别 image/video/audio/font）"
+        },
+        {
+          "name": "from-code",
+          "args": "[options]",
+          "description": "AI 元素组件入库：语法/安全校验 → 注册 → 渲染探针 3 帧 → project check，失败全量回滚"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "kf",
+      "description": "关键帧：属性曲线与轨道",
+      "commands": [
+        {
+          "name": "add",
+          "args": "[options]",
+          "description": "加键：同 prop 同帧已存在则拒绝（改值用 mg kf set）"
+        },
+        {
+          "name": "set",
+          "args": "[options]",
+          "description": "改键（同帧 upsert）：--value / --easing / --bezier 至少给一个"
+        },
+        {
+          "name": "remove",
+          "args": "[options]",
+          "description": "删键（同 prop 只剩一键时改用 kf clear --prop）"
+        },
+        {
+          "name": "clear",
+          "args": "[options]",
+          "description": "清轨道：--prop 清单条；--all 清全部轨道"
+        },
+        {
+          "name": "list",
+          "args": "[options]",
+          "description": "列出轨道与键 + 有效值采样（--prop 只看单条）"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "camera",
+      "description": "运镜：镜级关键帧、空间与 3D 机位",
+      "commands": [
+        {
+          "name": "kf-add",
+          "args": "[options]",
+          "description": "加相机关键帧（同帧已存在则拒绝）"
+        },
+        {
+          "name": "kf-set",
+          "args": "[options]",
+          "description": "改相机关键帧（同帧 upsert：已存在只改给出的字段）"
+        },
+        {
+          "name": "kf-remove",
+          "args": "[options]",
+          "description": "删相机关键帧"
+        },
+        {
+          "name": "kf-clear",
+          "args": "[options]",
+          "description": "清空相机关键帧"
+        },
+        {
+          "name": "space",
+          "args": "[options]",
+          "description": "设置 3D 相机空间：透视距离 / 层间距 / 景深层顺序（depthLayers 按序推 Z 产生视差）"
+        },
+        {
+          "name": "list",
+          "args": "[options]",
+          "description": "列出相机 keyframes（可 --scene 单镜）"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "caption",
+      "description": "字幕：分段、样式与对点",
+      "commands": [
+        {
+          "name": "add",
+          "args": "[options]",
+          "description": "加字幕（--start/--end 帧区间必填）"
+        },
+        {
+          "name": "set",
+          "args": "[options]",
+          "description": "改字幕：--text/--start/--end/--font-size/--color/--x/--y/--per-char"
+        },
+        {
+          "name": "remove",
+          "args": "[options]",
+          "description": "删字幕"
+        },
+        {
+          "name": "list",
+          "args": "[options]",
+          "description": "列出字幕（可 --scene 单镜）"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "audio",
+      "description": "音频：轨、分析、BPM/拍点",
+      "commands": [
+        {
+          "name": "track-add",
+          "args": "[options]",
+          "description": "注册音轨：拷入 assets/ + 登记 assets[] 与 meta.audio[]（须"
+        },
+        {
+          "name": "track-set",
+          "args": "[options]",
+          "description": "改音轨属性：--role/--volume/--start-frame/--loop 至少给一个"
+        },
+        {
+          "name": "track-remove",
+          "args": "[options]",
+          "description": "删音轨（meta.audio + assets 登记项一并移除）"
+        },
+        {
+          "name": "tracks",
+          "args": "[options]",
+          "description": "列出音轨（角色/音量/起播/循环/分析状态）"
+        },
+        {
+          "name": "analyze",
+          "args": "[options]",
+          "description": "节拍分析：STFT 谱通量 onset + BPM 自相关 → 缓存"
+        },
+        {
+          "name": "beats",
+          "args": "[options]",
+          "description": "打印拍帧号数组（需先 analyze）"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "fx",
+      "description": "效果：契约闸、注册表、应用/取消、调参、从代码生成",
+      "commands": [
+        {
+          "name": "check",
+          "args": "",
+          "description": "配方卡契约闸（顶格制 + 注册表同步 + impl 确定性静态扫描）"
+        },
+        {
+          "name": "verify",
+          "args": "[recipeId]",
+          "description": "探针快照回归闸（Pure 逐字段 1e-9 容差 / Sim 位级确定性）"
+        },
+        {
+          "name": "list",
+          "args": "[options]",
+          "description": "列效果库（--type enter|em|exit|fx|camera…；--kind"
+        },
+        {
+          "name": "get",
+          "args": "[options]",
+          "description": "看配方卡详情（参数范围/presets/caps）"
+        },
+        {
+          "name": "code",
+          "args": "[options]",
+          "description": "打印某效果的可粘贴用法代码"
+        },
+        {
+          "name": "export",
+          "args": "[options]",
+          "description": "导出单效果独立包（前置：fx check + fx verify PASS）"
+        },
+        {
+          "name": "apply",
+          "args": "[options]",
+          "description": "应用效果到元素（preset 填底 + --params 覆盖 + dur 越界拒绝 + Sim 型自动"
+        },
+        {
+          "name": "unapply",
+          "args": "[options]",
+          "description": "移除元素的第 n 条效果（--use-idx 从 0）"
+        },
+        {
+          "name": "tune",
+          "args": "[options]",
+          "description": "运行时调参（--set key=value 可多次，走配方卡契约校验）"
+        },
+        {
+          "name": "create",
+          "args": "[options]",
+          "description": "动效向导：--input"
+        },
+        {
+          "name": "preset-save",
+          "args": "[options]",
+          "description": "把调好的参数存为配方卡预设（走契约闸）"
+        },
+        {
+          "name": "registry-regen",
+          "args": "",
+          "description": "重生成 MOTION_KIT 注册表（扫描 fx-kit/impl/*.ts）"
+        },
+        {
+          "name": "from-code",
+          "args": "[options]",
+          "description": "AI 动效代码入库：impl TS 文件 → 语法/安全/契约/确定性四验证 →"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "template",
+      "description": "模板：列表、详情、创建、应用、导出导入、校验、索引",
+      "commands": [
+        {
+          "name": "list",
+          "args": "",
+          "description": "列出全部模板"
+        },
+        {
+          "name": "get",
+          "args": "[options]",
+          "description": "看模板详情（payload + params 清单）"
+        },
+        {
+          "name": "create",
+          "args": "[options]",
+          "description": "沉淀模板：--from-project（从项目/元素/效果提取）或 --file（直接给 payload JSON）"
+        },
+        {
+          "name": "update",
+          "args": "[options]",
+          "description": "更新模板：--name/--category/--description；--rescan"
+        },
+        {
+          "name": "delete",
+          "args": "[options]",
+          "description": "删除模板（templates/<id>/ 整目录）"
+        },
+        {
+          "name": "apply",
+          "args": "[options]",
+          "description": "注入模板：project → 新项目；element → 注入元素；effect → 挂到元素（--set"
+        },
+        {
+          "name": "verify",
+          "args": "[options]",
+          "description": "校验模板参数 path 是否仍能解析到 payload（类型漂移/死路径逐条列出）"
+        },
+        {
+          "name": "repair",
+          "args": "[options]",
+          "description": "修复模板参数：按同类型+同末级键+同结构形状唯一匹配自动重绑，死参数丢弃（--strict 有歧义/丢弃即失败）"
+        },
+        {
+          "name": "lint",
+          "args": "[options]",
+          "description": "模板包体检：目录/id/schema/payload/参数/素材/预览图/体积（--strict 让 warning"
+        },
+        {
+          "name": "index",
+          "args": "[options]",
+          "description": "重建 templates/index.json（画廊/站点/CI 的唯一目录）；--check 只校验是否最新"
+        },
+        {
+          "name": "export",
+          "args": "[options]",
+          "description": "导出模板包（<out>/<id>/：template.json + assets/ +"
+        },
+        {
+          "name": "import",
+          "args": "[options]",
+          "description": "导入模板包（目录须含 template.json；id 冲突自动改名）"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "physics",
+      "description": "物理：预解算 bake",
+      "commands": [
+        {
+          "name": "bake",
+          "args": "[options]",
+          "description": "解算元素 Sim 效果 → bake/<key>-<hash>.json + 真源登记（同输入缓存命中即跳过）"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "preview",
+      "description": "预览：单帧、contact sheet",
+      "commands": [
+        {
+          "name": "frame",
+          "args": "[options] <frame>",
+          "description": "渲染单帧 PNG（默认写 preview/f00045.png）"
+        },
+        {
+          "name": "strip",
+          "args": "[options]",
+          "description": "多帧连拍：bundle 一次 + 浏览器池并行 + 可选 contact sheet（AI"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "export",
+      "description": "导出：视频、效果包、独立 Remotion 工程",
+      "commands": [
+        {
+          "name": "video",
+          "args": "[options]",
+          "description": "渲染成片 MP4/MOV（前置闸建议先四闸全过）"
+        },
+        {
+          "name": "effects",
+          "args": "[options]",
+          "description": "导出全库效果 npm 包（@jmg/effects；前置：fx check + fx verify PASS）"
+        },
+        {
+          "name": "project",
+          "args": "[options]",
+          "description": "导出独立 Remotion 工程（脱离积木MG：cd && npm i && npx remotion"
+        },
+        {
+          "name": "help",
+          "args": "[command]",
+          "description": "display help for command"
+        }
+      ],
+      "options": [
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "batch",
+      "description": "批处理：一次进程内顺序执行多条命令",
+      "commands": [],
+      "options": [
+        {
+          "flag": "--file <json>",
+          "description": "批处理清单（JSON 数组）"
+        },
+        {
+          "flag": "--stop-on-error",
+          "description": "任一命令失败即停（默认继续并把失败计入汇总）"
+        },
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    },
+    {
+      "name": "serve",
+      "description": "Studio HTTP 服务（GUI/SSE）",
+      "commands": [],
+      "options": [
+        {
+          "flag": "--port <n>",
+          "description": "端口（默认 8787） (default: \"8787\")"
+        },
+        {
+          "flag": "--project <dir>",
+          "description": "默认值守项目目录"
+        },
+        {
+          "flag": "-h, --help",
+          "description": "display help for command"
+        }
+      ]
+    }
+  ],
+  "totalCommands": 84
+}

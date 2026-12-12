@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "mg-template/1",
+  "id": "tpl-标题元素模板-l2kp",
+  "name": "标题元素模板",
+  "type": "element",
+  "createdAt": "2026-11-28T01:33:34.159Z",
+  "payload": {
+    "type": "text",
+    "content": {
+      "text": "积木MG",
+      "fontSize": 180,
+      "color": "#ffffff",
+      "fontWeight": 800
+    },
+    "layout": {
+      "anchorZone": "center",
+      "x": -60,
+      "y": 0,
+      "z": 0,
+      "layer": "fg"
+    },
+    "recipe": {
+      "uses": [
+        {
+          "recipeId": "R-GRAVITY-SLAM-IN",
+          "preset": "standard",
+          "params": {
+            "dropHeightPx": 130,
+            "gravityScale": 1,
+            "restitution": 0.3,
+            "squash": 0.12
+          },
+          "startAnchor": 12,
+          "durFrames": 26,
+          "reason": "标题砸落入场配重物感"
+        },
+        {
+          "recipeId": "R-GLOW-PULSE",
+          "preset": "standard",
+          "params": {
+            "peak": 1.6
+          },
+          "startAnchor": 48,
+          "durFrames": 12,
+          "reason": "标题辉光重音"
+        }
+      ]
+    }
+  },
+  "params": [
+    {
+      "path": "type",
+      "type": "string",
+      "default": "text",
+      "label": "type",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "content.text",
+      "type": "string",
+      "default": "积木MG",
+      "label": "text",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "content.fontSize",
+      "type": "number",
+      "default": 180,
+      "label": "fontSize",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "content.color",
+      "type": "string",
+      "default": "#ffffff",
+      "label": "color",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "content.fontWeight",
+      "type": "number",
+      "default": 800,
+      "label": "fontWeight",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.anchorZone",
+      "type": "string",
+      "default": "center",
+      "label": "anchorZone",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.x",
+      "type": "number",
+      "default": -60,
+      "label": "x",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.y",
+      "type": "number",
+      "default": 0,
+      "label": "y",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.z",
+      "type": "number",
+      "default": 0,
+      "label": "z",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "layout.layer",
+      "type": "string",
+      "default": "fg",
+      "label": "layer",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.recipeId",
+      "type": "string",
+      "default": "R-GRAVITY-SLAM-IN",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.preset",
+      "type": "string",
+      "default": "standard",
+      "label": "preset",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.params.dropHeightPx",
+      "type": "number",
+      "default": 130,
+      "range": {
+        "lo": 40,
+        "hi": 400,
+        "absSign": true
+      },
+      "label": "下落高度 px",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.params.gravityScale",
+      "type": "number",
+      "default": 1,
+      "range": {
+        "lo": 0.5,
+        "hi": 2,
+        "absSign": true
+      },
+      "label": "重力倍率",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.params.restitution",
+      "type": "number",
+      "default": 0.3,
+      "range": {
+        "lo": 0,
+        "hi": 0.7,
+        "absSign": true
+      },
+      "label": "回弹系数",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.params.squash",
+      "type": "number",
+      "default": 0.12,
+      "range": {
+        "lo": 0,
+        "hi": 0.3,
+        "absSign": true
+      },
+      "label": "触地压扁幅度",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.startAnchor",
+      "type": "number",
+      "default": 12,
+      "range": {
+        "lo": 0,
+        "hi": 18000
+      },
+      "label": "起始帧",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.durFrames",
+      "type": "number",
+      "default": 26,
+      "range": {
+        "lo": 20,
+        "hi": 300
+      },
+      "label": "持续帧数",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.0.reason",
+      "type": "string",
+      "default": "标题砸落入场配重物感",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.1.recipeId",
+      "type": "string",
+      "default": "R-GLOW-PULSE",
+      "label": "recipeId",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.1.preset",
+      "type": "string",
+      "default": "standard",
+      "label": "preset",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.1.params.peak",
+      "type": "number",
+      "default": 1.6,
+      "range": {
+        "lo": 1.3,
+        "hi": 3.5,
+        "absSign": true
+      },
+      "label": "亮度尖峰倍率",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.1.startAnchor",
+      "type": "number",
+      "default": 48,
+      "range": {
+        "lo": 0,
+        "hi": 18000
+      },
+      "label": "起始帧",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.1.durFrames",
+      "type": "number",
+      "default": 12,
+      "range": {
+        "lo": 20,
+        "hi": 300
+      },
+      "label": "持续帧数",
+      "enabled": true,
+      "required": false
+    },
+    {
+      "path": "recipe.uses.1.reason",
+      "type": "string",
+      "default": "标题辉光重音",
+      "label": "reason",
+      "enabled": true,
+      "required": false
+    }
+  ],
+  "author": "JiMuMG",
+  "license": "MIT",
+  "version": "1.0.0",
+  "preview": "preview.jpg",
+  "category": "元素",
+  "tags": [
+    "元素",
+    "≤3s"
+  ]
+}
